@@ -1,0 +1,105 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Minecraft: prepare Client",
+      "type": "process",
+      "command": "${workspaceFolder}/gradlew",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "gradlew.bat",
+          "classes",
+          "gameTestClasses",
+          "prepareClientRun"
+        ]
+      },
+      "args": [
+        "classes",
+        "gameTestClasses",
+        "prepareClientRun"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Minecraft: prepare Data",
+      "type": "process",
+      "command": "${workspaceFolder}/gradlew",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "gradlew.bat",
+          "classes",
+          "gameTestClasses",
+          "prepareDataRun"
+        ]
+      },
+      "args": [
+        "classes",
+        "gameTestClasses",
+        "prepareDataRun"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Minecraft: prepare GameTestServer",
+      "type": "process",
+      "command": "${workspaceFolder}/gradlew",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "gradlew.bat",
+          "classes",
+          "gameTestClasses",
+          "prepareGameTestServerRun"
+        ]
+      },
+      "args": [
+        "classes",
+        "gameTestClasses",
+        "prepareGameTestServerRun"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Minecraft: prepare Server",
+      "type": "process",
+      "command": "${workspaceFolder}/gradlew",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "gradlew.bat",
+          "classes",
+          "gameTestClasses",
+          "prepareServerRun"
+        ]
+      },
+      "args": [
+        "classes",
+        "gameTestClasses",
+        "prepareServerRun"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,13 +1,11 @@
 {
-  "itemGroup.chickensrandomthings": "Example Mod Tab",
-  "block.chickensrandomthings.example_block": "Example Block",
-  "item.chickensrandomthings.example_item": "Example Item",
-
-  "chickensrandomthings.configuration.title": "Chickens Random Things Configs",
-  "chickensrandomthings.configuration.section.chickensrandomthings.common.toml": "Chickens Random Things Configs",
-  "chickensrandomthings.configuration.section.chickensrandomthings.common.toml.title": "Chickens Random Things Configs",
-  "chickensrandomthings.configuration.items": "Item List",
-  "chickensrandomthings.configuration.logDirtBlock": "Log Dirt Block",
-  "chickensrandomthings.configuration.magicNumberIntroduction": "Magic Number Text",
-  "chickensrandomthings.configuration.magicNumber": "Magic Number"
+  "itemGroup.chickensrandomthings": "Chickens Random Things",
+  "tooltip.chickensrandomthings.window": "Apply redstone power to reveal the window.",
+  "tooltip.chickensrandomthings.inverted_window": "Apply redstone power to hide the window.",
+  "block.chickensrandomthings.sky_block": "Sky Block",
+  "block.chickensrandomthings.inverted_sky_block": "Inverted Sky Block",
+  "block.chickensrandomthings.void_block": "Void Block",
+  "block.chickensrandomthings.inverted_void_block": "Inverted Void Block",
+  "block.chickensrandomthings.ocean_block": "Ocean Block",
+  "block.chickensrandomthings.inverted_ocean_block": "Inverted Ocean Block"
 }

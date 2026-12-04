@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chickensrandomthings:inverted_ocean_block"
+    }
+  ],
+  "result": {
+    "id": "chickensrandomthings:ocean_block",
+    "count": 1
+  }
+}

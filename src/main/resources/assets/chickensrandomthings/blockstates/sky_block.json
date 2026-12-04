@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "chickensrandomthings:block/sky_block"
+    },
+    "powered=true": {
+      "model": "chickensrandomthings:block/sky_block"
+    }
+  }
+}

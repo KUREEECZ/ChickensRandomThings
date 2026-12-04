@@ -1,0 +1,41 @@
+// ModDevGradle generates VS Code launches using Eclipse's bin/ folders.
+// Normalize those launches after each IDE import so Run uses freshly built Gradle outputs.
+def launchFile = layout.projectDirectory.file('.vscode/launch.json')
+def workspaceRoot = layout.projectDirectory.asFile.toPath()
+def modOutputs = [sourceSets.main, sourceSets.gameTest].collectMany { sourceSet ->
+    sourceSet.output.files.collect { output ->
+        '${workspaceFolder}/' + workspaceRoot.relativize(output.toPath()).toString().replace('\\', '/')
+    }
+}
+def modFolders = '-Dfml.modFolders=' + modOutputs.collect { output ->
+    "${mod_id}%%${output}"
+}.join(File.pathSeparator)
+def runNames = ['Client': 'client', 'Data': 'data', 'GameTestServer': 'gameTestServer', 'Server': 'server']
+
+def configureVSCodeLaunch = tasks.register('configureVSCodeLaunch') {
+    group = 'mod development'
+    description = 'Updates VS Code launches to build and use Gradle class/resource outputs.'
+    doLast {
+        if (!launchFile.asFile.exists()) {
+            return
+        }
+        def launch = new groovy.json.JsonSlurper().parse(launchFile.asFile)
+        launch.configurations.each { configuration ->
+            def run = runNames[configuration.name]
+            if (run != null && configuration.mainClass == 'net.neoforged.devlaunch.Main') {
+                configuration.args = ['@${workspaceFolder}/build/moddev/' + run + 'RunProgramArgs.txt']
+                configuration.vmArgs = ['@${workspaceFolder}/build/moddev/' + run + 'RunVmArgs.txt', modFolders]
+                configuration.classPaths = modOutputs + ['$Runtime']
+                configuration.preLaunchTask = 'Minecraft: prepare ' + configuration.name
+                configuration.cwd = '${workspaceFolder}/run' + (run == 'gameTestServer' ? '/gametest' : '')
+            }
+        }
+        def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(launch))
+                .readLines().collect { it.stripTrailing() }.join('\n') + '\n'
+        if (launchFile.asFile.text != json) {
+            launchFile.asFile.text = json
+        }
+    }
+}
+
+neoForge.ideSyncTask configureVSCodeLaunch

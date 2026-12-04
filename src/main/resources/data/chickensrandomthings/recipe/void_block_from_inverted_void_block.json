@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chickensrandomthings:inverted_void_block"
+    }
+  ],
+  "result": {
+    "id": "chickensrandomthings:void_block",
+    "count": 1
+  }
+}

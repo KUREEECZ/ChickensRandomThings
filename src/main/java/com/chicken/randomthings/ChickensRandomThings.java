@@ -1,92 +1,71 @@
 package com.chicken.randomthings;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
-
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.chicken.randomthings.block.WindowBlock;
+import com.chicken.randomthings.block.WindowBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(ChickensRandomThings.MODID)
 public class ChickensRandomThings {
     public static final String MODID = "chickensrandomthings";
-    public static final Logger LOGGER = LogUtils.getLogger();
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
+    public static final DeferredBlock<WindowBlock> SKY_BLOCK = window("sky_block", WindowBlock.Effect.SKY, false);
+    public static final DeferredBlock<WindowBlock> INVERTED_SKY_BLOCK = window("inverted_sky_block", WindowBlock.Effect.SKY, true);
+    public static final DeferredBlock<WindowBlock> VOID_BLOCK = window("void_block", WindowBlock.Effect.VOID, false);
+    public static final DeferredBlock<WindowBlock> INVERTED_VOID_BLOCK = window("inverted_void_block", WindowBlock.Effect.VOID, true);
+    public static final DeferredBlock<WindowBlock> OCEAN_BLOCK = window("ocean_block", WindowBlock.Effect.OCEAN, false);
+    public static final DeferredBlock<WindowBlock> INVERTED_OCEAN_BLOCK = window("inverted_ocean_block", WindowBlock.Effect.OCEAN, true);
 
-    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
-            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindowBlockEntity>> WINDOW_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("window", () -> BlockEntityType.Builder.of(WindowBlockEntity::new,
+                    SKY_BLOCK.get(), INVERTED_SKY_BLOCK.get(), VOID_BLOCK.get(), INVERTED_VOID_BLOCK.get(),
+                    OCEAN_BLOCK.get(), INVERTED_OCEAN_BLOCK.get()).build(null));
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.chickensrandomthings")) 
-            .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
-            .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());
-            }).build());
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register("main",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.chickensrandomthings"))
+                    .icon(() -> SKY_BLOCK.get().asItem().getDefaultInstance())
+                    .displayItems((parameters, output) -> {
+                        output.accept(SKY_BLOCK.get());
+                        output.accept(INVERTED_SKY_BLOCK.get());
+                        output.accept(VOID_BLOCK.get());
+                        output.accept(INVERTED_VOID_BLOCK.get());
+                        output.accept(OCEAN_BLOCK.get());
+                        output.accept(INVERTED_OCEAN_BLOCK.get());
+                    }).build());
 
-    public ChickensRandomThings(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
-
+    public ChickensRandomThings(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
-        CREATIVE_MODE_TABS.register(modEventBus);
-
-        NeoForge.EVENT_BUS.register(this);
-
-        modEventBus.addListener(this::addCreative);
-
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        BLOCK_ENTITIES.register(modEventBus);
+        CREATIVE_TABS.register(modEventBus);
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("HELLO FROM COMMON SETUP");
-
-        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        }
-
-        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
-
-        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(EXAMPLE_BLOCK_ITEM);
-        }
-    }
-
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        LOGGER.info("HELLO from server starting");
+    private static DeferredBlock<WindowBlock> window(String name, WindowBlock.Effect effect, boolean inverted) {
+        DeferredBlock<WindowBlock> block = BLOCKS.register(name, () -> new WindowBlock(effect, inverted,
+                BlockBehaviour.Properties.of()
+                        .mapColor(switch (effect) {
+                            case SKY -> MapColor.LAPIS;
+                            case VOID -> MapColor.COLOR_BLACK;
+                            case OCEAN -> MapColor.COLOR_CYAN;
+                        })
+                        .strength(3.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion()));
+        ITEMS.registerSimpleBlockItem(name, block);
+        return block;
     }
 }

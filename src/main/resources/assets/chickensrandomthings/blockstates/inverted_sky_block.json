@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "chickensrandomthings:block/inverted_sky_block"
+    },
+    "powered=true": {
+      "model": "chickensrandomthings:block/inverted_sky_block"
+    }
+  }
+}

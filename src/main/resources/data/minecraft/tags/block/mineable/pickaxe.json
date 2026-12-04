@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "chickensrandomthings:sky_block",
+    "chickensrandomthings:inverted_sky_block",
+    "chickensrandomthings:void_block",
+    "chickensrandomthings:inverted_void_block",
+    "chickensrandomthings:ocean_block",
+    "chickensrandomthings:inverted_ocean_block"
+  ]
+}

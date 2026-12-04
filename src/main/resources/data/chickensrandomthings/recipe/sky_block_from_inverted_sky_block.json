@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chickensrandomthings:inverted_sky_block"
+    }
+  ],
+  "result": {
+    "id": "chickensrandomthings:sky_block",
+    "count": 1
+  }
+}

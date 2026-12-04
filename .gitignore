@@ -23,7 +23,9 @@ out/
 bin/
 !**/src/**/bin/
 
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
 
 .DS_Store
 

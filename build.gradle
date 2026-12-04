@@ -28,8 +28,23 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Development-only GameTests are available in dev runs and excluded from the release jar.
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+def prepareWindowSmokeWorld = tasks.register('prepareWindowSmokeWorld', Copy) {
+    dependsOn 'runGameTestServer'
+    from layout.projectDirectory.dir('run/gametest/world')
+    into layout.projectDirectory.dir('run/client-smoke/saves/window-smoke')
+}
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.gameTest
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -40,6 +55,24 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            if (project.hasProperty('windowSmoke') || project.hasProperty('cloudSmoke') || project.hasProperty('oceanSmoke')
+                    || project.hasProperty('oceanNoiseBenchmark')) {
+                gameDirectory = project.file('run/client-smoke')
+                if (project.hasProperty('oceanNoiseBenchmark')) {
+                    systemProperty 'chickensrandomthings.oceanNoiseBenchmark', 'true'
+                    systemProperty 'chickensrandomthings.benchmarkOutput', layout.buildDirectory.dir('reports/ocean-noise').get().asFile.absolutePath
+                } else {
+                    systemProperty 'chickensrandomthings.windowSmoke', 'true'
+                }
+                if (project.hasProperty('cloudSmoke')) {
+                    systemProperty 'chickensrandomthings.cloudSmoke', 'true'
+                }
+                if (project.hasProperty('oceanSmoke')) {
+                    systemProperty 'chickensrandomthings.oceanSmoke', 'true'
+                }
+                programArguments.addAll '--quickPlaySingleplayer', 'window-smoke', '--width', '1280', '--height', '720'
+                taskBefore prepareWindowSmokeWorld
+            }
         }
 
         server {
@@ -50,6 +83,7 @@ neoForge {
 
         gameTestServer {
             type = "gameTestServer"
+            gameDirectory = project.file('run/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -68,8 +102,13 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gameTest)
         }
     }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('gameTestClasses')
 }
 
 configurations {
@@ -121,3 +160,5 @@ idea {
         downloadJavadoc = true
     }
 }
+
+apply from: 'gradle/vscode.gradle'
