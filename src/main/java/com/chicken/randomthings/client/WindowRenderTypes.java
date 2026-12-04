@@ -1,6 +1,7 @@
 package com.chicken.randomthings.client;
 
 import com.chicken.randomthings.ChickensRandomThings;
+import com.chicken.randomthings.config.Feature;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -49,7 +50,7 @@ public abstract class WindowRenderTypes extends RenderType {
     }
 
     public static void updateOceanView(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY || !Feature.OCEAN_BLOCKS.isEnabled()) {
             return;
         }
         ShaderInstance oceanShader = oceanShader();

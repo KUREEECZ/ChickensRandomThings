@@ -1,0 +1,32 @@
+package com.chicken.randomthings.config;
+
+import com.chicken.randomthings.block.WindowBlock;
+
+/** One entry per pack-facing feature; block families include both redstone variants. */
+public enum Feature {
+    SKY_BLOCKS("sky_blocks", "Sky Block and Inverted Sky Block."),
+    VOID_BLOCKS("void_blocks", "Void Block and Inverted Void Block."),
+    OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),
+    SOULBOUND("soulbound", "Soulbound enchantment on all items."),
+    UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra.");
+
+    private final String id;
+    private final String description;
+
+    Feature(String id, String description) {
+        this.id = id;
+        this.description = description;
+    }
+
+    public String id() { return id; }
+    public String description() { return description; }
+    public boolean isEnabled() { return FeatureConfig.isEnabled(this); }
+
+    public static Feature forEffect(WindowBlock.Effect effect) {
+        return switch (effect) {
+            case SKY -> SKY_BLOCKS;
+            case VOID -> VOID_BLOCKS;
+            case OCEAN -> OCEAN_BLOCKS;
+        };
+    }
+}

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import com.chicken.randomthings.config.Feature;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,11 +52,12 @@ public class WindowBlock extends BaseEntityBlock {
     }
 
     public boolean isWindow(BlockState state) {
-        return state.getValue(POWERED) != inverted;
+        return Feature.forEffect(effect).isEnabled() && state.getValue(POWERED) != inverted;
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        if (!Feature.forEffect(effect).isEnabled()) return null;
         return defaultBlockState().setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 
@@ -97,6 +99,10 @@ public class WindowBlock extends BaseEntityBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        if (!Feature.forEffect(effect).isEnabled()) {
+            tooltip.add(Component.translatable("tooltip.chickensrandomthings.feature_disabled").withStyle(ChatFormatting.RED));
+            return;
+        }
         tooltip.add(Component.translatable("tooltip.chickensrandomthings." + (inverted ? "inverted_window" : "window"))
                 .withStyle(ChatFormatting.GRAY));
     }

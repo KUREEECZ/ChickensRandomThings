@@ -2,6 +2,25 @@
 
 A collection of small Minecraft additions as ideas come up. Built for **Minecraft 1.21.1**, **NeoForge 21.1.268**, and **Java 21**. Install the mod on both the client and server.
 
+## Feature configuration
+
+Start a world/server once to generate `config/chickensrandomthings-server.toml`. Pack authors can also copy the [example config](config-examples/chickensrandomthings-server.toml) into their pack's `config/` directory. Every feature defaults to enabled:
+
+```toml
+[features]
+sky_blocks = true
+void_blocks = true
+ocean_blocks = true
+soulbound = true
+unusing = true
+```
+
+Set a value to `false` and restart the world/server. Each block setting covers both its normal and inverted variants. Server settings automatically synchronize to clients. A file with the same name inside a world's `serverconfig/` directory overrides the global file, allowing different worlds to use different feature sets. For VS Code development runs, the global file is under `run/config/`.
+
+Disabled features are hidden from creative menus/search and removed from normal crafting and enchantment acquisition, including librarian trades, fishing treasure and eligible loot. Disabled enchantments cannot be applied through an anvil; existing merchant offers for disabled content are removed when trading opens. The filtering also survives datapack reloads.
+
+Registered IDs and saved item data are preserved. Existing disabled window blocks render as their ordinary textured casings and cannot be newly placed; disabled enchantments keep their saved data but have no effect. Re-enabling a feature restores its behavior. Soulbound items already retained in a dead player's save still finish that respawn safely if the feature is disabled before they return.
+
 ## Window blocks
 
 All six blocks are in the **Chickens Random Things** creative tab.
@@ -39,6 +58,15 @@ M R M
 
 Craft a single block by itself to convert it to its inverted variant. Craft the inverted variant by itself to convert it back, one for one. Recipes unlock in the recipe book when the relevant material or opposite variant is obtained.
 
+## Enchantments
+
+Both enchantments have one level and use Mending's treasure-enchantment acquisition pools: librarian books, fishing treasure and eligible enchanted loot. Their books are also available in the **Chickens Random Things** creative tab. They are compatible with Mending, Unbreaking and each other. With the experimental villager trade rebalance enabled, they join Mending's swamp-special trade pool.
+
+- **Soulbound:** apply a book to any item in an anvil, including ordinary blocks, food and modded items. Enchant single items using the normal anvil rules; matching enchanted stackable items can then be stacked. On death, the entire enchanted stack stays with the player and returns to its original inventory, armor or offhand slot on respawn. Durability, names and container contents are preserved, including when saving and disconnecting before respawning. It is incompatible with Curse of Vanishing.
+- **Unusing:** applies to durable gear, including tools, weapons, armor, shields and elytra. Normally, at **five durability or less**, the item becomes inactive until repaired; very short-lived gear uses a smaller reserve. A loaded crossbow also checks the combined durability cost of its volley before firing. Mining, attacks and item use stop; armor loses its attribute bonuses and equipment enchantment effects, shields stop blocking, and elytra stop granting flight. A large durability hit preserves the last point so the item remains repairable. Mending XP and normal repairs reactivate it automatically. Inactive items show a red repair notice in their tooltip.
+
+Soulbound leaves enchanted items in the dead player's saved inventory before ordinary drops are created, then moves those items to the respawned player. This respects `keepInventory` and End-return behavior without making duplicate copies. Unusing follows the small durability reserve used by [EvilCraft](https://github.com/CyclopsMC/EvilCraft/issues/993), with additional protection against large durability hits and inactive worn equipment.
+
 ## Development
 
 ```powershell
@@ -47,7 +75,7 @@ Craft a single block by itself to convert it to its inverted variant. Craft the 
 .\gradlew.bat runClient
 ```
 
-The distributable is `build/libs/chickensrandomthings-1.0.0.jar`. GameTests live in `src/gameTest` and are excluded from that jar. They cover power from all six sides, placement beside existing power, recipes, collision, drops, and internal-face culling. `build` compiles the tests; `runGameTestServer` executes them in `run/gametest`.
+The distributable is `build/libs/chickensrandomthings-1.0.0.jar`. GameTests live in `src/gameTest` and are excluded from that jar. They cover window power, placement, recipes, collision, drops and culling, plus enchantment acquisition, survival anvils on ordinary items, death/save/respawn, container contents, `keepInventory`, End returns, durability, item use, inactive armor/shields, and real Mending XP repair. `build` compiles the tests; `runGameTestServer` executes them in `run/gametest`.
 
 In VS Code, select **Client** in **Run and Debug** and press **F5** or the Run button. Each launch first compiles the mod and prepares its Minecraft arguments through a Gradle task. The debugger loads classes and resources from `build/`, so it works without VS Code's `bin/` output folders. `gradle/vscode.gradle` reapplies this configuration after IDE imports; `.vscode/launch.json` and `.vscode/tasks.json` are shared project files.
 
@@ -66,6 +94,10 @@ Use `.\gradlew.bat runClient -PoceanSmoke` for the procedural ocean preview. It 
 Use `.\gradlew.bat runClient -PoceanNoiseBenchmark` to compare the shipping Fast (value noise) and Fancy/Fabulous (2D simplex noise) shaders, both using analytic derivatives. It renders the complete ocean shader with identical time, camera and wave settings, using paired GPU timestamps and alternating draw order after warmup. The cases cover full-screen horizon, reflection and downward views, plus a 256×256 window. It also checks the shipping surface-intersection function against 262,144 analytically known flat-surface hits to catch search-probe discontinuities. GPU details, median/p95 draw times and comparison images go to `build/reports/ocean-noise/`. These are isolated shader draw measurements, not whole-game FPS measurements; results depend on the GPU and driver. The benchmark lives only in `src/gameTest` and is excluded from the release jar.
 
 After any graphics smoke test or benchmark, run `.\gradlew.bat prepareClientRun` without its optional property to restore normal client launch arguments.
+
+Use `.\gradlew.bat runClient -PenchantmentSmoke` for the connected-client enchantment regression. It checks synchronized enchanted dirt and depleted gear, actual player death and network respawning, inventory slots and counts, normal death drops, and armor reactivation through Mending. Inventory screenshots go to `run/client-smoke/screenshots/enchantments-*.png`; the client closes automatically.
+
+Use `.\gradlew.bat runGameTestServer -PfeatureConfigSmoke` for the isolated all-disabled suite in `run/feature-config`. It checks saved content, inert behavior, blocked acquisition/placement, creative visibility, safe respawning from previously retained inventory, and datapack reloads. `.\gradlew.bat runClient -PfeatureConfigSmoke` adds a connected-client check with an enabled global file and a disabled world override, verifies synchronized recipes/tags and rendering, reloads datapacks, then verifies that settings unload on disconnect. Its screenshots are in `run/feature-config-client/screenshots`. These runs keep the normal development world's configuration separate.
 
 ## Ideas for later
 

@@ -2,14 +2,22 @@ package com.chicken.randomthings;
 
 import com.chicken.randomthings.block.WindowBlock;
 import com.chicken.randomthings.block.WindowBlockEntity;
+import com.chicken.randomthings.enchantment.ModEnchantments;
+import com.chicken.randomthings.config.FeatureConfig;
+import com.chicken.randomthings.config.FeatureCreativeTabs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -47,9 +55,16 @@ public class ChickensRandomThings {
                         output.accept(INVERTED_VOID_BLOCK.get());
                         output.accept(OCEAN_BLOCK.get());
                         output.accept(INVERTED_OCEAN_BLOCK.get());
+                        var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
+                        output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
+                                enchantments.getOrThrow(ModEnchantments.SOULBOUND), 1)));
+                        output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
+                                enchantments.getOrThrow(ModEnchantments.UNUSING), 1)));
                     }).build());
 
-    public ChickensRandomThings(IEventBus modEventBus) {
+    public ChickensRandomThings(IEventBus modEventBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.SERVER, FeatureConfig.SPEC, FeatureConfig.FILE_NAME);
+        modEventBus.addListener(EventPriority.LOWEST, FeatureCreativeTabs::filter);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);

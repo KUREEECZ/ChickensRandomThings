@@ -1,0 +1,6 @@
+[features]
+sky_blocks = false
+void_blocks = false
+ocean_blocks = false
+soulbound = false
+unusing = false

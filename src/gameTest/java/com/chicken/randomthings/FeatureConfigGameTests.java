@@ -1,0 +1,139 @@
+package com.chicken.randomthings;
+
+import com.chicken.randomthings.block.WindowBlock;
+import com.chicken.randomthings.config.Feature;
+import com.chicken.randomthings.config.FeatureAvailability;
+import com.chicken.randomthings.enchantment.ModEnchantments;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Isolated fresh-process suite: gradlew runGameTestServer -PfeatureConfigSmoke. */
+@GameTestHolder("chickensrandomthings_config")
+@PrefixGameTestTemplate(false)
+public final class FeatureConfigGameTests {
+    @GameTest(template = "empty")
+    public static void disabledContentStaysLoadableButUnavailable(GameTestHelper helper) {
+        for (Feature feature : Feature.values()) helper.assertTrue(!feature.isEnabled(), "Config file was not loaded: " + feature);
+        verifyAcquisition(helper);
+        var player = EnchantmentGameTests.player(helper);
+        for (WindowBlock block : List.of(ChickensRandomThings.SKY_BLOCK.get(), ChickensRandomThings.INVERTED_SKY_BLOCK.get(),
+                ChickensRandomThings.VOID_BLOCK.get(), ChickensRandomThings.INVERTED_VOID_BLOCK.get(),
+                ChickensRandomThings.OCEAN_BLOCK.get(), ChickensRandomThings.INVERTED_OCEAN_BLOCK.get())) {
+            BlockPos pos = new BlockPos(2, 1, 2);
+            for (boolean powered : new boolean[]{false, true}) {
+                var state = block.defaultBlockState().setValue(WindowBlock.POWERED, powered);
+                helper.setBlock(pos, state);
+                helper.assertTrue(!block.isWindow(state) && state.getRenderShape() == RenderShape.MODEL,
+                        "Existing disabled blocks must become ordinary textured cubes");
+            }
+            helper.setBlock(pos, Blocks.AIR);
+            helper.setBlock(pos.below(), Blocks.STONE);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block));
+            BlockPos support = helper.absolutePos(pos.below());
+            block.asItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(support).add(0, .5, 0), Direction.UP, support, false)));
+            helper.assertBlockPresent(Blocks.AIR, pos);
+        }
+        CreativeModeTabs.tryRebuildTabContents(helper.getLevel().enabledFeatures(), true, helper.getLevel().registryAccess());
+        for (var tab : CreativeModeTabs.tabs()) {
+            helper.assertTrue(tab.getDisplayItems().stream().noneMatch(FeatureAvailability::isDisabledContent),
+                    "Disabled content remains in a creative tab: " + tab.getDisplayName());
+            helper.assertTrue(tab.getSearchTabDisplayItems().stream().noneMatch(FeatureAvailability::isDisabledContent),
+                    "Disabled content remains in creative search");
+        }
+        player.giveExperienceLevels(100);
+        for (var key : List.of(ModEnchantments.SOULBOUND, ModEnchantments.UNUSING)) {
+            AnvilMenu menu = new AnvilMenu(1, player.getInventory(), ContainerLevelAccess.NULL);
+            menu.getSlot(0).set(new ItemStack(Items.DIAMOND_PICKAXE));
+            menu.getSlot(1).set(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
+                    EnchantmentGameTests.enchantment(helper, key), 1)));
+            menu.createResult();
+            helper.assertTrue(menu.getSlot(2).getItem().isEmpty(), "Disabled enchantment can still be applied");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void disabledEnchantmentsAreInertAndRetainedSavesAreSafe(GameTestHelper helper) {
+        var player = EnchantmentGameTests.player(helper);
+        ItemStack pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
+        pickaxe.enchant(EnchantmentGameTests.enchantment(helper, ModEnchantments.UNUSING), 1);
+        pickaxe.setDamageValue(pickaxe.getMaxDamage() - 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, pickaxe);
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.STONE);
+        helper.assertTrue(player.gameMode.destroyBlock(helper.absolutePos(new BlockPos(2, 1, 2))) && pickaxe.isEmpty(),
+                "Disabled Unusing still stops normal mining or breakage");
+        ItemStack armor = new ItemStack(Items.DIAMOND_CHESTPLATE);
+        armor.enchant(EnchantmentGameTests.enchantment(helper, ModEnchantments.UNUSING), 1);
+        armor.setDamageValue(armor.getMaxDamage() - 1);
+        player.setItemSlot(EquipmentSlot.CHEST, armor);
+        player.doTick();
+        helper.assertTrue(player.getArmorValue() == 8, "Disabled Unusing still removes armor protection");
+
+        var rule = helper.getLevel().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY);
+        boolean previous = rule.get();
+        rule.set(false, helper.getLevel().getServer());
+        try {
+            // A dead save may already contain items retained before the pack disabled
+            // Soulbound. Finish that respawn safely; future deaths use normal drops.
+            var old = EnchantmentGameTests.player(helper);
+            ItemStack dirt = new ItemStack(Items.DIRT, 17);
+            dirt.enchant(EnchantmentGameTests.enchantment(helper, ModEnchantments.SOULBOUND), 1);
+            old.getInventory().setItem(7, dirt);
+            old.setHealth(0);
+            var respawned = EnchantmentGameTests.player(helper);
+            respawned.restoreFrom(old, false);
+            helper.assertTrue(ItemStack.matches(respawned.getInventory().getItem(7), dirt), "Retained save lost its items after disabling");
+            respawned.setHealth(0);
+            respawned.die(respawned.damageSources().generic());
+            helper.assertTrue(respawned.getInventory().isEmpty(), "Disabled Soulbound still retains new death inventories");
+        } finally {
+            rule.set(previous, helper.getLevel().getServer());
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void datapackReloadKeepsDisabledFeaturesUnavailable(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        server.reloadResources(server.getPackRepository().getSelectedIds()).join();
+        verifyAcquisition(helper);
+        helper.succeed();
+    }
+
+    private static void verifyAcquisition(GameTestHelper helper) {
+        var recipes = helper.getLevel().getRecipeManager();
+        helper.assertTrue(recipes.getRecipes().stream().noneMatch(recipe ->
+                FeatureAvailability.isDisabledContent(recipe.value().getResultItem(helper.getLevel().registryAccess()))),
+                "Disabled recipes are still available");
+        helper.assertTrue(recipes.byKey(ResourceLocation.withDefaultNamespace("oak_planks")).isPresent(),
+                "Vanilla recipes were affected");
+        for (var key : List.of(ModEnchantments.SOULBOUND, ModEnchantments.UNUSING)) {
+            var enchantment = EnchantmentGameTests.enchantment(helper, key);
+            helper.assertTrue(!enchantment.is(EnchantmentTags.TRADEABLE) && !enchantment.is(EnchantmentTags.ON_RANDOM_LOOT)
+                    && !enchantment.is(EnchantmentTags.TREASURE), "Disabled enchantment remains in acquisition pools");
+        }
+    }
+}

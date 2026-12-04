@@ -3,6 +3,12 @@
   "minVersion": "0.8",
   "package": "com.chicken.randomthings.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "InventorySoulboundMixin",
+    "ItemStackUnusingMixin",
+    "LivingEntityUnusingMixin",
+    "EnchantmentHelperUnusingMixin"
+  ],
   "client": [
     "client.LevelRendererCloudsMixin"
   ],

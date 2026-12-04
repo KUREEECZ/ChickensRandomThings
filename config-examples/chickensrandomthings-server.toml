@@ -1,0 +1,16 @@
+# Copy this file into your modpack's config/ folder.
+# Restart the world/server after changes. Server settings sync to clients.
+# A world's serverconfig/ file with the same name overrides the global file.
+# Disabled content stays registered for save compatibility, with its behavior inactive.
+
+[features]
+# Includes Sky Block and Inverted Sky Block.
+sky_blocks = true
+# Includes Void Block and Inverted Void Block.
+void_blocks = true
+# Includes Ocean Block and Inverted Ocean Block.
+ocean_blocks = true
+# Soulbound enchantment on all items.
+soulbound = true
+# Unusing enchantment, including armor, shields and elytra.
+unusing = true

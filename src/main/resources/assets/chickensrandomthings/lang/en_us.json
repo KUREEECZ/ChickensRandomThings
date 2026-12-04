@@ -7,5 +7,11 @@
   "block.chickensrandomthings.void_block": "Void Block",
   "block.chickensrandomthings.inverted_void_block": "Inverted Void Block",
   "block.chickensrandomthings.ocean_block": "Ocean Block",
-  "block.chickensrandomthings.inverted_ocean_block": "Inverted Ocean Block"
+  "block.chickensrandomthings.inverted_ocean_block": "Inverted Ocean Block",
+  "enchantment.chickensrandomthings.soulbound": "Soulbound",
+  "enchantment.chickensrandomthings.unusing": "Unusing",
+  "enchantment.chickensrandomthings.soulbound.desc": "Keeps this item in your inventory when you die.",
+  "enchantment.chickensrandomthings.unusing.desc": "Stops this item from working at low durability until repaired.",
+  "tooltip.chickensrandomthings.unusing_inactive": "Unusing: repair this item to use it.",
+  "tooltip.chickensrandomthings.feature_disabled": "Disabled by the server's feature configuration."
 }
