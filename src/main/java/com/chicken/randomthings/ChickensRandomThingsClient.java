@@ -3,6 +3,12 @@ package com.chicken.randomthings;
 import com.chicken.randomthings.client.SkyCapture;
 import com.chicken.randomthings.client.WindowBlockRenderer;
 import com.chicken.randomthings.client.WindowRenderTypes;
+import com.chicken.randomthings.client.emitter.EmitterParticles;
+import com.chicken.randomthings.client.emitter.EmitterScreen;
+import com.chicken.randomthings.client.emitter.EmitterRenderer;
+import com.chicken.randomthings.client.emitter.EmitterShaders;
+import com.chicken.randomthings.emitter.EmitterBlockEntity;
+import com.chicken.randomthings.emitter.EmitterNetwork;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -12,6 +18,13 @@ import net.neoforged.neoforge.common.NeoForge;
 public class ChickensRandomThingsClient {
     public ChickensRandomThingsClient(IEventBus modEventBus) {
         modEventBus.addListener(WindowBlockRenderer::register);
+        modEventBus.addListener(EmitterRenderer::register);
+        modEventBus.addListener(EmitterShaders::register);
+        EmitterBlockEntity.clientTick = EmitterParticles::emit;
+        EmitterNetwork.clientOpener = EmitterScreen::open;
+        EmitterNetwork.clientResult = EmitterScreen::acknowledge;
+        NeoForge.EVENT_BUS.addListener(EmitterParticles::onTick);
+        NeoForge.EVENT_BUS.addListener(EmitterParticles::logout);
         modEventBus.addListener(WindowRenderTypes::registerShaders);
         NeoForge.EVENT_BUS.addListener(SkyCapture::afterSky);
         NeoForge.EVENT_BUS.addListener(WindowRenderTypes::updateOceanView);

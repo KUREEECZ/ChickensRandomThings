@@ -64,6 +64,13 @@ public final class FeatureConfigGameTests {
                     "Disabled content remains in creative search");
         }
         player.giveExperienceLevels(100);
+        var emitterPos = new BlockPos(2, 1, 2);
+        helper.setBlock(emitterPos, ChickensRandomThings.PARTICLE_EMITTER.get().defaultBlockState()
+                .setValue(com.chicken.randomthings.emitter.EmitterBlock.VISIBLE, false));
+        helper.assertTrue(helper.getBlockState(emitterPos).getRenderShape() == RenderShape.MODEL,
+                "Disabled hidden emitters must remain visible as inert saved blocks");
+        helper.assertTrue(!com.chicken.randomthings.emitter.EmitterNetwork.canEdit(player, helper.absolutePos(emitterPos)),
+                "Disabled emitter still accepts edit packets");
         for (var key : List.of(ModEnchantments.SOULBOUND, ModEnchantments.UNUSING)) {
             AnvilMenu menu = new AnvilMenu(1, player.getInventory(), ContainerLevelAccess.NULL);
             menu.getSlot(0).set(new ItemStack(Items.DIAMOND_PICKAXE));

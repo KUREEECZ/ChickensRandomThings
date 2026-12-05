@@ -10,6 +10,10 @@ public final class FeatureConfig {
     public static final String FILE_NAME = "chickensrandomthings-server.toml";
     private static final EnumMap<Feature, ModConfigSpec.BooleanValue> VALUES = new EnumMap<>(Feature.class);
     public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.IntValue EMITTER_PARTICLES;
+    public static final ModConfigSpec.IntValue EMITTER_TOTAL;
+    public static final ModConfigSpec.IntValue EMITTER_PER_TICK;
+    public static final ModConfigSpec.IntValue EMITTER_DISTANCE;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -22,6 +26,12 @@ public final class FeatureConfig {
         for (Feature feature : Feature.values()) {
             VALUES.put(feature, builder.comment(feature.description()).worldRestart().define(feature.id(), true));
         }
+        builder.pop();
+        builder.push("particle_limits");
+        EMITTER_PARTICLES = builder.comment("Maximum live particles per emitter, on each client.").worldRestart().defineInRange("per_emitter", 512, 16, 4096);
+        EMITTER_TOTAL = builder.comment("Maximum live particles from all emitters on each client.").worldRestart().defineInRange("total", 4096, 32, 16384);
+        EMITTER_PER_TICK = builder.comment("Maximum new emitter particles per client tick, including child particles.").worldRestart().defineInRange("spawn_per_tick", 256, 1, 1024);
+        EMITTER_DISTANCE = builder.comment("Maximum distance in blocks at which emitters spawn particles.").worldRestart().defineInRange("distance", 64, 16, 128);
         builder.pop();
         SPEC = builder.build();
     }

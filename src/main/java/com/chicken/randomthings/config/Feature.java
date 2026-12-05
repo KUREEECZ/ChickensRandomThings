@@ -8,7 +8,8 @@ public enum Feature {
     VOID_BLOCKS("void_blocks", "Void Block and Inverted Void Block."),
     OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),
     SOULBOUND("soulbound", "Soulbound enchantment on all items."),
-    UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra.");
+    UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra."),
+    PARTICLE_EMITTER("particle_emitter", "Configurable particle emitter block.");
 
     private final String id;
     private final String description;

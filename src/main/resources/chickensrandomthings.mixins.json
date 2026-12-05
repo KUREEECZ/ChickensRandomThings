@@ -10,7 +10,12 @@
     "EnchantmentHelperUnusingMixin"
   ],
   "client": [
-    "client.LevelRendererCloudsMixin"
+    "client.LevelRendererCloudsMixin",
+    "client.EmitterParticleMixin",
+    "client.EmitterQuadAccessor",
+    "client.EmitterEngineAccessor",
+    "client.EmitterCameraAccessor",
+    "client.EmitterParticleEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -14,3 +14,12 @@ ocean_blocks = true
 soulbound = true
 # Unusing enchantment, including armor, shields and elytra.
 unusing = true
+# Configurable particle emitter.
+particle_emitter = true
+
+[particle_limits]
+# Limits include secondary particles created by emitter effects.
+per_emitter = 512
+total = 4096
+spawn_per_tick = 256
+distance = 64

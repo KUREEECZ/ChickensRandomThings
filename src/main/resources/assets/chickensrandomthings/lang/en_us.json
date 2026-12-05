@@ -2,6 +2,7 @@
   "itemGroup.chickensrandomthings": "Chickens Random Things",
   "tooltip.chickensrandomthings.window": "Apply redstone power to reveal the window.",
   "tooltip.chickensrandomthings.inverted_window": "Apply redstone power to hide the window.",
+  "block.chickensrandomthings.particle_emitter": "Particle Emitter",
   "block.chickensrandomthings.sky_block": "Sky Block",
   "block.chickensrandomthings.inverted_sky_block": "Inverted Sky Block",
   "block.chickensrandomthings.void_block": "Void Block",

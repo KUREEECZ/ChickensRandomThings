@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chickensrandomthings:block/particle_emitter"
+    }
+  }
+}

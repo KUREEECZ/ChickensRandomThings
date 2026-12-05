@@ -5,6 +5,9 @@ import com.chicken.randomthings.block.WindowBlockEntity;
 import com.chicken.randomthings.enchantment.ModEnchantments;
 import com.chicken.randomthings.config.FeatureConfig;
 import com.chicken.randomthings.config.FeatureCreativeTabs;
+import com.chicken.randomthings.emitter.EmitterBlock;
+import com.chicken.randomthings.emitter.EmitterBlockEntity;
+import com.chicken.randomthings.emitter.EmitterNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -38,6 +41,11 @@ public class ChickensRandomThings {
     public static final DeferredBlock<WindowBlock> INVERTED_VOID_BLOCK = window("inverted_void_block", WindowBlock.Effect.VOID, true);
     public static final DeferredBlock<WindowBlock> OCEAN_BLOCK = window("ocean_block", WindowBlock.Effect.OCEAN, false);
     public static final DeferredBlock<WindowBlock> INVERTED_OCEAN_BLOCK = window("inverted_ocean_block", WindowBlock.Effect.OCEAN, true);
+    public static final DeferredBlock<EmitterBlock> PARTICLE_EMITTER = BLOCKS.register("particle_emitter", () ->
+            new EmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).noOcclusion().dynamicShape()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmitterBlockEntity>> EMITTER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("particle_emitter", () -> BlockEntityType.Builder.of(EmitterBlockEntity::new, PARTICLE_EMITTER.get()).build(null));
+    static { ITEMS.registerSimpleBlockItem("particle_emitter", PARTICLE_EMITTER); }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindowBlockEntity>> WINDOW_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("window", () -> BlockEntityType.Builder.of(WindowBlockEntity::new,
@@ -55,6 +63,7 @@ public class ChickensRandomThings {
                         output.accept(INVERTED_VOID_BLOCK.get());
                         output.accept(OCEAN_BLOCK.get());
                         output.accept(INVERTED_OCEAN_BLOCK.get());
+                        output.accept(PARTICLE_EMITTER.get());
                         var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
                                 enchantments.getOrThrow(ModEnchantments.SOULBOUND), 1)));
@@ -65,6 +74,7 @@ public class ChickensRandomThings {
     public ChickensRandomThings(IEventBus modEventBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, FeatureConfig.SPEC, FeatureConfig.FILE_NAME);
         modEventBus.addListener(EventPriority.LOWEST, FeatureCreativeTabs::filter);
+        modEventBus.addListener(EmitterNetwork::register);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);

@@ -4,3 +4,4 @@ void_blocks = false
 ocean_blocks = false
 soulbound = false
 unusing = false
+particle_emitter = false

@@ -2,6 +2,8 @@
 
 A collection of small Minecraft additions as ideas come up. Built for **Minecraft 1.21.1**, **NeoForge 21.1.268**, and **Java 21**. Install the mod on both the client and server.
 
+Upcoming feature ideas and their requirements are tracked in [TODO.md](TODO.md).
+
 ## Feature configuration
 
 Start a world/server once to generate `config/chickensrandomthings-server.toml`. Pack authors can also copy the [example config](config-examples/chickensrandomthings-server.toml) into their pack's `config/` directory. Every feature defaults to enabled:
@@ -13,6 +15,7 @@ void_blocks = true
 ocean_blocks = true
 soulbound = true
 unusing = true
+particle_emitter = true
 ```
 
 Set a value to `false` and restart the world/server. Each block setting covers both its normal and inverted variants. Server settings automatically synchronize to clients. A file with the same name inside a world's `serverconfig/` directory overrides the global file, allowing different worlds to use different feature sets. For VS Code development runs, the global file is under `run/config/`.
@@ -58,6 +61,33 @@ M R M
 
 Craft a single block by itself to convert it to its inverted variant. Craft the inverted variant by itself to convert it back, one for one. Recipes unlock in the recipe book when the relevant material or opposite variant is obtained.
 
+## Particle emitter
+
+Right-click a **Particle Emitter** to open its editor. The searchable, paged browser includes every registered particle type, including particles from other mods. Tiles show translated names where available, with readable names generated from IDs otherwise. Search accepts names and IDs; pages stop at the first and last page. Visible tiles have private animated previews; hover a tile for its full ID, preview availability and behavior notes. The layout adapts to GUI scale, and the control panel supports the mouse wheel and draggable scrollbar.
+
+- **Emit:** particles per burst, burst interval, optional minimum/maximum lifetime override, point/box/sphere/ring volumes, per-axis volume radius and spawn offset. Timing controls use ticks; twenty ticks equal one second.
+- **Move:** custom or native motion, initial velocity and random velocity paired on each XYZ row, gravity (including negative gravity), drag and collision of particles with the world.
+- **Look:** start/end size, random size, start/end RGB color and opacity over lifetime. Color fields have live swatches and compact preset palettes; click a live swatch to copy the other endpoint for a uniform tint. Custom hex values remain available. Ordinary sprite particles are recolored while preserving their texture brightness and alpha, so colored sprites such as flames can change hue.
+- **Block:** independent model visibility and physical collision, always-on/powered/unpowered/pulse redstone modes, extra particle-options JSON, and copy/paste of the whole settings document. A pulse emits one burst per rising edge; continuous modes use the interval.
+
+**Apply** sends the draft to the server; **Close** discards unsaved edits. Mining an emitter preserves its configuration on the dropped item, and placing it restores the settings. Hidden, non-solid emitters remain selectable. Hold an emitter item in either hand to reveal hidden emitter models for editing.
+
+Some particles require extra data, such as a block, item or vibration target. The **Block** tab provides vanilla defaults and an editable options document using `/particle` JSON fields; modded types with additional required fields need their corresponding options. Native animation, environment checks and custom renderers may still end particles early or limit size/color/opacity controls; these limits are described in the particle hover notes. Effect spawners use a representative tile preview where available, while their actual child effects run in the world. The editor previews have their own bounded simulation and do not spawn particles into the world.
+
+Emitters generate particles locally on nearby clients and synchronize settings, rather than sending packets for each particle. The server config adds `features.particle_emitter` and these limits (including secondary particles):
+
+```toml
+[particle_limits]
+per_emitter = 512
+total = 4096
+spawn_per_tick = 256
+distance = 64
+```
+
+Client Decreased/Minimal particle settings reduce emission counts. Preview particles use a separate small budget. Resource reloads and world changes clear their caches and particle accounting.
+
+Craft one emitter with **three glass** across the top, **redstone–observer–redstone** across the middle, and **three smooth stone** across the bottom. Its model and texture come from `models/ParticleEmitter.bbmodel`; collision and selection use a simple full cube.
+
 ## Enchantments
 
 Both enchantments have one level and use Mending's treasure-enchantment acquisition pools: librarian books, fishing treasure and eligible enchanted loot. Their books are also available in the **Chickens Random Things** creative tab. They are compatible with Mending, Unbreaking and each other. With the experimental villager trade rebalance enabled, they join Mending's swamp-special trade pool.
@@ -98,6 +128,8 @@ After any graphics smoke test or benchmark, run `.\gradlew.bat prepareClientRun`
 Use `.\gradlew.bat runClient -PenchantmentSmoke` for the connected-client enchantment regression. It checks synchronized enchanted dirt and depleted gear, actual player death and network respawning, inventory slots and counts, normal death drops, and armor reactivation through Mending. Inventory screenshots go to `run/client-smoke/screenshots/enchantments-*.png`; the client closes automatically.
 
 Use `.\gradlew.bat runGameTestServer -PfeatureConfigSmoke` for the isolated all-disabled suite in `run/feature-config`. It checks saved content, inert behavior, blocked acquisition/placement, creative visibility, safe respawning from previously retained inventory, and datapack reloads. `.\gradlew.bat runClient -PfeatureConfigSmoke` adds a connected-client check with an enabled global file and a disabled world override, verifies synchronized recipes/tags and rendering, reloads datapacks, then verifies that settings unload on disconnect. Its screenshots are in `run/feature-config-client/screenshots`. These runs keep the normal development world's configuration separate.
+
+Use `.\gradlew.bat runClient -PemitterSmoke` for the connected-client emitter regression. It checks every vanilla particle's default options, opens the editor through the actual interaction/packet path, edits and applies appearance controls, verifies motion/size/color/lifetime numerically, checks hidden collision and redstone behavior, stresses secondary-effect budgets and reloads resources. Screenshots are saved to `run/client-smoke/screenshots/emitter-*.png`. Emitter GameTests also cover input bounds, save/load, mined-item settings, recipes, redstone mode selection and edit permissions.
 
 ## Ideas for later
 
