@@ -7,6 +7,7 @@ public enum Feature {
     SKY_BLOCKS("sky_blocks", "Sky Block and Inverted Sky Block."),
     VOID_BLOCKS("void_blocks", "Void Block and Inverted Void Block."),
     OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),
+    COLOR_BLOCKS("color_blocks", "Dimensions of Color: Color Block and Inverted Color Block."),
     SOULBOUND("soulbound", "Soulbound enchantment on all items."),
     UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra."),
     PARTICLE_EMITTER("particle_emitter", "Configurable particle emitter block.");
@@ -28,6 +29,7 @@ public enum Feature {
             case SKY -> SKY_BLOCKS;
             case VOID -> VOID_BLOCKS;
             case OCEAN -> OCEAN_BLOCKS;
+            case COLOR -> COLOR_BLOCKS;
         };
     }
 }

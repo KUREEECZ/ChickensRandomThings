@@ -41,6 +41,8 @@ public class ChickensRandomThings {
     public static final DeferredBlock<WindowBlock> INVERTED_VOID_BLOCK = window("inverted_void_block", WindowBlock.Effect.VOID, true);
     public static final DeferredBlock<WindowBlock> OCEAN_BLOCK = window("ocean_block", WindowBlock.Effect.OCEAN, false);
     public static final DeferredBlock<WindowBlock> INVERTED_OCEAN_BLOCK = window("inverted_ocean_block", WindowBlock.Effect.OCEAN, true);
+    public static final DeferredBlock<WindowBlock> COLOR_BLOCK = window("color_block", WindowBlock.Effect.COLOR, false);
+    public static final DeferredBlock<WindowBlock> INVERTED_COLOR_BLOCK = window("inverted_color_block", WindowBlock.Effect.COLOR, true);
     public static final DeferredBlock<EmitterBlock> PARTICLE_EMITTER = BLOCKS.register("particle_emitter", () ->
             new EmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).noOcclusion().dynamicShape()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmitterBlockEntity>> EMITTER_BLOCK_ENTITY =
@@ -50,7 +52,7 @@ public class ChickensRandomThings {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindowBlockEntity>> WINDOW_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("window", () -> BlockEntityType.Builder.of(WindowBlockEntity::new,
                     SKY_BLOCK.get(), INVERTED_SKY_BLOCK.get(), VOID_BLOCK.get(), INVERTED_VOID_BLOCK.get(),
-                    OCEAN_BLOCK.get(), INVERTED_OCEAN_BLOCK.get()).build(null));
+                    OCEAN_BLOCK.get(), INVERTED_OCEAN_BLOCK.get(), COLOR_BLOCK.get(), INVERTED_COLOR_BLOCK.get()).build(null));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -63,6 +65,8 @@ public class ChickensRandomThings {
                         output.accept(INVERTED_VOID_BLOCK.get());
                         output.accept(OCEAN_BLOCK.get());
                         output.accept(INVERTED_OCEAN_BLOCK.get());
+                        output.accept(COLOR_BLOCK.get());
+                        output.accept(INVERTED_COLOR_BLOCK.get());
                         output.accept(PARTICLE_EMITTER.get());
                         var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
@@ -88,6 +92,7 @@ public class ChickensRandomThings {
                             case SKY -> MapColor.LAPIS;
                             case VOID -> MapColor.COLOR_BLACK;
                             case OCEAN -> MapColor.COLOR_CYAN;
+                            case COLOR -> MapColor.SNOW;
                         })
                         .strength(3.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion()));
         ITEMS.registerSimpleBlockItem(name, block);

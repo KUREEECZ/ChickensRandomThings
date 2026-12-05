@@ -7,6 +7,8 @@
     "chickensrandomthings:inverted_void_block",
     "chickensrandomthings:ocean_block",
     "chickensrandomthings:inverted_ocean_block",
+    "chickensrandomthings:color_block",
+    "chickensrandomthings:inverted_color_block",
     "chickensrandomthings:particle_emitter"
   ]
 }

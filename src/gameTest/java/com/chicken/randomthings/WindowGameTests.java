@@ -31,7 +31,8 @@ public class WindowGameTests {
     private static List<WindowBlock> windows() {
         return List.of(ChickensRandomThings.SKY_BLOCK.get(), ChickensRandomThings.INVERTED_SKY_BLOCK.get(),
                 ChickensRandomThings.VOID_BLOCK.get(), ChickensRandomThings.INVERTED_VOID_BLOCK.get(),
-                ChickensRandomThings.OCEAN_BLOCK.get(), ChickensRandomThings.INVERTED_OCEAN_BLOCK.get());
+                ChickensRandomThings.OCEAN_BLOCK.get(), ChickensRandomThings.INVERTED_OCEAN_BLOCK.get(),
+                ChickensRandomThings.COLOR_BLOCK.get(), ChickensRandomThings.INVERTED_COLOR_BLOCK.get());
     }
 
     @GameTest(template = "empty")
@@ -43,7 +44,8 @@ public class WindowGameTests {
             helper.assertTrue(entity instanceof WindowBlockEntity, "Window block entity must exist");
             boolean initiallyActive = block == ChickensRandomThings.INVERTED_SKY_BLOCK.get()
                     || block == ChickensRandomThings.INVERTED_VOID_BLOCK.get()
-                    || block == ChickensRandomThings.INVERTED_OCEAN_BLOCK.get();
+                    || block == ChickensRandomThings.INVERTED_OCEAN_BLOCK.get()
+                    || block == ChickensRandomThings.INVERTED_COLOR_BLOCK.get();
             helper.assertTrue(block.isWindow(helper.getBlockState(pos)) == initiallyActive,
                     "Only inverted variants should start with the window active");
             for (Direction side : Direction.values()) {
@@ -83,7 +85,7 @@ public class WindowGameTests {
     @GameTest(template = "empty")
     public static void recipesProduceFourAndConvertBothWays(GameTestHelper helper) {
         List<WindowBlock> blocks = windows();
-        var materials = List.of(Items.LAPIS_LAZULI, Items.OBSIDIAN, Items.PRISMARINE_SHARD);
+        var materials = List.of(Items.LAPIS_LAZULI, Items.OBSIDIAN, Items.PRISMARINE_SHARD, Items.WHITE_WOOL);
         for (int pair = 0; pair < blocks.size() / 2; pair++) {
             WindowBlock normal = blocks.get(pair * 2);
             WindowBlock inverted = blocks.get(pair * 2 + 1);

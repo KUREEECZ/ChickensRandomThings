@@ -13,6 +13,7 @@ Start a world/server once to generate `config/chickensrandomthings-server.toml`.
 sky_blocks = true
 void_blocks = true
 ocean_blocks = true
+color_blocks = true
 soulbound = true
 unusing = true
 particle_emitter = true
@@ -26,7 +27,7 @@ Registered IDs and saved item data are preserved. Existing disabled window block
 
 ## Window blocks
 
-All six blocks are in the **Chickens Random Things** creative tab.
+All eight blocks are in the **Chickens Random Things** creative tab.
 
 | Block | Without redstone power | With redstone power |
 | --- | --- | --- |
@@ -36,6 +37,8 @@ All six blocks are in the **Chickens Random Things** creative tab.
 | Inverted Void Block | End portal effect | Inverted void block texture |
 | Ocean Block | Ocean block texture | Procedural ocean window |
 | Inverted Ocean Block | Procedural ocean window | Inverted ocean block texture |
+| Color Block | Color block texture | Colored sky and fog |
+| Inverted Color Block | Colored sky and fog | Inverted color block texture |
 
 The effect covers every exposed face. Matching active windows join seamlessly, including normal/inverted pairs. They retain full block collision and can be mined with a pickaxe, preserving their variant. The void effect is decorative and does not teleport entities.
 
@@ -47,7 +50,7 @@ Ocean quality follows Minecraft's **Graphics** setting: **Fast** uses the origin
 
 ### Crafting
 
-All three base recipes produce **4 blocks**:
+All four base recipes produce **4 blocks**:
 
 ```text
 M R M
@@ -58,8 +61,19 @@ M R M
 - **Sky Block:** `M` = lapis lazuli; `R` = redstone dust.
 - **Void Block:** `M` = obsidian; `R` = redstone dust.
 - **Ocean Block:** `M` = prismarine shards; `R` = redstone dust.
+- **Color Block:** `M` = wool of any colors, including a mixture; `R` = redstone dust.
 
 Craft a single block by itself to convert it to its inverted variant. Craft the inverted variant by itself to convert it back, one for one. Recipes unlock in the recipe book when the relevant material or opposite variant is obtained.
+
+### Dimensions of Color
+
+Color windows display a procedural sky fading into dense fog in one of the 16 vanilla dye colors. Floating cubes have shaded faces and subtle variations of the chosen color, becoming fainter with distance so the fog has visible depth. Each cube slowly rotates around its own center with a varied axis, direction and full-turn period of two to five minutes; face lighting follows the rotation. Animation uses world time with smooth partial ticks, pauses with the world, and loops seamlessly. Their centers stay anchored as the camera moves, giving perspective and parallax, including when looking down. There is no floor or cloud layer. The view uses the actual camera projection, including head bob and FOV, so adjoining windows share a continuous view and angled faces do not warp it.
+
+The cube field is one cached mesh of 729 cubes, rendered once per requested frame into a shared image for every color window. Geometry wraps around the observer beyond a soft fog fade, keeping the scene infinite without a growing object count. The capture is capped at 1280x720 on Fancy/Fabulous and 960x540 on Fast, preserving the viewport's aspect ratio. Its half-float material data prevents visible fog quantization bands, with bilinear upsampling at higher screen resolutions. Windows composite that same image with their own dye tint at native resolution. Cubes need no texture assets, entities, server ticks, or per-pixel ray marching. Different colors still share one window render buffer using per-vertex tints; the capture pass runs only while active color windows request it.
+
+Newly placed blocks start white. Right-click with a dye to recolor the active view without consuming the dye. Two quick clicks recolor the target and its six face-sharing neighbors; three quick clicks recolor the entire connected group of loaded, editable color windows, including both variants. Each click must use the same dye, hand and target within ten ticks (half a second) of the previous click. Large connected groups recolor gradually in bounded server batches. Changing the dye or target starts a new gesture and cancels that player's unfinished fill.
+
+The chosen color is saved with the placed block, synchronized to clients, and preserved when redstone switches it. Dyeing also works while inactive, but the casing and inventory textures never change color. Mining drops the ordinary variant without its selected color, so placing it again starts white. Original casing artwork is in `textures/ColorBlock.png` and `textures/InvertedColorBlock.png`; Minecraft-ready copies use `color_block.png` and `inverted_color_block.png` in the block textures directory. Pack authors can disable both variants with `features.color_blocks`.
 
 ## Particle emitter
 
@@ -130,6 +144,10 @@ Use `.\gradlew.bat runClient -PenchantmentSmoke` for the connected-client enchan
 Use `.\gradlew.bat runGameTestServer -PfeatureConfigSmoke` for the isolated all-disabled suite in `run/feature-config`. It checks saved content, inert behavior, blocked acquisition/placement, creative visibility, safe respawning from previously retained inventory, and datapack reloads. `.\gradlew.bat runClient -PfeatureConfigSmoke` adds a connected-client check with an enabled global file and a disabled world override, verifies synchronized recipes/tags and rendering, reloads datapacks, then verifies that settings unload on disconnect. Its screenshots are in `run/feature-config-client/screenshots`. These runs keep the normal development world's configuration separate.
 
 Use `.\gradlew.bat runClient -PemitterSmoke` for the connected-client emitter regression. It checks every vanilla particle's default options, opens the editor through the actual interaction/packet path, edits and applies appearance controls, verifies motion/size/color/lifetime numerically, checks hidden collision and redstone behavior, stresses secondary-effect budgets and reloads resources. Screenshots are saved to `run/client-smoke/screenshots/emitter-*.png`. Emitter GameTests also cover input bounds, save/load, mined-item settings, recipes, redstone mode selection and edit permissions.
+
+Use `.\gradlew.bat runClient -PcolorSmoke` for the Dimensions of Color client check. It samples all 16 dyes rendered together, exercises single/double/triple clicks through the real interaction packets, checks client color synchronization and dye counts, captures white/angled/top views in Fast/Fancy/Fabulous, reloads resources, and compares inactive casing pixels before and after dyeing. Screenshots are saved to `run/client-smoke/screenshots/color-*.png`. Server GameTests cover connected fills across batches, cancellation, gesture resets, saved colors, mining/placement reset, recipes and disabled behavior.
+
+Use `.\gradlew.bat runClient -PcolorCubeBenchmark` to measure the original color gradient, stationary cubes, spinning cubes, and the Fancy ocean shader. Both cube timings include the full shared capture and color-window composite; the report also gives the rotation delta. GPU timestamps alternate variants after warmup, covering full-screen 1080p/1440p/4K views, looking down, a 256x256 window, and Fast capture quality. The check verifies cube visibility, movement parallax, fixed-camera rotation and a seamless animation loop. GPU details, median/p95 timings and comparison images go to `build/reports/color-cubes/`. These are isolated pass costs, not whole-game FPS. Combine `-PcolorSmoke -PcolorCubeBenchmark` to run both checks in one client; it exits automatically when they finish.
 
 ## Ideas for later
 

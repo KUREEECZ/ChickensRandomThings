@@ -1,6 +1,6 @@
 # Feature TODO
 
-Planned additions, not yet implemented. Each feature should have its own server config toggle, following the existing feature configuration.
+Feature backlog and implementation status. Each feature should have its own server config toggle, following the existing feature configuration.
 
 ## Simple Lights
 
@@ -10,13 +10,13 @@ Use a minimal texture with a clear, solid color. Each block emits light. Recipe 
 
 ## Dimensions of Color
 
-- [ ] Add a window block showing a world that fades into its selected color.
+- [x] Add normal and inverted window blocks showing a sky that fades into the selected color.
 
-Craft it using wool of any color. The placed block starts white, regardless of the wool used. It displays a decorative window effect.
+Craft four using five wool of any colors in the corners and center, with four redstone in the other slots. Convert normal and inverted variants one for one by crafting either alone. The placed block starts white, regardless of the wool used. The active view is a procedural colored sky and fog, without a floor. Floating cubes with subtle color variation and shaded faces slowly rotate around their own centers and fade into the fog with distance. They use a bounded, shared capture rather than adding entities or tracing cubes per pixel. Dye changes only the active view; the supplied casing textures remain unchanged.
 
 Click with any dye to set its color without consuming the dye. A quick double-click with a dye also recolors the immediately adjacent blocks of this type. A quick triple-click recolors all connected blocks of this type. Breaking the block discards its selected color; placing it again starts white.
 
-Before implementation, settle the wool recipe, the window scene, the quick-click timing, and whether adjacency includes only shared faces or also edges/corners.
+Repeated clicks use the same dye, hand and target, with at most ten ticks (half a second) between clicks. Adjacency means shared faces. Connected recoloring includes both variants and processes loaded, editable blocks in small server batches. The selected color survives saving and redstone changes. The feature config toggle is `features.color_blocks`.
 
 ## Scraping Table
 

@@ -1,6 +1,7 @@
 package com.chicken.randomthings;
 
 import com.chicken.randomthings.client.SkyCapture;
+import com.chicken.randomthings.client.ColorCubeCapture;
 import com.chicken.randomthings.client.WindowBlockRenderer;
 import com.chicken.randomthings.client.WindowRenderTypes;
 import com.chicken.randomthings.client.emitter.EmitterParticles;
@@ -26,9 +27,12 @@ public class ChickensRandomThingsClient {
         NeoForge.EVENT_BUS.addListener(EmitterParticles::onTick);
         NeoForge.EVENT_BUS.addListener(EmitterParticles::logout);
         modEventBus.addListener(WindowRenderTypes::registerShaders);
+        modEventBus.addListener(ColorCubeCapture::registerShaders);
         NeoForge.EVENT_BUS.addListener(SkyCapture::afterSky);
-        NeoForge.EVENT_BUS.addListener(WindowRenderTypes::updateOceanView);
+        NeoForge.EVENT_BUS.addListener(WindowRenderTypes::updateWindowView);
+        NeoForge.EVENT_BUS.addListener(ColorCubeCapture::afterSky);
         NeoForge.EVENT_BUS.addListener(SkyCapture::onLogout);
         NeoForge.EVENT_BUS.addListener(WindowRenderTypes::onLogout);
+        NeoForge.EVENT_BUS.addListener(ColorCubeCapture::onLogout);
     }
 }

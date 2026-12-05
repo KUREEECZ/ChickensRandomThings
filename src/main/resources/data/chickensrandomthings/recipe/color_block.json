@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MRM",
+    "RMR",
+    "MRM"
+  ],
+  "key": {
+    "M": {
+      "tag": "minecraft:wool"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "chickensrandomthings:color_block",
+    "count": 4
+  }
+}

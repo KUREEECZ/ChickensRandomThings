@@ -40,7 +40,8 @@ public final class FeatureConfigGameTests {
         var player = EnchantmentGameTests.player(helper);
         for (WindowBlock block : List.of(ChickensRandomThings.SKY_BLOCK.get(), ChickensRandomThings.INVERTED_SKY_BLOCK.get(),
                 ChickensRandomThings.VOID_BLOCK.get(), ChickensRandomThings.INVERTED_VOID_BLOCK.get(),
-                ChickensRandomThings.OCEAN_BLOCK.get(), ChickensRandomThings.INVERTED_OCEAN_BLOCK.get())) {
+                ChickensRandomThings.OCEAN_BLOCK.get(), ChickensRandomThings.INVERTED_OCEAN_BLOCK.get(),
+                ChickensRandomThings.COLOR_BLOCK.get(), ChickensRandomThings.INVERTED_COLOR_BLOCK.get())) {
             BlockPos pos = new BlockPos(2, 1, 2);
             for (boolean powered : new boolean[]{false, true}) {
                 var state = block.defaultBlockState().setValue(WindowBlock.POWERED, powered);
@@ -64,6 +65,14 @@ public final class FeatureConfigGameTests {
                     "Disabled content remains in creative search");
         }
         player.giveExperienceLevels(100);
+        var colorPos = new BlockPos(2, 1, 2);
+        helper.setBlock(colorPos, ChickensRandomThings.INVERTED_COLOR_BLOCK.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.RED_DYE));
+        helper.getBlockState(colorPos).useItemOn(player.getMainHandItem(), helper.getLevel(), player,
+                InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(helper.absolutePos(colorPos)),
+                        Direction.UP, helper.absolutePos(colorPos), false));
+        helper.assertTrue(((com.chicken.randomthings.block.WindowBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(colorPos)))
+                .color() == net.minecraft.world.item.DyeColor.WHITE, "Disabled color windows still accept dye");
         var emitterPos = new BlockPos(2, 1, 2);
         helper.setBlock(emitterPos, ChickensRandomThings.PARTICLE_EMITTER.get().defaultBlockState()
                 .setValue(com.chicken.randomthings.emitter.EmitterBlock.VISIBLE, false));

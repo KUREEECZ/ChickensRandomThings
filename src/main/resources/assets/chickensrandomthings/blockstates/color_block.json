@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "chickensrandomthings:block/color_block"
+    },
+    "powered=true": {
+      "model": "chickensrandomthings:block/color_block"
+    }
+  }
+}

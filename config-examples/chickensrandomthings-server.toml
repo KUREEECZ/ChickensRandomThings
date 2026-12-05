@@ -10,6 +10,8 @@ sky_blocks = true
 void_blocks = true
 # Includes Ocean Block and Inverted Ocean Block.
 ocean_blocks = true
+# Includes both Dimensions of Color window variants.
+color_blocks = true
 # Soulbound enchantment on all items.
 soulbound = true
 # Unusing enchantment, including armor, shields and elytra.

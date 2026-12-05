@@ -42,32 +42,42 @@ public class WindowBlockRenderer implements BlockEntityRenderer<WindowBlockEntit
             type = WindowRenderTypes.SKY;
         } else if (block.effect() == WindowBlock.Effect.OCEAN) {
             type = WindowRenderTypes.OCEAN;
+        } else if (block.effect() == WindowBlock.Effect.COLOR) {
+            ColorCubeCapture.request();
+            type = WindowRenderTypes.COLOR;
         }
+        int tint = block.effect() == WindowBlock.Effect.COLOR ? entity.color().getTextureDiffuseColor() : 0;
         VertexConsumer vertices = buffers.getBuffer(type);
         Matrix4f pose = poses.last().pose();
-        // Full cube faces, wound outwards. Position-only vertices work with both shaders.
+        // Full cube faces, wound outwards. Only color windows add a per-vertex tint;
+        // different dyes can share one buffer without a per-block shader uniform.
         for (Direction face : Direction.values()) {
             BlockPos neighbor = entity.getBlockPos().relative(face);
             if (!Block.shouldRenderFace(state, entity.getLevel(), entity.getBlockPos(), face, neighbor)) {
                 continue;
             }
             switch (face) {
-                case SOUTH -> quad(vertices, pose, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1);
-                case NORTH -> quad(vertices, pose, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0);
-                case EAST -> quad(vertices, pose, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1);
-                case WEST -> quad(vertices, pose, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0);
-                case DOWN -> quad(vertices, pose, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1);
-                case UP -> quad(vertices, pose, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0);
+                case SOUTH -> quad(vertices, pose, tint, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1);
+                case NORTH -> quad(vertices, pose, tint, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0);
+                case EAST -> quad(vertices, pose, tint, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1);
+                case WEST -> quad(vertices, pose, tint, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0);
+                case DOWN -> quad(vertices, pose, tint, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1);
+                case UP -> quad(vertices, pose, tint, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0);
             }
         }
     }
 
-    private static void quad(VertexConsumer vertices, Matrix4f pose,
+    private static void quad(VertexConsumer vertices, Matrix4f pose, int tint,
                              float ax, float ay, float az, float bx, float by, float bz,
                              float cx, float cy, float cz, float dx, float dy, float dz) {
-        vertices.addVertex(pose, ax, ay, az);
-        vertices.addVertex(pose, bx, by, bz);
-        vertices.addVertex(pose, cx, cy, cz);
-        vertices.addVertex(pose, dx, dy, dz);
+        vertex(vertices, pose, tint, ax, ay, az);
+        vertex(vertices, pose, tint, bx, by, bz);
+        vertex(vertices, pose, tint, cx, cy, cz);
+        vertex(vertices, pose, tint, dx, dy, dz);
+    }
+
+    private static void vertex(VertexConsumer vertices, Matrix4f pose, int tint, float x, float y, float z) {
+        vertices.addVertex(pose, x, y, z);
+        if (tint != 0) vertices.setColor(tint);
     }
 }

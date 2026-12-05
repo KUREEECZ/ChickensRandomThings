@@ -1,0 +1,13 @@
+{
+  "vertex": "chickensrandomthings:color_window",
+  "fragment": "chickensrandomthings:color_window",
+  "attributes": ["Position", "Color"],
+  "samplers": [{"name": "Sampler0"}],
+  "uniforms": [
+    {"name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ColorInverseViewProjection", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ColorViewportSize", "type": "float", "count": 2, "values": [1, 1]},
+    {"name": "ColorCubesReady", "type": "float", "count": 1, "values": [0]}
+  ]
+}
