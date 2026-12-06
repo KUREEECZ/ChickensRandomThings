@@ -5,6 +5,9 @@ import com.chicken.randomthings.block.WindowBlockEntity;
 import com.chicken.randomthings.block.SimpleLightBlock;
 import com.chicken.randomthings.block.ScrapingTableBlock;
 import com.chicken.randomthings.scraping.ScrapingMenu;
+import com.chicken.randomthings.sign.MetalSignBlock;
+import com.chicken.randomthings.sign.MetalWallSignBlock;
+import com.chicken.randomthings.sign.MetalSignBlockEntity;
 import com.chicken.randomthings.config.Feature;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -20,6 +23,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.flag.FeatureFlags;
@@ -27,6 +32,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.Mod;
@@ -34,6 +40,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(ChickensRandomThings.MODID)
@@ -61,6 +68,15 @@ public class ChickensRandomThings {
     public static final DeferredBlock<ScrapingTableBlock> SCRAPING_TABLE = BLOCKS.register("scraping_table", () ->
             new ScrapingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
     static { ITEMS.registerSimpleBlockItem("scraping_table", SCRAPING_TABLE); }
+    public static final DeferredBlock<MetalSignBlock> METAL_SIGN = BLOCKS.register("metal_sign", () -> new MetalSignBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(2).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<MetalWallSignBlock> METAL_WALL_SIGN = BLOCKS.register("metal_wall_sign", () -> new MetalWallSignBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(2).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredItem<SignItem> METAL_SIGN_ITEM = ITEMS.register("metal_sign", () ->
+            new SignItem(new Item.Properties().stacksTo(16), METAL_SIGN.get(), METAL_WALL_SIGN.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalSignBlockEntity>> METAL_SIGN_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("metal_sign", () -> BlockEntityType.Builder.of(MetalSignBlockEntity::new,
+                    METAL_SIGN.get(), METAL_WALL_SIGN.get()).build(null));
     public static final DeferredBlock<EmitterBlock> PARTICLE_EMITTER = BLOCKS.register("particle_emitter", () ->
             new EmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).noOcclusion().dynamicShape()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmitterBlockEntity>> EMITTER_BLOCK_ENTITY =
@@ -87,6 +103,7 @@ public class ChickensRandomThings {
                         output.accept(INVERTED_COLOR_BLOCK.get());
                         SIMPLE_LIGHTS.values().forEach(block -> output.accept(block.get()));
                         output.accept(SCRAPING_TABLE.get());
+                        output.accept(METAL_SIGN_ITEM.get());
                         output.accept(PARTICLE_EMITTER.get());
                         var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(

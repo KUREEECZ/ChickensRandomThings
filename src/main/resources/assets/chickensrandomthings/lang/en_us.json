@@ -40,5 +40,7 @@
   "block.chickensrandomthings.red_light": "Red Light",
   "block.chickensrandomthings.black_light": "Black Light",
   "block.chickensrandomthings.scraping_table": "Scraping Table",
-  "container.chickensrandomthings.scraping_paid": "Paid"
+  "container.chickensrandomthings.scraping_paid": "Paid",
+  "block.chickensrandomthings.metal_sign": "Metal Sign",
+  "block.chickensrandomthings.metal_wall_sign": "Metal Wall Sign"
 }

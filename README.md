@@ -16,6 +16,7 @@ ocean_blocks = true
 color_blocks = true
 simple_lights = true
 scraping_table = true
+metal_signs = true
 soulbound = true
 unusing = true
 particle_emitter = true
@@ -94,6 +95,14 @@ G S G
 Recolor **eight lights** by surrounding one dye with eight lights. The input lights can be any mixture of colors; the output is eight lights matching the dye. Recipes accept dyes through the standard `c:dyes/<color>` tags, and recoloring uses `chickensrandomthings:simple_lights`.
 
 Set `features.simple_lights = false` to hide the family and its crafting/recoloring recipes and prevent placement. Existing lights stay registered and keep their appearance, but stop emitting light. Loaded saved chunks recheck these light sources so disabling or re-enabling the feature updates stored lighting.
+
+## Metal Signs
+
+Metal Signs have two widely spaced legs and use the vanilla sign editor, with four lines of independent text on each side. Dyes, glow ink, ink sacs, honeycomb waxing, waterlogging, rotation, and wall placement follow vanilla behavior. Wall placement hides the legs. Sneak-place against another sign to extend a horizontal chain, including mixed metal/vanilla chains. Craft six with six iron ingots across the first two rows and iron nuggets in both bottom corners. The feature toggle is `features.metal_signs`.
+
+The painted texture is **`textures/MetalSign.png`**, at **64 × 32 pixels**. Its labeled layout is in **`textures/MetalSign-UV.svg`**. Keep the image dimensions and UV positions when repainting. The front panel occupies x=2–25, y=2–13; the back occupies x=28–51, y=2–13. Each leg has its own UV island. The board is three model pixels thick, with its existing two-pixel edge UVs stretched to fit, preserving the painting's layout. Front/back text is moved outward to remain above the thicker surfaces. The game texture is `src/main/resources/assets/chickensrandomthings/textures/entity/signs/metal.png`; copying the painted texture there updates the placed signs, editor preview, and inventory model together.
+
+The custom model layer changes only the mod's metal sign material; vanilla sign models and text rendering are preserved. Metal signs use their own registered sign block entity, with vanilla text editing, synchronization, saving and editor-lock ticking.
 
 ## Scraping Table
 
@@ -192,6 +201,8 @@ Use `.\gradlew.bat runClient -PcolorCubeBenchmark` to measure the original color
 Use `.\gradlew.bat runClient -PlightSmoke` for the Simple Lights client check. It verifies all 16 block/item tint handlers, baked texture/tint indices and night-time rendered colors, reloads resources, and checks real illumination and light removal. Screenshots are saved to `run/client-smoke/screenshots/lights-*.png`. Server GameTests check crafting four lights, recoloring eight mixed-color lights, whole-block drops, light propagation and disabled behavior. The test client exits automatically after passing.
 
 Use `.\gradlew.bat runClient -PscrapingSmoke` for the Scraping Table client check. It opens the screen through a real block interaction, moves inputs and collects both output orders through inventory packets, checks insufficient XP, closes with one paid output remaining, performs a second extraction, verifies item data, and reloads the chisel texture. Screenshots are saved to `run/client-smoke/screenshots/scraping-*.png`. Server GameTests additionally cover preview cancellation, hotbar pickup, full inventories, stackable Soulbound sources, curses, costs above 40, and feature disabling. The test client exits automatically after passing.
+
+Use `.\gradlew.bat runClient -PmetalSignSmoke` for the Metal Sign client check. It verifies the two-legged layer, unchanged vanilla signs, native front/back text editing, visible text pixels on all four editor lines for both faces, dye/glow/wax interactions, the inventory texture and resource reloads. Screenshots are saved to `run/client-smoke/screenshots/metal-sign-*.png`. Server GameTests cover standing and wall placement, rotation, waterlogging, saved text, support removal, recipe/drops, and feature disabling.
 
 ## Ideas for later
 

@@ -10,6 +10,9 @@
     "EnchantmentHelperUnusingMixin"
   ],
   "client": [
+    "client.MetalSignLayerMixin",
+    "client.MetalSignTextMixin",
+    "client.MetalSignEditorMixin",
     "client.LevelRendererCloudsMixin",
     "client.EmitterParticleMixin",
     "client.EmitterQuadAccessor",

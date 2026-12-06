@@ -38,6 +38,25 @@ public final class FeatureConfigGameTests {
         for (Feature feature : Feature.values()) helper.assertTrue(!feature.isEnabled(), "Config file was not loaded: " + feature);
         verifyAcquisition(helper);
         var player = EnchantmentGameTests.player(helper);
+        var signPos = new BlockPos(2, 1, 2); var signAbsolute = helper.absolutePos(signPos);
+        helper.setBlock(signPos.below(), Blocks.STONE); helper.setBlock(signPos, Blocks.AIR);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ChickensRandomThings.METAL_SIGN_ITEM.get()));
+        var signSupport = signAbsolute.below();
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(signSupport).add(0, .5, 0), Direction.UP, signSupport, false)));
+        helper.assertBlockPresent(Blocks.AIR, signPos);
+        for (var block : List.of(ChickensRandomThings.METAL_SIGN.get(), ChickensRandomThings.METAL_WALL_SIGN.get())) {
+            helper.setBlock(signPos, block);
+            var sign = (net.minecraft.world.level.block.entity.SignBlockEntity) helper.getLevel().getBlockEntity(signAbsolute);
+            block.openTextEdit(player, sign, true);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BLUE_DYE));
+            helper.getBlockState(signPos).useItemOn(player.getMainHandItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(signAbsolute), Direction.NORTH, signAbsolute, false));
+            helper.assertTrue(sign.getPlayerWhoMayEdit() == null && sign.getFrontText().getColor() == net.minecraft.world.item.DyeColor.BLACK
+                    && sign.getBackText().getColor() == net.minecraft.world.item.DyeColor.BLACK
+                    && player.getMainHandItem().getCount() == 1, "Disabled metal sign can still be edited or dyed");
+        }
+        helper.setBlock(signPos, Blocks.AIR);
         for (WindowBlock block : List.of(ChickensRandomThings.SKY_BLOCK.get(), ChickensRandomThings.INVERTED_SKY_BLOCK.get(),
                 ChickensRandomThings.VOID_BLOCK.get(), ChickensRandomThings.INVERTED_VOID_BLOCK.get(),
                 ChickensRandomThings.OCEAN_BLOCK.get(), ChickensRandomThings.INVERTED_OCEAN_BLOCK.get(),

@@ -26,6 +26,22 @@ Inputs are an enchanted item and an ordinary book. Enchanted books must contain 
 
 The table uses the supplied `models/ScrapingTable.json` model and `models/ScrapingTable.png` texture for both its placed and item appearances, with a full-width hitbox at enchanting-table height (12/16 of a block). Its anvil-style screen uses `textures/UIChisel.png`, has plus signs on both sides of the arrow, and has no rename field. The first enchantment follows vanilla tooltip order, with registry-ID order for modded enchantments outside that tag. Cost is the vanilla anvil book multiplier times enchantment level, minimum one level, without a 40-level cap. Either output can be collected first; payment and input consumption happen once, and closing returns unused inputs and paid outputs. Craft it from one iron ingot above a crafting table, with three stone blocks below. The feature toggle is `features.scraping_table`.
 
+## Metal Signs
+
+- [x] Add metal signs supported by two widely spaced legs.
+
+Metal Signs use the vanilla editor and independent text on both sides, with native dyes, glowing text, waxing, rotation, waterlogging, and wall placement. The standing model has two widely spaced legs; wall placement hides them. Craft six from six iron ingots in the top two rows and two iron nuggets in the bottom corners. The feature toggle is `features.metal_signs`.
+
+- [x] Replace the temporary texture with the user's painted version.
+
+The board is three model pixels thick, with text positioned just outside both faces. Its original UV layout is preserved. Paint `textures/MetalSign.png` (64 × 32), using `textures/MetalSign-UV.svg` as the layout guide. The same texture is used for the placed model, vanilla editor preview, and inventory item. Other material variants are still to be decided.
+
+## Floating Signs
+
+- [ ] Add floating signs with a futuristic appearance.
+
+They should hover without visible supports and work like normal signs for writing and displaying text. Models, textures, and a crafting recipe are still to be decided.
+
 ## Info Book
 
 - [ ] Add an in-game guide book explaining the mod's assorted items, blocks, and features.

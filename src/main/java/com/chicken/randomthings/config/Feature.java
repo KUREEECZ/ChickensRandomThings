@@ -10,6 +10,7 @@ public enum Feature {
     COLOR_BLOCKS("color_blocks", "Dimensions of Color: Color Block and Inverted Color Block."),
     SIMPLE_LIGHTS("simple_lights", "Solid, always-on light blocks in all 16 vanilla dye colors."),
     SCRAPING_TABLE("scraping_table", "Extract the first enchantment into a book at the Scraping Table."),
+    METAL_SIGNS("metal_signs", "Two-legged metal signs, including wall placement."),
     SOULBOUND("soulbound", "Soulbound enchantment on all items."),
     UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra."),
     PARTICLE_EMITTER("particle_emitter", "Configurable particle emitter block.");
