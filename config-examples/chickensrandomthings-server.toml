@@ -12,6 +12,8 @@ void_blocks = true
 ocean_blocks = true
 # Includes both Dimensions of Color window variants.
 color_blocks = true
+# All 16 always-on colored light blocks.
+simple_lights = true
 # Soulbound enchantment on all items.
 soulbound = true
 # Unusing enchantment, including armor, shields and elytra.

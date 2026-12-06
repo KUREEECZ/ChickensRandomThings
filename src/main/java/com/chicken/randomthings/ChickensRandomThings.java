@@ -2,6 +2,11 @@ package com.chicken.randomthings;
 
 import com.chicken.randomthings.block.WindowBlock;
 import com.chicken.randomthings.block.WindowBlockEntity;
+import com.chicken.randomthings.block.SimpleLightBlock;
+import com.chicken.randomthings.config.Feature;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 import com.chicken.randomthings.enchantment.ModEnchantments;
 import com.chicken.randomthings.config.FeatureConfig;
 import com.chicken.randomthings.config.FeatureCreativeTabs;
@@ -12,8 +17,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -43,6 +50,7 @@ public class ChickensRandomThings {
     public static final DeferredBlock<WindowBlock> INVERTED_OCEAN_BLOCK = window("inverted_ocean_block", WindowBlock.Effect.OCEAN, true);
     public static final DeferredBlock<WindowBlock> COLOR_BLOCK = window("color_block", WindowBlock.Effect.COLOR, false);
     public static final DeferredBlock<WindowBlock> INVERTED_COLOR_BLOCK = window("inverted_color_block", WindowBlock.Effect.COLOR, true);
+    public static final Map<DyeColor, DeferredBlock<SimpleLightBlock>> SIMPLE_LIGHTS = lights();
     public static final DeferredBlock<EmitterBlock> PARTICLE_EMITTER = BLOCKS.register("particle_emitter", () ->
             new EmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).noOcclusion().dynamicShape()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmitterBlockEntity>> EMITTER_BLOCK_ENTITY =
@@ -67,6 +75,7 @@ public class ChickensRandomThings {
                         output.accept(INVERTED_OCEAN_BLOCK.get());
                         output.accept(COLOR_BLOCK.get());
                         output.accept(INVERTED_COLOR_BLOCK.get());
+                        SIMPLE_LIGHTS.values().forEach(block -> output.accept(block.get()));
                         output.accept(PARTICLE_EMITTER.get());
                         var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
@@ -97,5 +106,18 @@ public class ChickensRandomThings {
                         .strength(3.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion()));
         ITEMS.registerSimpleBlockItem(name, block);
         return block;
+    }
+
+    private static Map<DyeColor, DeferredBlock<SimpleLightBlock>> lights() {
+        var lights = new EnumMap<DyeColor, DeferredBlock<SimpleLightBlock>>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName() + "_light";
+            var block = BLOCKS.register(name, () -> new SimpleLightBlock(color, BlockBehaviour.Properties.of()
+                    .mapColor(color.getMapColor()).strength(.3F).sound(SoundType.GLASS).lightLevel(state -> 15)
+                    .emissiveRendering((state, level, pos) -> Feature.SIMPLE_LIGHTS.isEnabled())));
+            ITEMS.registerSimpleBlockItem(name, block);
+            lights.put(color, block);
+        }
+        return Collections.unmodifiableMap(lights);
     }
 }

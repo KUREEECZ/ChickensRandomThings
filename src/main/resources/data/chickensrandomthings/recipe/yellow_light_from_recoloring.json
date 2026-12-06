@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "chickensrandomthings:recolor_lights",
+  "pattern": [
+    "LLL",
+    "LDL",
+    "LLL"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:dyes/yellow"
+    },
+    "L": {
+      "tag": "chickensrandomthings:simple_lights"
+    }
+  },
+  "result": {
+    "id": "chickensrandomthings:yellow_light",
+    "count": 8
+  }
+}

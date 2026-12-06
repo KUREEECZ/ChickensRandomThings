@@ -65,6 +65,18 @@ public final class FeatureConfigGameTests {
                     "Disabled content remains in creative search");
         }
         player.giveExperienceLevels(100);
+        for (var entry : ChickensRandomThings.SIMPLE_LIGHTS.values()) {
+            var block = entry.get(); var local = new BlockPos(2, 1, 2); var absolute = helper.absolutePos(local);
+            helper.setBlock(local, block); var state = helper.getBlockState(local);
+            helper.assertTrue(state.getLightEmission(helper.getLevel(), absolute) == 0
+                    && !state.emissiveRendering(helper.getLevel(), absolute), "Disabled light still emits or renders emissively");
+            helper.setBlock(local, Blocks.AIR); helper.setBlock(local.below(), Blocks.STONE);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block));
+            var support = absolute.below();
+            block.asItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(support).add(0, .5, 0), Direction.UP, support, false)));
+            helper.assertBlockPresent(Blocks.AIR, local);
+        }
         var colorPos = new BlockPos(2, 1, 2);
         helper.setBlock(colorPos, ChickensRandomThings.INVERTED_COLOR_BLOCK.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.RED_DYE));

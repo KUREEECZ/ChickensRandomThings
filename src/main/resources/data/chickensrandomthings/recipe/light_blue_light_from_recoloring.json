@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "chickensrandomthings:recolor_lights",
+  "pattern": [
+    "LLL",
+    "LDL",
+    "LLL"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:dyes/light_blue"
+    },
+    "L": {
+      "tag": "chickensrandomthings:simple_lights"
+    }
+  },
+  "result": {
+    "id": "chickensrandomthings:light_blue_light",
+    "count": 8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "chickensrandomthings:recolor_lights",
+  "pattern": [
+    "LLL",
+    "LDL",
+    "LLL"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:dyes/pink"
+    },
+    "L": {
+      "tag": "chickensrandomthings:simple_lights"
+    }
+  },
+  "result": {
+    "id": "chickensrandomthings:pink_light",
+    "count": 8
+  }
+}

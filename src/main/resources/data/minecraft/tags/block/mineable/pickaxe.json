@@ -9,6 +9,22 @@
     "chickensrandomthings:inverted_ocean_block",
     "chickensrandomthings:color_block",
     "chickensrandomthings:inverted_color_block",
-    "chickensrandomthings:particle_emitter"
+    "chickensrandomthings:particle_emitter",
+    "chickensrandomthings:white_light",
+    "chickensrandomthings:orange_light",
+    "chickensrandomthings:magenta_light",
+    "chickensrandomthings:light_blue_light",
+    "chickensrandomthings:yellow_light",
+    "chickensrandomthings:lime_light",
+    "chickensrandomthings:pink_light",
+    "chickensrandomthings:gray_light",
+    "chickensrandomthings:light_gray_light",
+    "chickensrandomthings:cyan_light",
+    "chickensrandomthings:purple_light",
+    "chickensrandomthings:blue_light",
+    "chickensrandomthings:brown_light",
+    "chickensrandomthings:green_light",
+    "chickensrandomthings:red_light",
+    "chickensrandomthings:black_light"
   ]
 }

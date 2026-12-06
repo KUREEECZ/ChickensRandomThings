@@ -2,6 +2,7 @@ package com.chicken.randomthings.config;
 
 import com.chicken.randomthings.ChickensRandomThings;
 import com.chicken.randomthings.block.WindowBlock;
+import com.chicken.randomthings.block.SimpleLightBlock;
 import com.chicken.randomthings.emitter.EmitterBlock;
 import java.util.HashMap;
 import java.util.List;
@@ -27,6 +28,7 @@ public final class FeatureAvailability {
     private FeatureAvailability() {}
 
     public static boolean isDisabledContent(ItemStack stack) {
+        if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof SimpleLightBlock) return !Feature.SIMPLE_LIGHTS.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof EmitterBlock) return !Feature.PARTICLE_EMITTER.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof WindowBlock block) {
             return !Feature.forEffect(block.effect()).isEnabled();

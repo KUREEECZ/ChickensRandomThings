@@ -22,5 +22,21 @@
   "enchantment.chickensrandomthings.soulbound.desc": "Keeps this item in your inventory when you die.",
   "enchantment.chickensrandomthings.unusing.desc": "Stops this item from working at low durability until repaired.",
   "tooltip.chickensrandomthings.unusing_inactive": "Unusing: repair this item to use it.",
-  "tooltip.chickensrandomthings.feature_disabled": "Disabled by the server's feature configuration."
+  "tooltip.chickensrandomthings.feature_disabled": "Disabled by the server's feature configuration.",
+  "block.chickensrandomthings.white_light": "White Light",
+  "block.chickensrandomthings.orange_light": "Orange Light",
+  "block.chickensrandomthings.magenta_light": "Magenta Light",
+  "block.chickensrandomthings.light_blue_light": "Light Blue Light",
+  "block.chickensrandomthings.yellow_light": "Yellow Light",
+  "block.chickensrandomthings.lime_light": "Lime Light",
+  "block.chickensrandomthings.pink_light": "Pink Light",
+  "block.chickensrandomthings.gray_light": "Gray Light",
+  "block.chickensrandomthings.light_gray_light": "Light Gray Light",
+  "block.chickensrandomthings.cyan_light": "Cyan Light",
+  "block.chickensrandomthings.purple_light": "Purple Light",
+  "block.chickensrandomthings.blue_light": "Blue Light",
+  "block.chickensrandomthings.brown_light": "Brown Light",
+  "block.chickensrandomthings.green_light": "Green Light",
+  "block.chickensrandomthings.red_light": "Red Light",
+  "block.chickensrandomthings.black_light": "Black Light"
 }

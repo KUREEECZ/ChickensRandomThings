@@ -4,9 +4,9 @@ Feature backlog and implementation status. Each feature should have its own serv
 
 ## Simple Lights
 
-- [ ] Add generic light blocks in all 16 vanilla dye colors.
+- [x] Add generic light blocks in all 16 vanilla dye colors.
 
-Use a minimal texture with a clear, solid color. Each block emits light. Recipe and light level are still to be decided.
+Use the supplied white `textures/LightBlock.png` with vanilla block/item texture tinting for all 16 colors. These are solid, always-on level-15 light sources with bright surfaces. Craft four with glass in the corners, glowstone dust on the edges, and dye in the center. Surround a dye with eight lights of any mixture of colors to produce eight lights of that dye color. Lights drop themselves in their original color. The feature config toggle is `features.simple_lights`; disabled saved lights stop emitting and their lighting is rechecked when chunks load.
 
 ## Dimensions of Color
 

@@ -8,6 +8,7 @@ public enum Feature {
     VOID_BLOCKS("void_blocks", "Void Block and Inverted Void Block."),
     OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),
     COLOR_BLOCKS("color_blocks", "Dimensions of Color: Color Block and Inverted Color Block."),
+    SIMPLE_LIGHTS("simple_lights", "Solid, always-on light blocks in all 16 vanilla dye colors."),
     SOULBOUND("soulbound", "Soulbound enchantment on all items."),
     UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra."),
     PARTICLE_EMITTER("particle_emitter", "Configurable particle emitter block.");

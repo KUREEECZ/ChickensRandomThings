@@ -14,12 +14,13 @@ sky_blocks = true
 void_blocks = true
 ocean_blocks = true
 color_blocks = true
+simple_lights = true
 soulbound = true
 unusing = true
 particle_emitter = true
 ```
 
-Set a value to `false` and restart the world/server. Each block setting covers both its normal and inverted variants. Server settings automatically synchronize to clients. A file with the same name inside a world's `serverconfig/` directory overrides the global file, allowing different worlds to use different feature sets. For VS Code development runs, the global file is under `run/config/`.
+Set a value to `false` and restart the world/server. Window settings cover both normal and inverted variants; `simple_lights` covers all 16 light colors. Server settings automatically synchronize to clients. A file with the same name inside a world's `serverconfig/` directory overrides the global file, allowing different worlds to use different feature sets. For VS Code development runs, the global file is under `run/config/`.
 
 Disabled features are hidden from creative menus/search and removed from normal crafting and enchantment acquisition, including librarian trades, fishing treasure and eligible loot. Disabled enchantments cannot be applied through an anvil; existing merchant offers for disabled content are removed when trading opens. The filtering also survives datapack reloads.
 
@@ -74,6 +75,24 @@ The cube field is one cached mesh of 729 cubes, rendered once per requested fram
 Newly placed blocks start white. Right-click with a dye to recolor the active view without consuming the dye. Two quick clicks recolor the target and its six face-sharing neighbors; three quick clicks recolor the entire connected group of loaded, editable color windows, including both variants. Each click must use the same dye, hand and target within ten ticks (half a second) of the previous click. Large connected groups recolor gradually in bounded server batches. Changing the dye or target starts a new gesture and cancels that player's unfinished fill.
 
 The chosen color is saved with the placed block, synchronized to clients, and preserved when redstone switches it. Dyeing also works while inactive, but the casing and inventory textures never change color. Mining drops the ordinary variant without its selected color, so placing it again starts white. Original casing artwork is in `textures/ColorBlock.png` and `textures/InvertedColorBlock.png`; Minecraft-ready copies use `color_block.png` and `inverted_color_block.png` in the block textures directory. Pack authors can disable both variants with `features.color_blocks`.
+
+## Simple Lights
+
+Sixteen solid, always-on light blocks use the vanilla dye colors and emit light at level **15**, including black lights. Their surfaces stay bright at night. The colored surfaces illuminate their surroundings using Minecraft's standard block light. Lights drop themselves in their original color, including when broken by hand; pickaxes mine them faster. Find them in the **Chickens Random Things** creative tab.
+
+Every color uses the supplied `textures/LightBlock.png`, copied unchanged to `assets/chickensrandomthings/textures/block/light_block.png`. Vanilla block and item tint handlers recolor that shared texture, preserving its pattern for placed blocks, inventory items and resource packs. These are ordinary baked blocks, with no block entities or custom shaders.
+
+Craft **four lights** with glass in the corners, glowstone dust on the edges, and a dye in the center:
+
+```text
+G S G
+S D S
+G S G
+```
+
+Recolor **eight lights** by surrounding one dye with eight lights. The input lights can be any mixture of colors; the output is eight lights matching the dye. Recipes accept dyes through the standard `c:dyes/<color>` tags, and recoloring uses `chickensrandomthings:simple_lights`.
+
+Set `features.simple_lights = false` to hide the family and its crafting/recoloring recipes and prevent placement. Existing lights stay registered and keep their appearance, but stop emitting light. Loaded saved chunks recheck these light sources so disabling or re-enabling the feature updates stored lighting.
 
 ## Particle emitter
 
@@ -148,6 +167,8 @@ Use `.\gradlew.bat runClient -PemitterSmoke` for the connected-client emitter re
 Use `.\gradlew.bat runClient -PcolorSmoke` for the Dimensions of Color client check. It samples all 16 dyes rendered together, exercises single/double/triple clicks through the real interaction packets, checks client color synchronization and dye counts, captures white/angled/top views in Fast/Fancy/Fabulous, reloads resources, and compares inactive casing pixels before and after dyeing. Screenshots are saved to `run/client-smoke/screenshots/color-*.png`. Server GameTests cover connected fills across batches, cancellation, gesture resets, saved colors, mining/placement reset, recipes and disabled behavior.
 
 Use `.\gradlew.bat runClient -PcolorCubeBenchmark` to measure the original color gradient, stationary cubes, spinning cubes, and the Fancy ocean shader. Both cube timings include the full shared capture and color-window composite; the report also gives the rotation delta. GPU timestamps alternate variants after warmup, covering full-screen 1080p/1440p/4K views, looking down, a 256x256 window, and Fast capture quality. The check verifies cube visibility, movement parallax, fixed-camera rotation and a seamless animation loop. GPU details, median/p95 timings and comparison images go to `build/reports/color-cubes/`. These are isolated pass costs, not whole-game FPS. Combine `-PcolorSmoke -PcolorCubeBenchmark` to run both checks in one client; it exits automatically when they finish.
+
+Use `.\gradlew.bat runClient -PlightSmoke` for the Simple Lights client check. It verifies all 16 block/item tint handlers, baked texture/tint indices and night-time rendered colors, reloads resources, and checks real illumination and light removal. Screenshots are saved to `run/client-smoke/screenshots/lights-*.png`. Server GameTests check crafting four lights, recoloring eight mixed-color lights, whole-block drops, light propagation and disabled behavior. The test client exits automatically after passing.
 
 ## Ideas for later
 
