@@ -40,21 +40,25 @@ public final class FeatureConfigGameTests {
         var player = EnchantmentGameTests.player(helper);
         var signPos = new BlockPos(2, 1, 2); var signAbsolute = helper.absolutePos(signPos);
         helper.setBlock(signPos.below(), Blocks.STONE); helper.setBlock(signPos, Blocks.AIR);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ChickensRandomThings.METAL_SIGN_ITEM.get()));
         var signSupport = signAbsolute.below();
-        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                new BlockHitResult(Vec3.atCenterOf(signSupport).add(0, .5, 0), Direction.UP, signSupport, false)));
-        helper.assertBlockPresent(Blocks.AIR, signPos);
-        for (var block : List.of(ChickensRandomThings.METAL_SIGN.get(), ChickensRandomThings.METAL_WALL_SIGN.get())) {
+        for (var item : List.of(ChickensRandomThings.METAL_SIGN_ITEM.get(), ChickensRandomThings.FUTURISTIC_SIGN_ITEM.get(), ChickensRandomThings.HOLOGRAM_SIGN_ITEM.get())) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+            player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(signSupport).add(0, .5, 0), Direction.UP, signSupport, false)));
+            helper.assertBlockPresent(Blocks.AIR, signPos);
+        }
+        for (var block : List.of(ChickensRandomThings.METAL_SIGN.get(), ChickensRandomThings.METAL_WALL_SIGN.get(),
+                ChickensRandomThings.FUTURISTIC_SIGN.get(), ChickensRandomThings.FUTURISTIC_WALL_SIGN.get(),
+                ChickensRandomThings.HOLOGRAM_SIGN.get(), ChickensRandomThings.HOLOGRAM_WALL_SIGN.get())) {
             helper.setBlock(signPos, block);
             var sign = (net.minecraft.world.level.block.entity.SignBlockEntity) helper.getLevel().getBlockEntity(signAbsolute);
+            var beforeFront = sign.getFrontText(); var beforeBack = sign.getBackText();
             block.openTextEdit(player, sign, true);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BLUE_DYE));
             helper.getBlockState(signPos).useItemOn(player.getMainHandItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND,
                     new BlockHitResult(Vec3.atCenterOf(signAbsolute), Direction.NORTH, signAbsolute, false));
-            helper.assertTrue(sign.getPlayerWhoMayEdit() == null && sign.getFrontText().getColor() == net.minecraft.world.item.DyeColor.BLACK
-                    && sign.getBackText().getColor() == net.minecraft.world.item.DyeColor.BLACK
-                    && player.getMainHandItem().getCount() == 1, "Disabled metal sign can still be edited or dyed");
+            helper.assertTrue(sign.getPlayerWhoMayEdit() == null && sign.getFrontText() == beforeFront && sign.getBackText() == beforeBack
+                    && player.getMainHandItem().getCount() == 1, "Disabled sign can still be edited or dyed");
         }
         helper.setBlock(signPos, Blocks.AIR);
         for (WindowBlock block : List.of(ChickensRandomThings.SKY_BLOCK.get(), ChickensRandomThings.INVERTED_SKY_BLOCK.get(),

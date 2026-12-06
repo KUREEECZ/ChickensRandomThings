@@ -1,6 +1,7 @@
 package com.chicken.randomthings.mixin.client;
 
 import com.chicken.randomthings.client.MetalSignModel;
+import com.chicken.randomthings.client.StyledSignModels;
 import com.chicken.randomthings.sign.MetalSignBlock;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
@@ -19,9 +20,10 @@ public abstract class MetalSignEditorMixin {
 
     @Inject(method = "renderSignText", at = @At("HEAD"))
     private void offsetMetalEditorText(GuiGraphics graphics, CallbackInfo callback) {
-        if (woodType == MetalSignBlock.MATERIAL) {
+        float depth = woodType == MetalSignBlock.MATERIAL ? MetalSignModel.EXTRA_DEPTH : StyledSignModels.extraDepth(woodType);
+        if (depth != 0) {
             // The editor uses its own model scale and text plane, separate from the world renderer.
-            graphics.pose().translate(0, 0, MetalSignModel.EXTRA_DEPTH * SignEditScreen.MAGIC_SCALE_NUMBER / 16);
+            graphics.pose().translate(0, 0, depth * SignEditScreen.MAGIC_SCALE_NUMBER / 16);
         }
     }
 }

@@ -11,6 +11,8 @@ public enum Feature {
     SIMPLE_LIGHTS("simple_lights", "Solid, always-on light blocks in all 16 vanilla dye colors."),
     SCRAPING_TABLE("scraping_table", "Extract the first enchantment into a book at the Scraping Table."),
     METAL_SIGNS("metal_signs", "Two-legged metal signs, including wall placement."),
+    FUTURISTIC_SIGNS("futuristic_signs", "Futuristic signs with an animated blue scan line on a box support."),
+    HOLOGRAM_SIGNS("hologram_signs", "Translucent hologram signs above a small projector base."),
     SOULBOUND("soulbound", "Soulbound enchantment on all items."),
     UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra."),
     PARTICLE_EMITTER("particle_emitter", "Configurable particle emitter block.");

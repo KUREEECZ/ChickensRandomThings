@@ -1,6 +1,8 @@
 package com.chicken.randomthings.mixin.client;
 
 import com.chicken.randomthings.client.MetalSignModel;
+import com.chicken.randomthings.client.StyledSignModels;
+import com.chicken.randomthings.sign.SignStyle;
 import com.chicken.randomthings.sign.MetalSignBlock;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,6 +22,7 @@ public abstract class MetalSignLayerMixin {
     private static void metalSignLayer(CallbackInfoReturnable<Map<ModelLayerLocation, LayerDefinition>> result) {
         var layers = new HashMap<>(result.getReturnValue());
         layers.put(ModelLayers.createSignModelName(MetalSignBlock.MATERIAL), MetalSignModel.createLayer());
+        for (var style : SignStyle.values()) layers.put(ModelLayers.createSignModelName(style.material()), StyledSignModels.createLayer(style));
         result.setReturnValue(Map.copyOf(layers));
     }
 }

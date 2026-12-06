@@ -36,11 +36,25 @@ Metal Signs use the vanilla editor and independent text on both sides, with nati
 
 The board is three model pixels thick, with text positioned just outside both faces. Its original UV layout is preserved. Paint `textures/MetalSign.png` (64 × 32), using `textures/MetalSign-UV.svg` as the layout guide. The same texture is used for the placed model, vanilla editor preview, and inventory item. Other material variants are still to be decided.
 
-## Floating Signs
+## Futuristic Signs
 
-- [ ] Add floating signs with a futuristic appearance.
+- [x] Add futuristic signs with a tall box replacing the legs and an animated blue line moving downward.
 
-They should hover without visible supports and work like normal signs for writing and displaying text. Models, textures, and a crafting recipe are still to be decided.
+Uses standard texture-sheet animation with static geometry, native front/back sign editing, and the same interactions as other signs. Six iron ingots across the first two rows, lapis in the bottom corners, and redstone at bottom center produce six signs. The toggle is `features.futuristic_signs`.
+
+- [x] Replace the temporary futuristic art with the user's line-only animation.
+
+The authored `textures/FuturisticSign.png` strip has fourteen 64 × 64 frames; the support is transparent outside the moving line. The authored `src/main/resources/assets/chickensrandomthings/models/item/futuristic_sign.json` supplies geometry and per-face UVs for the item, world, and editor, reloaded with resources. `python scripts/build-sign-textures.py futuristic` installs the PNG unchanged, preserving the artist's animation.
+
+## Hologram Signs
+
+- [x] Add a translucent floating sign above a small projector box.
+
+The authored projector and rotated projection use the artist's static 128 × 128 atlas, with a separate animated line sweeping over the sign plate. The same JSON model and per-face UVs render in the world, editor, and item, with back-face culling disabled. The hologram starts with glowing light-blue text and supports native dyes, ink, waxing, and independent text on each side. Only camera-facing text is drawn, keeping opposite-side writing from overlapping through the panel. Six iron ingots across the first two rows, amethyst shards in the bottom corners, and glass at bottom center produce six signs. The toggle is `features.hologram_signs`.
+
+- [x] Replace the temporary model and art with the user's hologram model and texture.
+
+The authored model is `src/main/resources/assets/chickensrandomthings/models/item/hologram_sign.json`; art is `textures/HologramSign.png`. The independent plate sweep is `textures/HologramSign-Scan.png` (sixteen 32 × 16 frames). Run `python scripts/build-sign-textures.py hologram` to install the art without repainting it or rebuilding old placeholders.
 
 ## Info Book
 

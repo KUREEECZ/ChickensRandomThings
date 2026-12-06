@@ -18,6 +18,8 @@ simple_lights = true
 scraping_table = true
 # Metal signs with two legs and wall placement.
 metal_signs = true
+futuristic_signs = true
+hologram_signs = true
 # Soulbound enchantment on all items.
 soulbound = true
 # Unusing enchantment, including armor, shields and elytra.

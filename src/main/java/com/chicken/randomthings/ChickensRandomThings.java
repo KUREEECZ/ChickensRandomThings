@@ -8,6 +8,10 @@ import com.chicken.randomthings.scraping.ScrapingMenu;
 import com.chicken.randomthings.sign.MetalSignBlock;
 import com.chicken.randomthings.sign.MetalWallSignBlock;
 import com.chicken.randomthings.sign.MetalSignBlockEntity;
+import com.chicken.randomthings.sign.SignStyle;
+import com.chicken.randomthings.sign.StyledSignBlockEntity;
+import com.chicken.randomthings.sign.StyledStandingSignBlock;
+import com.chicken.randomthings.sign.StyledWallSignBlock;
 import com.chicken.randomthings.config.Feature;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -77,6 +81,20 @@ public class ChickensRandomThings {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalSignBlockEntity>> METAL_SIGN_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("metal_sign", () -> BlockEntityType.Builder.of(MetalSignBlockEntity::new,
                     METAL_SIGN.get(), METAL_WALL_SIGN.get()).build(null));
+    public static final DeferredBlock<StyledStandingSignBlock> FUTURISTIC_SIGN = styledStanding("futuristic_sign", SignStyle.FUTURISTIC);
+    public static final DeferredBlock<StyledWallSignBlock> FUTURISTIC_WALL_SIGN = styledWall("futuristic_wall_sign", SignStyle.FUTURISTIC);
+    public static final DeferredItem<SignItem> FUTURISTIC_SIGN_ITEM = ITEMS.register("futuristic_sign", () ->
+            new SignItem(new Item.Properties().stacksTo(16), FUTURISTIC_SIGN.get(), FUTURISTIC_WALL_SIGN.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StyledSignBlockEntity>> FUTURISTIC_SIGN_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("futuristic_sign", () -> BlockEntityType.Builder.of(StyledSignBlockEntity::new,
+                    FUTURISTIC_SIGN.get(), FUTURISTIC_WALL_SIGN.get()).build(null));
+    public static final DeferredBlock<StyledStandingSignBlock> HOLOGRAM_SIGN = styledStanding("hologram_sign", SignStyle.HOLOGRAM);
+    public static final DeferredBlock<StyledWallSignBlock> HOLOGRAM_WALL_SIGN = styledWall("hologram_wall_sign", SignStyle.HOLOGRAM);
+    public static final DeferredItem<SignItem> HOLOGRAM_SIGN_ITEM = ITEMS.register("hologram_sign", () ->
+            new SignItem(new Item.Properties().stacksTo(16), HOLOGRAM_SIGN.get(), HOLOGRAM_WALL_SIGN.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StyledSignBlockEntity>> HOLOGRAM_SIGN_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("hologram_sign", () -> BlockEntityType.Builder.of(StyledSignBlockEntity::new,
+                    HOLOGRAM_SIGN.get(), HOLOGRAM_WALL_SIGN.get()).build(null));
     public static final DeferredBlock<EmitterBlock> PARTICLE_EMITTER = BLOCKS.register("particle_emitter", () ->
             new EmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).noOcclusion().dynamicShape()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmitterBlockEntity>> EMITTER_BLOCK_ENTITY =
@@ -104,6 +122,8 @@ public class ChickensRandomThings {
                         SIMPLE_LIGHTS.values().forEach(block -> output.accept(block.get()));
                         output.accept(SCRAPING_TABLE.get());
                         output.accept(METAL_SIGN_ITEM.get());
+                        output.accept(FUTURISTIC_SIGN_ITEM.get());
+                        output.accept(HOLOGRAM_SIGN_ITEM.get());
                         output.accept(PARTICLE_EMITTER.get());
                         var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
@@ -123,6 +143,14 @@ public class ChickensRandomThings {
         MENUS.register(modEventBus);
     }
 
+    private static DeferredBlock<StyledStandingSignBlock> styledStanding(String name, SignStyle style) {
+        return BLOCKS.register(name, () -> new StyledStandingSignBlock(style, BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                .forceSolidOn().strength(2).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+    }
+    private static DeferredBlock<StyledWallSignBlock> styledWall(String name, SignStyle style) {
+        return BLOCKS.register(name, () -> new StyledWallSignBlock(style, BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                .forceSolidOn().strength(2).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+    }
     private static DeferredBlock<WindowBlock> window(String name, WindowBlock.Effect effect, boolean inverted) {
         DeferredBlock<WindowBlock> block = BLOCKS.register(name, () -> new WindowBlock(effect, inverted,
                 BlockBehaviour.Properties.of()

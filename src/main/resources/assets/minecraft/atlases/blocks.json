@@ -4,6 +4,21 @@
       "type": "minecraft:single",
       "resource": "chickensrandomthings:entity/signs/metal",
       "sprite": "chickensrandomthings:entity/signs/metal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "chickensrandomthings:entity/signs/futuristic",
+      "sprite": "chickensrandomthings:entity/signs/futuristic"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "chickensrandomthings:entity/signs/hologram",
+      "sprite": "chickensrandomthings:entity/signs/hologram"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "chickensrandomthings:entity/signs/hologram_scan",
+      "sprite": "chickensrandomthings:entity/signs/hologram_scan"
     }
   ]
 }

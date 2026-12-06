@@ -5,6 +5,7 @@ import com.chicken.randomthings.client.ColorCubeCapture;
 import com.chicken.randomthings.client.SimpleLightColors;
 import com.chicken.randomthings.client.ScrapingScreen;
 import com.chicken.randomthings.client.MetalSignModel;
+import com.chicken.randomthings.client.StyledSignModels;
 import com.chicken.randomthings.client.WindowBlockRenderer;
 import com.chicken.randomthings.client.WindowRenderTypes;
 import com.chicken.randomthings.client.emitter.EmitterParticles;
@@ -23,6 +24,9 @@ public class ChickensRandomThingsClient {
     public ChickensRandomThingsClient(IEventBus modEventBus) {
         modEventBus.addListener(ScrapingScreen::register);
         modEventBus.addListener(MetalSignModel::register);
+        modEventBus.addListener(StyledSignModels::register);
+        modEventBus.addListener(StyledSignModels::setup);
+        modEventBus.addListener(StyledSignModels::renderTypes);
         modEventBus.addListener(SimpleLightColors::blocks);
         modEventBus.addListener(SimpleLightColors::items);
         modEventBus.addListener(WindowBlockRenderer::register);

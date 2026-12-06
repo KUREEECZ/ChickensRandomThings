@@ -17,6 +17,8 @@ color_blocks = true
 simple_lights = true
 scraping_table = true
 metal_signs = true
+futuristic_signs = true
+hologram_signs = true
 soulbound = true
 unusing = true
 particle_emitter = true
@@ -103,6 +105,22 @@ Metal Signs have two widely spaced legs and use the vanilla sign editor, with fo
 The painted texture is **`textures/MetalSign.png`**, at **64 × 32 pixels**. Its labeled layout is in **`textures/MetalSign-UV.svg`**. Keep the image dimensions and UV positions when repainting. The front panel occupies x=2–25, y=2–13; the back occupies x=28–51, y=2–13. Each leg has its own UV island. The board is three model pixels thick, with its existing two-pixel edge UVs stretched to fit, preserving the painting's layout. Front/back text is moved outward to remain above the thicker surfaces. The game texture is `src/main/resources/assets/chickensrandomthings/textures/entity/signs/metal.png`; copying the painted texture there updates the placed signs, editor preview, and inventory model together.
 
 The custom model layer changes only the mod's metal sign material; vanilla sign models and text rendering are preserved. Metal signs use their own registered sign block entity, with vanilla text editing, synchronization, saving and editor-lock ticking.
+
+## Futuristic and Hologram Signs
+
+**Futuristic Signs** use the authored downward-moving light strip in place of their legs; pixels outside the line are transparent, without an opaque support casing. **Hologram Signs** use the authored projector and rotated translucent projection model, with a separate animated line scanning down the plate. Hologram models render brightly and start with glowing light-blue text. Only the text facing the camera is drawn, so writing on the far side does not overlap through the transparent panel. Models and scan layers render without back-face culling in the world, editor, and inventory. Dyes, ink sacs, glow ink, waxing, independent front/back editing, rotation, waterlogging, wall mounting, and horizontal sign chains use native sign behavior. Wall mounting hides the support/projector. The toggles are `features.futuristic_signs` and `features.hologram_signs`.
+
+Both recipes produce six signs: fill the first two rows with iron ingots. Futuristic Signs use lapis in both bottom corners and redstone between them. Hologram Signs use amethyst shards in the bottom corners and glass between them.
+
+The current artist sources are **`textures/FuturisticSign.png`**, a 64 × 896 strip with fourteen 64 × 64 frames, and **`textures/HologramSign.png`**, the new model's static 128 × 128 atlas. Both models are read directly from **`src/main/resources/assets/chickensrandomthings/models/item/futuristic_sign.json`** and **`hologram_sign.json`**. Keep the plate as the first element, followed by support/projector elements. The same geometry, rotations, and per-face UVs are baked for the placed sign and editor on resource reload, so edits to either JSON carry through without changing Java model dimensions. Text depth follows the plate thickness. Preserve partial alpha when painting. Install updated art with:
+
+```powershell
+python scripts/build-sign-textures.py
+```
+
+The helper uses Pillow and copies both authored PNGs unchanged. It normalizes the hologram model's resource IDs and Java rotation fields, and maintains the generated plate-scan overlay. It never rebuilds the art from the old placeholder `-Frame.png` files. Pass `futuristic` or `hologram` to install only one. The separate **`textures/HologramSign-Scan.png`** is a 32 × 256 strip with sixteen 32 × 16 frames at two ticks per frame; edit that strip and its metadata for a custom sweep, or pass `--generate-scan` to recreate the default line. The scan is shared by the world model, editor, and item. Runtime copies live under `assets/chickensrandomthings/textures/entity/signs/`.
+
+The geometry is baked once on resource load, just like native signs. Animation uses Minecraft's shared atlas ticker; there are no per-sign animation timers, particles, moving geometry, or custom shaders. The hologram uses native translucent rendering and full-bright model lighting, without emitting terrain light.
 
 ## Scraping Table
 
@@ -203,6 +221,8 @@ Use `.\gradlew.bat runClient -PlightSmoke` for the Simple Lights client check. I
 Use `.\gradlew.bat runClient -PscrapingSmoke` for the Scraping Table client check. It opens the screen through a real block interaction, moves inputs and collects both output orders through inventory packets, checks insufficient XP, closes with one paid output remaining, performs a second extraction, verifies item data, and reloads the chisel texture. Screenshots are saved to `run/client-smoke/screenshots/scraping-*.png`. Server GameTests additionally cover preview cancellation, hotbar pickup, full inventories, stackable Soulbound sources, curses, costs above 40, and feature disabling. The test client exits automatically after passing.
 
 Use `.\gradlew.bat runClient -PmetalSignSmoke` for the Metal Sign client check. It verifies the two-legged layer, unchanged vanilla signs, native front/back text editing, visible text pixels on all four editor lines for both faces, dye/glow/wax interactions, the inventory texture and resource reloads. Screenshots are saved to `run/client-smoke/screenshots/metal-sign-*.png`. Server GameTests cover standing and wall placement, rotation, waterlogging, saved text, support removal, recipe/drops, and feature disabling.
+
+Use `.\gradlew.bat runClient -PstyledSignSmoke` for both animated sign styles. It checks all four visible editor lines on both faces, real placement/edit packets, animated pixels moving in the GPU atlas, hologram alpha and blend mode, inventory models, and resource reloads. Screenshots are saved to `run/client-smoke/screenshots/futuristic-*.png`, `hologram-*.png`, and `styled-signs-*.png`.
 
 ## Ideas for later
 

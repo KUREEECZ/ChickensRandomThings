@@ -6,6 +6,7 @@ import com.chicken.randomthings.block.SimpleLightBlock;
 import com.chicken.randomthings.block.ScrapingTableBlock;
 import com.chicken.randomthings.sign.MetalSignBlock;
 import com.chicken.randomthings.sign.MetalWallSignBlock;
+import com.chicken.randomthings.sign.StyledSign;
 import com.chicken.randomthings.emitter.EmitterBlock;
 import java.util.HashMap;
 import java.util.List;
@@ -31,6 +32,7 @@ public final class FeatureAvailability {
     private FeatureAvailability() {}
 
     public static boolean isDisabledContent(ItemStack stack) {
+        if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof StyledSign sign) return !sign.style().feature().isEnabled();
         if (stack.getItem() instanceof BlockItem item && (item.getBlock() instanceof MetalSignBlock
                 || item.getBlock() instanceof MetalWallSignBlock)) return !Feature.METAL_SIGNS.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ScrapingTableBlock) return !Feature.SCRAPING_TABLE.isEnabled();

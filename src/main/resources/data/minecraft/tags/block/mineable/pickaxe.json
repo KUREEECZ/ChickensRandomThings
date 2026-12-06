@@ -27,6 +27,10 @@
     "chickensrandomthings:red_light",
     "chickensrandomthings:black_light",
     "chickensrandomthings:metal_sign",
-    "chickensrandomthings:metal_wall_sign"
+    "chickensrandomthings:metal_wall_sign",
+    "chickensrandomthings:futuristic_sign",
+    "chickensrandomthings:futuristic_wall_sign",
+    "chickensrandomthings:hologram_sign",
+    "chickensrandomthings:hologram_wall_sign"
   ]
 }

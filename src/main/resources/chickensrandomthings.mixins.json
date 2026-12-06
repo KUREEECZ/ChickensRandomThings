@@ -11,6 +11,8 @@
   ],
   "client": [
     "client.MetalSignLayerMixin",
+    "client.HologramSignModelMixin",
+    "client.HologramSignEditorScanMixin",
     "client.MetalSignTextMixin",
     "client.MetalSignEditorMixin",
     "client.LevelRendererCloudsMixin",

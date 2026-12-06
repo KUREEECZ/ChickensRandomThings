@@ -42,5 +42,9 @@
   "block.chickensrandomthings.scraping_table": "Scraping Table",
   "container.chickensrandomthings.scraping_paid": "Paid",
   "block.chickensrandomthings.metal_sign": "Metal Sign",
-  "block.chickensrandomthings.metal_wall_sign": "Metal Wall Sign"
+  "block.chickensrandomthings.metal_wall_sign": "Metal Wall Sign",
+  "block.chickensrandomthings.futuristic_sign": "Futuristic Sign",
+  "block.chickensrandomthings.futuristic_wall_sign": "Futuristic Wall Sign",
+  "block.chickensrandomthings.hologram_sign": "Hologram Sign",
+  "block.chickensrandomthings.hologram_wall_sign": "Hologram Wall Sign"
 }

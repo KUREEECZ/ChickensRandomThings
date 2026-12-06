@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "chickensrandomthings:metal_sign"
+    "chickensrandomthings:metal_sign",
+    "chickensrandomthings:futuristic_sign",
+    "chickensrandomthings:hologram_sign"
   ]
 }

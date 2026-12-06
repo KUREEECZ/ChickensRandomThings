@@ -86,9 +86,11 @@ neoForge {
             } else if (project.hasProperty('windowSmoke') || project.hasProperty('cloudSmoke') || project.hasProperty('oceanSmoke')
                     || project.hasProperty('oceanNoiseBenchmark') || project.hasProperty('enchantmentSmoke') || project.hasProperty('emitterSmoke')
                     || project.hasProperty('colorSmoke') || project.hasProperty('colorCubeBenchmark') || project.hasProperty('lightSmoke')
-                    || project.hasProperty('scrapingSmoke') || project.hasProperty('metalSignSmoke')) {
+                    || project.hasProperty('scrapingSmoke') || project.hasProperty('metalSignSmoke') || project.hasProperty('styledSignSmoke')) {
                 gameDirectory = project.file('run/client-smoke')
-                if (project.hasProperty('metalSignSmoke')) {
+                if (project.hasProperty('styledSignSmoke')) {
+                    systemProperty 'chickensrandomthings.styledSignSmoke', 'true'
+                } else if (project.hasProperty('metalSignSmoke')) {
                     systemProperty 'chickensrandomthings.metalSignSmoke', 'true'
                 } else if (project.hasProperty('scrapingSmoke')) {
                     systemProperty 'chickensrandomthings.scrapingSmoke', 'true'
