@@ -3,6 +3,7 @@ package com.chicken.randomthings;
 import com.chicken.randomthings.client.SkyCapture;
 import com.chicken.randomthings.client.ColorCubeCapture;
 import com.chicken.randomthings.client.SimpleLightColors;
+import com.chicken.randomthings.client.ScrapingScreen;
 import com.chicken.randomthings.client.WindowBlockRenderer;
 import com.chicken.randomthings.client.WindowRenderTypes;
 import com.chicken.randomthings.client.emitter.EmitterParticles;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = ChickensRandomThings.MODID, dist = Dist.CLIENT)
 public class ChickensRandomThingsClient {
     public ChickensRandomThingsClient(IEventBus modEventBus) {
+        modEventBus.addListener(ScrapingScreen::register);
         modEventBus.addListener(SimpleLightColors::blocks);
         modEventBus.addListener(SimpleLightColors::items);
         modEventBus.addListener(WindowBlockRenderer::register);

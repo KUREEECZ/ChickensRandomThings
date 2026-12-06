@@ -4,6 +4,7 @@ void_blocks = false
 ocean_blocks = false
 color_blocks = false
 simple_lights = false
+scraping_table = false
 soulbound = false
 unusing = false
 particle_emitter = false

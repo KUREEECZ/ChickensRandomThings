@@ -38,5 +38,7 @@
   "block.chickensrandomthings.brown_light": "Brown Light",
   "block.chickensrandomthings.green_light": "Green Light",
   "block.chickensrandomthings.red_light": "Red Light",
-  "block.chickensrandomthings.black_light": "Black Light"
+  "block.chickensrandomthings.black_light": "Black Light",
+  "block.chickensrandomthings.scraping_table": "Scraping Table",
+  "container.chickensrandomthings.scraping_paid": "Paid"
 }

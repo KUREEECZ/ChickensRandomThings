@@ -11,12 +11,14 @@
           "/d",
           "/c",
           "gradlew.bat",
+          "configureVSCodeLaunch",
           "classes",
           "gameTestClasses",
           "prepareClientRun"
         ]
       },
       "args": [
+        "configureVSCodeLaunch",
         "classes",
         "gameTestClasses",
         "prepareClientRun"
@@ -36,12 +38,14 @@
           "/d",
           "/c",
           "gradlew.bat",
+          "configureVSCodeLaunch",
           "classes",
           "gameTestClasses",
           "prepareDataRun"
         ]
       },
       "args": [
+        "configureVSCodeLaunch",
         "classes",
         "gameTestClasses",
         "prepareDataRun"
@@ -61,12 +65,14 @@
           "/d",
           "/c",
           "gradlew.bat",
+          "configureVSCodeLaunch",
           "classes",
           "gameTestClasses",
           "prepareGameTestServerRun"
         ]
       },
       "args": [
+        "configureVSCodeLaunch",
         "classes",
         "gameTestClasses",
         "prepareGameTestServerRun"
@@ -86,12 +92,14 @@
           "/d",
           "/c",
           "gradlew.bat",
+          "configureVSCodeLaunch",
           "classes",
           "gameTestClasses",
           "prepareServerRun"
         ]
       },
       "args": [
+        "configureVSCodeLaunch",
         "classes",
         "gameTestClasses",
         "prepareServerRun"

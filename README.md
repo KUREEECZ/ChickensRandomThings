@@ -15,6 +15,7 @@ void_blocks = true
 ocean_blocks = true
 color_blocks = true
 simple_lights = true
+scraping_table = true
 soulbound = true
 unusing = true
 particle_emitter = true
@@ -94,6 +95,26 @@ Recolor **eight lights** by surrounding one dye with eight lights. The input lig
 
 Set `features.simple_lights = false` to hide the family and its crafting/recoloring recipes and prevent placement. Existing lights stay registered and keep their appearance, but stop emitting light. Loaded saved chunks recheck these light sources so disabling or re-enabling the feature updates stored lighting.
 
+## Scraping Table
+
+Right-click a Scraping Table to open its anvil-style screen. The layout is **enchanted item + ordinary book → enchanted book + retained item**, with the supplied chisel sprite in place of the hammer and no rename field. The placed table and inventory item use the supplied `models/ScrapingTable.json` model and `models/ScrapingTable.png` texture. Collision and selection use a full-width box at enchanting-table height (12/16 of a block).
+
+Insert one enchanted item and an unenchanted book. The empty book slot shows a book outline; there are no instructional slot tooltips. The previews extract the first enchantment, keeping its full level on the output book and removing only that enchantment from the retained item. Selection follows vanilla's `minecraft:tooltip_order` enchantment tag; enchantments outside that tag use registry-ID order as a stable fallback. Curses and ordinary Soulbound items are supported. Enchanted books must have at least two enchantments, allowing them to be split; single-enchantment books are rejected. Item durability, custom names, prior-work repair cost, container contents and other components are preserved; the blank book's custom components are also retained on its enchanted output.
+
+The level cost uses the vanilla anvil's book multiplier: `max(1, enchantment anvil cost / 2)` with integer division, multiplied by the extracted enchantment's level. For example, Unbreaking III costs 3 levels and Mending costs 2. There is no 40-level "Too Expensive" limit. Creative bypasses the XP requirement. An enchantment disabled by server config cannot be extracted.
+
+Taking either output commits the operation once: one input item and one book are consumed and the levels are charged. The second output is then yours to collect without another charge; the screen shows **Paid** while it waits. Shift-click and empty-hotbar number-key pickup work. A full inventory blocks shift-click before any charge. Closing returns unused inputs and any paid output still waiting, with normal inventory overflow drops. Unpurchased preview outputs are discarded.
+
+Craft one table with an iron ingot above a crafting table and three stone blocks along the bottom:
+
+```text
+  I
+  C
+S S S
+```
+
+The feature toggle is `features.scraping_table`. Disabling it hides the block and recipe and prevents placement or opening its menu, while keeping saved blocks registered. The original sprite is `textures/UIChisel.png`, copied unchanged to `assets/chickensrandomthings/textures/gui/scraping_chisel.png`.
+
 ## Particle emitter
 
 Right-click a **Particle Emitter** to open its editor. The searchable, paged browser includes every registered particle type, including particles from other mods. Tiles show translated names where available, with readable names generated from IDs otherwise. Search accepts names and IDs; pages stop at the first and last page. Visible tiles have private animated previews; hover a tile for its full ID, preview availability and behavior notes. The layout adapts to GUI scale, and the control panel supports the mouse wheel and draggable scrollbar.
@@ -140,7 +161,7 @@ Soulbound leaves enchanted items in the dead player's saved inventory before ord
 
 The distributable is `build/libs/chickensrandomthings-1.0.0.jar`. GameTests live in `src/gameTest` and are excluded from that jar. They cover window power, placement, recipes, collision, drops and culling, plus enchantment acquisition, survival anvils on ordinary items, death/save/respawn, container contents, `keepInventory`, End returns, durability, item use, inactive armor/shields, and real Mending XP repair. `build` compiles the tests; `runGameTestServer` executes them in `run/gametest`.
 
-In VS Code, select **Client** in **Run and Debug** and press **F5** or the Run button. Each launch first compiles the mod and prepares its Minecraft arguments through a Gradle task. The debugger loads classes and resources from `build/`, so it works without VS Code's `bin/` output folders. `gradle/vscode.gradle` reapplies this configuration after IDE imports; `.vscode/launch.json` and `.vscode/tasks.json` are shared project files.
+In VS Code, select **Client** in **Run and Debug** and press **F5** or the Run button. Each launch repairs its configuration, compiles the mod, and prepares its Minecraft arguments through a Gradle task. The debugger loads classes and resources from `build/`, so it works without VS Code's `bin/` output folders. `gradle/vscode.gradle` manages these shared launch profiles and disables ModDevGradle's VS Code launch generation, which otherwise overwrites them during model-only IDE refreshes. `.vscode/launch.json` and `.vscode/tasks.json` are shared project files. Run `.\gradlew.bat configureVSCodeLaunch` to recreate or repair the four profiles manually.
 
 For a repeatable graphics check:
 
@@ -169,6 +190,8 @@ Use `.\gradlew.bat runClient -PcolorSmoke` for the Dimensions of Color client ch
 Use `.\gradlew.bat runClient -PcolorCubeBenchmark` to measure the original color gradient, stationary cubes, spinning cubes, and the Fancy ocean shader. Both cube timings include the full shared capture and color-window composite; the report also gives the rotation delta. GPU timestamps alternate variants after warmup, covering full-screen 1080p/1440p/4K views, looking down, a 256x256 window, and Fast capture quality. The check verifies cube visibility, movement parallax, fixed-camera rotation and a seamless animation loop. GPU details, median/p95 timings and comparison images go to `build/reports/color-cubes/`. These are isolated pass costs, not whole-game FPS. Combine `-PcolorSmoke -PcolorCubeBenchmark` to run both checks in one client; it exits automatically when they finish.
 
 Use `.\gradlew.bat runClient -PlightSmoke` for the Simple Lights client check. It verifies all 16 block/item tint handlers, baked texture/tint indices and night-time rendered colors, reloads resources, and checks real illumination and light removal. Screenshots are saved to `run/client-smoke/screenshots/lights-*.png`. Server GameTests check crafting four lights, recoloring eight mixed-color lights, whole-block drops, light propagation and disabled behavior. The test client exits automatically after passing.
+
+Use `.\gradlew.bat runClient -PscrapingSmoke` for the Scraping Table client check. It opens the screen through a real block interaction, moves inputs and collects both output orders through inventory packets, checks insufficient XP, closes with one paid output remaining, performs a second extraction, verifies item data, and reloads the chisel texture. Screenshots are saved to `run/client-smoke/screenshots/scraping-*.png`. Server GameTests additionally cover preview cancellation, hotbar pickup, full inventories, stackable Soulbound sources, curses, costs above 40, and feature disabling. The test client exits automatically after passing.
 
 ## Ideas for later
 

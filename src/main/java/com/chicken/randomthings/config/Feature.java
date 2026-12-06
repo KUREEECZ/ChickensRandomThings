@@ -9,6 +9,7 @@ public enum Feature {
     OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),
     COLOR_BLOCKS("color_blocks", "Dimensions of Color: Color Block and Inverted Color Block."),
     SIMPLE_LIGHTS("simple_lights", "Solid, always-on light blocks in all 16 vanilla dye colors."),
+    SCRAPING_TABLE("scraping_table", "Extract the first enchantment into a book at the Scraping Table."),
     SOULBOUND("soulbound", "Soulbound enchantment on all items."),
     UNUSING("unusing", "Unusing enchantment, including armor, shields and elytra."),
     PARTICLE_EMITTER("particle_emitter", "Configurable particle emitter block.");

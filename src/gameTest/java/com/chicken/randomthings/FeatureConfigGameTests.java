@@ -65,6 +65,23 @@ public final class FeatureConfigGameTests {
                     "Disabled content remains in creative search");
         }
         player.giveExperienceLevels(100);
+        var scrapingPos = new BlockPos(2, 1, 2); helper.setBlock(scrapingPos, ChickensRandomThings.SCRAPING_TABLE.get());
+        helper.assertTrue(helper.getBlockState(scrapingPos).getMenuProvider(helper.getLevel(), helper.absolutePos(scrapingPos)) == null,
+                "Disabled Scraping Table still opens its menu");
+        var scraping = new com.chicken.randomthings.scraping.ScrapingMenu(1, player.getInventory());
+        var enchanted = new ItemStack(Items.DIAMOND_PICKAXE); enchanted.enchant(EnchantmentGameTests.enchantment(helper,
+                net.minecraft.world.item.enchantment.Enchantments.UNBREAKING), 3);
+        scraping.getSlot(0).set(enchanted); scraping.getSlot(1).set(new ItemStack(Items.BOOK));
+        helper.assertTrue(scraping.getSlot(2).getItem().isEmpty() && !scraping.stillValid(player), "Disabled table still extracts enchantments");
+        var disabledEnchantment = new ItemStack(Items.DIRT); disabledEnchantment.enchant(EnchantmentGameTests.enchantment(helper, ModEnchantments.SOULBOUND), 1);
+        helper.assertTrue(com.chicken.randomthings.scraping.ScrapingLogic.create(disabledEnchantment, new ItemStack(Items.BOOK), helper.getLevel().registryAccess()) == null,
+                "Scraping can acquire a disabled enchantment");
+        helper.setBlock(scrapingPos, Blocks.AIR); helper.setBlock(scrapingPos.below(), Blocks.STONE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ChickensRandomThings.SCRAPING_TABLE.get()));
+        var scrapingSupport = helper.absolutePos(scrapingPos.below());
+        ChickensRandomThings.SCRAPING_TABLE.asItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(scrapingSupport).add(0, .5, 0), Direction.UP, scrapingSupport, false)));
+        helper.assertBlockPresent(Blocks.AIR, scrapingPos);
         for (var entry : ChickensRandomThings.SIMPLE_LIGHTS.values()) {
             var block = entry.get(); var local = new BlockPos(2, 1, 2); var absolute = helper.absolutePos(local);
             helper.setBlock(local, block); var state = helper.getBlockState(local);

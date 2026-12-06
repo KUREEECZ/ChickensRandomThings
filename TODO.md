@@ -20,11 +20,17 @@ Repeated clicks use the same dye, hand and target, with at most ten ticks (half 
 
 ## Scraping Table
 
-- [ ] Add a workstation for extracting one enchantment at a time into a book.
+- [x] Add a workstation for extracting one enchantment at a time into a book.
 
-Inputs are an enchanted item and an ordinary book. Completing the operation produces an enchanted book containing the item's first enchantment and returns the original item with that enchantment removed. Keep its other enchantments and item data. Scraping costs experience levels, similar to an anvil.
+Inputs are an enchanted item and an ordinary book. Enchanted books must contain at least two enchantments so scraping splits them rather than paying to copy a single enchantment. Completing the operation produces an enchanted book containing the item's first enchantment and returns the original item with that enchantment removed. Keep its other enchantments and item data. Scraping costs experience levels, similar to an anvil.
 
-Before implementation, define a consistent meaning of "first enchantment," level-cost scaling, and the table's crafting recipe.
+The table uses the supplied `models/ScrapingTable.json` model and `models/ScrapingTable.png` texture for both its placed and item appearances, with a full-width hitbox at enchanting-table height (12/16 of a block). Its anvil-style screen uses `textures/UIChisel.png`, has plus signs on both sides of the arrow, and has no rename field. The first enchantment follows vanilla tooltip order, with registry-ID order for modded enchantments outside that tag. Cost is the vanilla anvil book multiplier times enchantment level, minimum one level, without a 40-level cap. Either output can be collected first; payment and input consumption happen once, and closing returns unused inputs and paid outputs. Craft it from one iron ingot above a crafting table, with three stone blocks below. The feature toggle is `features.scraping_table`.
+
+## Info Book
+
+- [ ] Add an in-game guide book explaining the mod's assorted items, blocks, and features.
+
+Use the book for detailed instructions and usage information, keeping individual feature screens uncluttered.
 
 ## Bucket of Blood
 

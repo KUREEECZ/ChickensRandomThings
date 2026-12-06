@@ -3,6 +3,8 @@ package com.chicken.randomthings;
 import com.chicken.randomthings.block.WindowBlock;
 import com.chicken.randomthings.block.WindowBlockEntity;
 import com.chicken.randomthings.block.SimpleLightBlock;
+import com.chicken.randomthings.block.ScrapingTableBlock;
+import com.chicken.randomthings.scraping.ScrapingMenu;
 import com.chicken.randomthings.config.Feature;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -19,6 +21,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -41,6 +45,9 @@ public class ChickensRandomThings {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
+    public static final DeferredHolder<MenuType<?>, MenuType<ScrapingMenu>> SCRAPING_MENU = MENUS.register("scraping_table",
+            () -> new MenuType<>(ScrapingMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static final DeferredBlock<WindowBlock> SKY_BLOCK = window("sky_block", WindowBlock.Effect.SKY, false);
     public static final DeferredBlock<WindowBlock> INVERTED_SKY_BLOCK = window("inverted_sky_block", WindowBlock.Effect.SKY, true);
@@ -51,6 +58,9 @@ public class ChickensRandomThings {
     public static final DeferredBlock<WindowBlock> COLOR_BLOCK = window("color_block", WindowBlock.Effect.COLOR, false);
     public static final DeferredBlock<WindowBlock> INVERTED_COLOR_BLOCK = window("inverted_color_block", WindowBlock.Effect.COLOR, true);
     public static final Map<DyeColor, DeferredBlock<SimpleLightBlock>> SIMPLE_LIGHTS = lights();
+    public static final DeferredBlock<ScrapingTableBlock> SCRAPING_TABLE = BLOCKS.register("scraping_table", () ->
+            new ScrapingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
+    static { ITEMS.registerSimpleBlockItem("scraping_table", SCRAPING_TABLE); }
     public static final DeferredBlock<EmitterBlock> PARTICLE_EMITTER = BLOCKS.register("particle_emitter", () ->
             new EmitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).noOcclusion().dynamicShape()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmitterBlockEntity>> EMITTER_BLOCK_ENTITY =
@@ -76,6 +86,7 @@ public class ChickensRandomThings {
                         output.accept(COLOR_BLOCK.get());
                         output.accept(INVERTED_COLOR_BLOCK.get());
                         SIMPLE_LIGHTS.values().forEach(block -> output.accept(block.get()));
+                        output.accept(SCRAPING_TABLE.get());
                         output.accept(PARTICLE_EMITTER.get());
                         var enchantments = parameters.holders().lookupOrThrow(Registries.ENCHANTMENT);
                         output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(
@@ -92,6 +103,7 @@ public class ChickensRandomThings {
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
+        MENUS.register(modEventBus);
     }
 
     private static DeferredBlock<WindowBlock> window(String name, WindowBlock.Effect effect, boolean inverted) {

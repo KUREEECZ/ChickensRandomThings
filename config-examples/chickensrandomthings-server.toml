@@ -14,6 +14,8 @@ ocean_blocks = true
 color_blocks = true
 # All 16 always-on colored light blocks.
 simple_lights = true
+# Enchantment extraction workstation.
+scraping_table = true
 # Soulbound enchantment on all items.
 soulbound = true
 # Unusing enchantment, including armor, shields and elytra.

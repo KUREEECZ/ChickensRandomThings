@@ -85,9 +85,12 @@ neoForge {
                 taskBefore prepareFeatureClientConfig
             } else if (project.hasProperty('windowSmoke') || project.hasProperty('cloudSmoke') || project.hasProperty('oceanSmoke')
                     || project.hasProperty('oceanNoiseBenchmark') || project.hasProperty('enchantmentSmoke') || project.hasProperty('emitterSmoke')
-                    || project.hasProperty('colorSmoke') || project.hasProperty('colorCubeBenchmark') || project.hasProperty('lightSmoke')) {
+                    || project.hasProperty('colorSmoke') || project.hasProperty('colorCubeBenchmark') || project.hasProperty('lightSmoke')
+                    || project.hasProperty('scrapingSmoke')) {
                 gameDirectory = project.file('run/client-smoke')
-                if (project.hasProperty('lightSmoke')) {
+                if (project.hasProperty('scrapingSmoke')) {
+                    systemProperty 'chickensrandomthings.scrapingSmoke', 'true'
+                } else if (project.hasProperty('lightSmoke')) {
                     systemProperty 'chickensrandomthings.lightSmoke', 'true'
                 } else if (project.hasProperty('colorCubeBenchmark')) {
                     systemProperty 'chickensrandomthings.colorCubeBenchmark', 'true'
