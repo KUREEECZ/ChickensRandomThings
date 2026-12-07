@@ -32,6 +32,8 @@ public class ChickensRandomThingsClient {
         modEventBus.addListener(WindowBlockRenderer::register);
         modEventBus.addListener(EmitterRenderer::register);
         modEventBus.addListener(EmitterShaders::register);
+        modEventBus.addListener(com.chicken.randomthings.client.GatePartRenderer::register);
+        com.chicken.randomthings.gate.GateNetwork.clientOpener = com.chicken.randomthings.client.GateScreen::open;
         EmitterBlockEntity.clientTick = EmitterParticles::emit;
         EmitterNetwork.clientOpener = EmitterScreen::open;
         EmitterNetwork.clientResult = EmitterScreen::acknowledge;

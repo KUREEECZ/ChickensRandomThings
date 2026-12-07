@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "axis=x,gate_state=closed,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_closed"
+    },
+    "axis=x,gate_state=closed,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_bottom"
+    },
+    "axis=x,gate_state=open,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open"
+    },
+    "axis=x,gate_state=open,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open"
+    },
+    "axis=x,gate_state=open_top,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open_top"
+    },
+    "axis=x,gate_state=open_top,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open_top"
+    },
+    "axis=x,gate_state=open_panel,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_closed"
+    },
+    "axis=x,gate_state=open_panel,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_bottom"
+    },
+    "axis=z,gate_state=closed,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_closed",
+      "y": 90
+    },
+    "axis=z,gate_state=closed,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_bottom",
+      "y": 90
+    },
+    "axis=z,gate_state=open,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open",
+      "y": 90
+    },
+    "axis=z,gate_state=open,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open",
+      "y": 90
+    },
+    "axis=z,gate_state=open_top,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open_top",
+      "y": 90
+    },
+    "axis=z,gate_state=open_top,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_open_top",
+      "y": 90
+    },
+    "axis=z,gate_state=open_panel,bottom=false": {
+      "model": "chickensrandomthings:block/framed_iron_gate_closed",
+      "y": 90
+    },
+    "axis=z,gate_state=open_panel,bottom=true": {
+      "model": "chickensrandomthings:block/framed_iron_gate_bottom",
+      "y": 90
+    }
+  }
+}

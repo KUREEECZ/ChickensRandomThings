@@ -38,6 +38,22 @@ public final class FeatureConfigGameTests {
         for (Feature feature : Feature.values()) helper.assertTrue(!feature.isEnabled(), "Config file was not loaded: " + feature);
         verifyAcquisition(helper);
         var player = EnchantmentGameTests.player(helper);
+        helper.assertTrue(FeatureAvailability.isDisabledContent(new ItemStack(ChickensRandomThings.GATE_TOOL.get())),"Disabled gate tool remains available");
+        var gatePos = new BlockPos(2,1,2); helper.setBlock(gatePos.below(),Blocks.STONE); helper.setBlock(gatePos,Blocks.AIR);
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ChickensRandomThings.IRON_GATE.get()));
+        var gateSupport = helper.absolutePos(gatePos.below());
+        player.getMainHandItem().useOn(new UseOnContext(player,InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(gateSupport).add(0,.5,0),Direction.UP,gateSupport,false)));
+        helper.assertBlockPresent(Blocks.AIR,gatePos);
+        helper.setBlock(gatePos,ChickensRandomThings.IRON_GATE.get());
+        helper.assertTrue(!com.chicken.randomthings.gate.GateController.toggle(helper.getLevel(),helper.absolutePos(gatePos),player)
+                && helper.getBlockState(gatePos).getValue(com.chicken.randomthings.gate.ModularGateBlock.STATE)==com.chicken.randomthings.gate.GateState.CLOSED,
+                "Disabled gate still operates");
+        helper.setBlock(gatePos.east(),Blocks.REDSTONE_BLOCK);
+        com.chicken.randomthings.gate.GateRedstone.tick(helper.getLevel(),helper.absolutePos(gatePos));
+        helper.assertTrue(helper.getBlockState(gatePos).getValue(com.chicken.randomthings.gate.ModularGateBlock.STATE)==com.chicken.randomthings.gate.GateState.CLOSED
+                && !helper.getBlockState(gatePos).getValue(com.chicken.randomthings.gate.ModularGateBlock.POWERED),"Disabled gate reacts to redstone");
+        helper.setBlock(gatePos.east(),Blocks.AIR); helper.setBlock(gatePos,Blocks.AIR);
         var signPos = new BlockPos(2, 1, 2); var signAbsolute = helper.absolutePos(signPos);
         helper.setBlock(signPos.below(), Blocks.STONE); helper.setBlock(signPos, Blocks.AIR);
         var signSupport = signAbsolute.below();

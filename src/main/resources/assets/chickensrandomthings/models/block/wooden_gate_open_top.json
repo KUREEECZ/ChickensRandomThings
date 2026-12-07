@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bars": "chickensrandomthings:block/wooden_gate",
+    "particle": "chickensrandomthings:block/wooden_gate"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        7
+      ],
+      "to": [
+        16,
+        16,
+        9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "cullface": "east"
+        },
+        "down": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            8.0,
+            16,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            8.0,
+            16,
+            12.0
+          ]
+        }
+      }
+    }
+  ]
+}

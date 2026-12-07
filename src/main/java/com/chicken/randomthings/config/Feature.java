@@ -10,6 +10,7 @@ public enum Feature {
     COLOR_BLOCKS("color_blocks", "Dimensions of Color: Color Block and Inverted Color Block."),
     SIMPLE_LIGHTS("simple_lights", "Solid, always-on light blocks in all 16 vanilla dye colors."),
     SCRAPING_TABLE("scraping_table", "Extract the first enchantment into a book at the Scraping Table."),
+    MODULAR_GATES("modular_gates", "Connected modular iron gates with shared opening and top-row retraction."),
     METAL_SIGNS("metal_signs", "Two-legged metal signs, including wall placement."),
     FUTURISTIC_SIGNS("futuristic_signs", "Futuristic signs with an animated blue scan line on a box support."),
     HOLOGRAM_SIGNS("hologram_signs", "Translucent hologram signs above a small projector base."),

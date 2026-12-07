@@ -19,6 +19,7 @@ scraping_table = true
 metal_signs = true
 futuristic_signs = true
 hologram_signs = true
+modular_gates = true
 soulbound = true
 unusing = true
 particle_emitter = true
@@ -122,6 +123,28 @@ The helper uses Pillow and copies both authored PNGs unchanged. It normalizes th
 
 The geometry is baked once on resource load, just like native signs. Animation uses Minecraft's shared atlas ticker; there are no per-sign animation timers, particles, moving geometry, or custom shaders. The hologram uses native translucent rendering and full-bright model lighting, without emitting terrain light.
 
+## Modular Gates
+
+Build a gate of any width, height or connected outline using **Modular Iron Gates** and **Modular Wooden Gates**. Both styles join along shared edges in the same vertical plane and orientation, and operate as one gate while retaining each section's material. Wood is a solid two-pixel-thick panel; iron uses three individual cuboid bars with actual gaps and stepped bottom tips. Place the first section facing the wall opening; sneak-place against another section to extend it while preserving its orientation, including mixed materials.
+
+Decorated/framed iron is retired from crafting and the creative tab. Its saved block and item IDs remain registered; existing sections now use the plain iron model and continue operating normally. Craft an old framed section alone to recover one regular iron section. The old artwork remains in `textures/` as a reference.
+
+Right-click any section to open or close the entire connected gate. Closed sections use their style's sheet with thin iron-bars collision. A section with an aligned gate directly below uses rows 0-15; a bottom section uses rows 8-23. This includes mixed styles and updates when blocks below are added or removed. In upward mode, open sections disappear and lose collision; only sections at the gate's highest Y level remain half visible, using rows 16-23. Lower peaks in irregular shapes disappear too. Both the visible caps and invisible sections remain selectable for closing. Adding or removing sections from an open gate recalculates its caps; joining an open gate to a closed one closes the resulting gate. Waterlogging and saved open states are supported.
+
+Craft a **Gate Tool** from an iron ingot, redstone dust and a stick, in any arrangement. Right-click a gate with it to configure the whole connected gate. Choose **Upward**, **Door**, or **Double Door**. Door has a hinge selector: West/East for a gate facing north/south, or North/South for a gate facing east/west. Double Door hinges at both outside edges and splits its width equally, including splitting the middle column of odd-width gates. Both hinged modes turn 90 degrees away from the player opening them. Their panels remain visible and solid in the turned positions. These are instant state changes, like vanilla doors.
+
+Upward mode also has **Visual height (rows)**. Leave it blank or set 0 for the existing full-height opening. A positive value limits how many rows appear to rise, counting from the gate's lowest row: the last of those rows keeps the half-height cap and the rows above retain their closed appearance. This is purely visual: **every section of the open gate loses collision**, including the retained upper rows. Clicking any section closes the whole gate. The setting is saved with the placed gate, copied to newly attached sections and retained when switching opening modes.
+
+Power any original gate section to open the whole connected gate, and remove all power to close it. Hand operation remains available while powered or unpowered, like a vanilla wooden door; an unchanged signal does not undo a manual toggle. The next rising/falling edge takes control again. Hinged redstone openings remember the last direction used by hand, defaulting to south/east before the first manual opening. Controls stay attached to the original opening when the panels swing out. Neighbor changes are coalesced into a one-tick update per connected gate; there is no continuous redstone scan. Loaded-area and size checks still apply, and a blocked powered opening never overwrites obstacles.
+
+Saving settings closes the gate. Click either a turned panel or an invisible section of the original opening to close it without the tool. A hinged gate needs empty destination cells and refuses to open through blocks or entities. Close it before mining or extending its sections; its original opening remains reserved while open. Configuration, open panels, per-section artwork and waterlogging survive saving and loading. The tool uses the supplied `textures/GateTool.png`, installed unchanged.
+
+Paint **`textures/IronGate.png`** and **`textures/WoodenGate.png`**, each **16 x 24 pixels**, then run `python scripts/build-gate-textures.py`. Both use the supplied artist textures. The [texture guide](textures/GateTexture-Guide.md) and [UV diagram](textures/GateTexture-UV.svg) show the overlapping front/back crops. The installer pads runtime sheets to 16 x 32 for normal mipmaps and builds native cuboid models, using opaque texture regions for their top, bottom and side faces. It preserves the source artwork. Open hinged gates use the same cuboid layout, including half-width cuts in double doors; the collision/selection plane and opening controls remain unchanged.
+
+Surround redstone dust with eight iron bars to craft **eight iron gate sections**; use eight planks of any mixture of woods instead for **eight wooden gate sections**. Iron sections mine fastest with a pickaxe and require a correct tool to drop; wooden sections mine fastest with an axe and can also be harvested by hand. Wood does not convert into iron. The toggle is `features.modular_gates`, including both materials, legacy sections, redstone operation and the tool; `gate_limits.max_blocks` defaults to 4096. Gates exceeding that limit or touching an unloaded chunk refuse to operate as a whole. Closed and upward gates retain native block models and passive, non-ticking settings entities; open hinged gates also save their panel and restoration data. Neither mode simulates moving entities or runs continuous per-gate updates.
+
+Touching cuboids cull shared faces. Wood edges remain visible beside openings between iron bars. Open hinged models also remove internal clipping faces and solid terrain contacts, including coplanar floor contacts. Faces render outward with back-face culling; the cached cuboid mesh updates only when nearby geometry changes.
+
 ## Scraping Table
 
 Right-click a Scraping Table to open its anvil-style screen. The layout is **enchanted item + ordinary book → enchanted book + retained item**, with the supplied chisel sprite in place of the hammer and no rename field. The placed table and inventory item use the supplied `models/ScrapingTable.json` model and `models/ScrapingTable.png` texture. Collision and selection use a full-width box at enchanting-table height (12/16 of a block).
@@ -197,6 +220,10 @@ For a repeatable graphics check:
 ```
 
 This runs the GameTests, copies their generated world into a separate `run/client-smoke` directory, and launches a display wall. It captures daytime, nighttime with power switched, and a resource reload to `run/client-smoke/screenshots`, then closes automatically. It does not modify normal development saves.
+
+Use `.\gradlew.bat runClient -PgateSmoke` for the modular gate check. It verifies walking collision, native ray selection and clicking invisible sections, whole-gate state synchronization, irregular top caps, iron-bars models, inventory rendering, and resource reloads. Screenshots are saved in the same isolated smoke directory.
+
+Use `.\gradlew.bat runClient -PgateToolSmoke` to verify the tool's screen and settings packets, both hinge choices, opening from either side, walking through a hinged gate, equal leaves for an odd-width double door, selecting turned panels and invisible original sections, and resource reloads. Server GameTests also cover both orientations, blocked destinations, entity obstruction, saved open gate data, waterlogging, restoration, and settings authorization.
 
 Use `.\gradlew.bat runClient -PcloudSmoke` for the cloud-specific scene just below cloud height. It captures Fancy, Off, Fast, Fabulous, and a resource reload in the same screenshot directory, then closes automatically.
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chickensrandomthings:framed_iron_gate"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "chickensrandomthings:iron_gate_from_framed_iron_gate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_gate",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chickensrandomthings:iron_gate_from_framed_iron_gate"
+    ]
+  }
+}

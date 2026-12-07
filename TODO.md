@@ -56,6 +56,27 @@ The authored projector and rotated projection use the artist's static 128 × 128
 
 The authored model is `src/main/resources/assets/chickensrandomthings/models/item/hologram_sign.json`; art is `textures/HologramSign.png`. The independent plate sweep is `textures/HologramSign-Scan.png` (sixteen 32 × 16 frames). Run `python scripts/build-sign-textures.py hologram` to install the art without repainting it or rebuilding old placeholders.
 
+## Modular Gates
+
+- [x] Add an initial iron gate assembled from connected sections, allowing different widths, heights, and irregular outlines.
+
+Sections connect through shared edges within one vertical plane and orientation, including mixed iron and wood. Clicking any section opens or closes the entire connected gate together. Iron uses individual cuboid bars and wood a solid panel, reusing the 16 x 24 front/back artwork with opaque edge UVs. Framed iron is retired; saved sections use the plain iron model. Closed filler fronts use rows 0-15, bottom fronts rows 8-23, and upward open-top fronts rows 16-23. Only the globally highest sections become open-top, including irregular shapes. Invisible sections remain targetable for closing. Editing an open gate repairs its top caps.
+
+Eight iron bars surrounding redstone produce eight iron sections. Eight planks around redstone produce eight wooden sections. The feature toggle is `features.modular_gates`; `gate_limits.max_blocks` defaults to 4096. Operations check the whole connected component before changing it and refuse oversized gates or unloaded boundaries without loading chunks. Gate sections use passive settings entities with no ticker; open hinged panels additionally save their geometry and restoration data.
+
+- [x] Add 16 x 24 paint-over sheets for plain and framed iron gates, with bottom/filler/open-top UV regions and mixed-style operation.
+- [x] Replace the iron gate placeholder sheets with the user's painted versions.
+- [x] Add the supplied Modular Wooden Gate style, using the same UV layout and mixed-style operation. Craft eight with eight planks around redstone; mine with an axe. It shares the gate feature toggle and all three opening modes.
+- [x] Add a Gate Tool to configure upward, single-door, and double-door opening for a whole gate.
+- [x] Replace textured sheets with solid wood and individual iron cuboids, with proper opaque edge UVs in closed, hinged and retracted states.
+- [x] Retire decorated iron from new crafting/creative. Preserve saved sections as plain iron and keep a one-for-one recovery recipe for old items.
+- [x] Add an upward visual-height setting to the Gate Tool: blank/0 is full height, otherwise upper rows retain their closed look while the entire gate is passable.
+- [x] Add whole-gate redstone control using rising/falling edges, with vanilla-style manual overrides while a signal stays unchanged. Hinged gates remember the last manually pushed direction; controls use the original opening.
+
+The single door selects West/East or North/South hinges based on orientation. Double doors use both outside hinges, splitting an odd middle column into two equal pieces. Hinged gates turn 90 degrees away from the opening player, keep collision on their turned panels, and close when either a panel or an original invisible section is clicked. Saving settings closes the gate. Clear destination space is required; close before mining. Settings, style textures, UV crops, and open gate data persist. The shapeless tool recipe is an iron ingot, redstone and a stick; its art is the supplied `textures/GateTool.png`. The tool shares `features.modular_gates`. Run `python scripts/build-gate-textures.py` after editing gate or tool art.
+
+- [ ] Add further gate materials, models, and opening styles using the shared gate controller.
+
 ## Info Book
 
 - [ ] Add an in-game guide book explaining the mod's assorted items, blocks, and features.

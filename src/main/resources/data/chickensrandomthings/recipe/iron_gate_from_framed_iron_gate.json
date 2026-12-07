@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "chickensrandomthings:framed_iron_gate"
+    }
+  ],
+  "result": {
+    "id": "chickensrandomthings:iron_gate",
+    "count": 1
+  }
+}

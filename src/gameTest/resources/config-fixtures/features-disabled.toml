@@ -5,6 +5,7 @@ ocean_blocks = false
 color_blocks = false
 simple_lights = false
 scraping_table = false
+modular_gates = false
 metal_signs = false
 futuristic_signs = false
 hologram_signs = false

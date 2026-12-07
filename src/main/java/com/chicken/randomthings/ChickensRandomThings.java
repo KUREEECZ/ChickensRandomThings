@@ -13,6 +13,11 @@ import com.chicken.randomthings.sign.StyledSignBlockEntity;
 import com.chicken.randomthings.sign.StyledStandingSignBlock;
 import com.chicken.randomthings.sign.StyledWallSignBlock;
 import com.chicken.randomthings.config.Feature;
+import com.chicken.randomthings.gate.ModularGateBlock;
+import com.chicken.randomthings.gate.GatePartBlock;
+import com.chicken.randomthings.gate.GatePartBlockEntity;
+import com.chicken.randomthings.gate.GateToolItem;
+import com.chicken.randomthings.gate.GateNetwork;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
@@ -72,6 +77,17 @@ public class ChickensRandomThings {
     public static final DeferredBlock<ScrapingTableBlock> SCRAPING_TABLE = BLOCKS.register("scraping_table", () ->
             new ScrapingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
     static { ITEMS.registerSimpleBlockItem("scraping_table", SCRAPING_TABLE); }
+    public static final DeferredBlock<ModularGateBlock> IRON_GATE = gate("iron_gate");
+    public static final DeferredBlock<ModularGateBlock> FRAMED_IRON_GATE = gate("framed_iron_gate");
+    public static final DeferredBlock<ModularGateBlock> WOODEN_GATE = gate("wooden_gate",true);
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<com.chicken.randomthings.gate.GateBlockEntity>> GATE_SETTINGS_ENTITY =
+            BLOCK_ENTITIES.register("gate_settings",() -> BlockEntityType.Builder.of(com.chicken.randomthings.gate.GateBlockEntity::new,IRON_GATE.get(),FRAMED_IRON_GATE.get(),WOODEN_GATE.get()).build(null));
+    public static final DeferredItem<GateToolItem> GATE_TOOL = ITEMS.register("gate_tool",() -> new GateToolItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredBlock<GatePartBlock> GATE_PART = BLOCKS.register("open_gate_part",() -> new GatePartBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1,3600000).noLootTable().noOcclusion().dynamicShape()
+                    .pushReaction(PushReaction.BLOCK).isValidSpawn((state,level,pos,entity) -> false).isSuffocating((state,level,pos) -> false).isViewBlocking((state,level,pos) -> false)));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<GatePartBlockEntity>> GATE_PART_ENTITY =
+            BLOCK_ENTITIES.register("open_gate_part",() -> BlockEntityType.Builder.of(GatePartBlockEntity::new,GATE_PART.get()).build(null));
     public static final DeferredBlock<MetalSignBlock> METAL_SIGN = BLOCKS.register("metal_sign", () -> new MetalSignBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(2).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<MetalWallSignBlock> METAL_WALL_SIGN = BLOCKS.register("metal_wall_sign", () -> new MetalWallSignBlock(
@@ -121,6 +137,9 @@ public class ChickensRandomThings {
                         output.accept(INVERTED_COLOR_BLOCK.get());
                         SIMPLE_LIGHTS.values().forEach(block -> output.accept(block.get()));
                         output.accept(SCRAPING_TABLE.get());
+                        output.accept(IRON_GATE.get());
+                        output.accept(WOODEN_GATE.get());
+                        output.accept(GATE_TOOL.get());
                         output.accept(METAL_SIGN_ITEM.get());
                         output.accept(FUTURISTIC_SIGN_ITEM.get());
                         output.accept(HOLOGRAM_SIGN_ITEM.get());
@@ -136,11 +155,27 @@ public class ChickensRandomThings {
         container.registerConfig(ModConfig.Type.SERVER, FeatureConfig.SPEC, FeatureConfig.FILE_NAME);
         modEventBus.addListener(EventPriority.LOWEST, FeatureCreativeTabs::filter);
         modEventBus.addListener(EmitterNetwork::register);
+        modEventBus.addListener(GateNetwork::register);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
         MENUS.register(modEventBus);
+    }
+
+    private static DeferredBlock<ModularGateBlock> gate(String name) {
+        return gate(name,false);
+    }
+    private static DeferredBlock<ModularGateBlock> gate(String name,boolean wooden) {
+        var block = BLOCKS.register(name,() -> {
+            var properties=BlockBehaviour.Properties.of().mapColor(wooden?MapColor.WOOD:MapColor.METAL)
+                    .strength(wooden?3:5,6).sound(wooden?SoundType.WOOD:SoundType.METAL).noOcclusion()
+                    .isValidSpawn((state,level,pos,entity) -> false).isSuffocating((state,level,pos) -> false).isViewBlocking((state,level,pos) -> false);
+            if (!wooden) properties.requiresCorrectToolForDrops();
+            return new ModularGateBlock(properties);
+        });
+        ITEMS.registerSimpleBlockItem(name,block);
+        return block;
     }
 
     private static DeferredBlock<StyledStandingSignBlock> styledStanding(String name, SignStyle style) {

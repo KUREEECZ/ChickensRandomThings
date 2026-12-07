@@ -14,6 +14,7 @@ public final class FeatureConfig {
     public static final ModConfigSpec.IntValue EMITTER_TOTAL;
     public static final ModConfigSpec.IntValue EMITTER_PER_TICK;
     public static final ModConfigSpec.IntValue EMITTER_DISTANCE;
+    public static final ModConfigSpec.IntValue GATE_MAX_BLOCKS;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -32,6 +33,10 @@ public final class FeatureConfig {
         EMITTER_TOTAL = builder.comment("Maximum live particles from all emitters on each client.").worldRestart().defineInRange("total", 4096, 32, 16384);
         EMITTER_PER_TICK = builder.comment("Maximum new emitter particles per client tick, including child particles.").worldRestart().defineInRange("spawn_per_tick", 256, 1, 1024);
         EMITTER_DISTANCE = builder.comment("Maximum distance in blocks at which emitters spawn particles.").worldRestart().defineInRange("distance", 64, 16, 128);
+        builder.pop();
+        builder.push("gate_limits");
+        GATE_MAX_BLOCKS = builder.comment("Maximum connected sections operated as one gate. Oversized gates are left unchanged.")
+                .worldRestart().defineInRange("max_blocks", 4096, 1, 65536);
         builder.pop();
         SPEC = builder.build();
     }

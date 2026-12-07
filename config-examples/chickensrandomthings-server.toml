@@ -16,6 +16,8 @@ color_blocks = true
 simple_lights = true
 # Enchantment extraction workstation.
 scraping_table = true
+# Connected iron gate sections with shared opening.
+modular_gates = true
 # Metal signs with two legs and wall placement.
 metal_signs = true
 futuristic_signs = true
@@ -33,3 +35,7 @@ per_emitter = 512
 total = 4096
 spawn_per_tick = 256
 distance = 64
+
+[gate_limits]
+# Oversized gates remain unchanged when clicked.
+max_blocks = 4096

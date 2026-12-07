@@ -1,0 +1,220 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bars": "chickensrandomthings:block/iron_gate",
+    "particle": "chickensrandomthings:block/iron_gate"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        7
+      ],
+      "to": [
+        4,
+        16,
+        9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ],
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ],
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0.0,
+            4,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0.0,
+            4,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ],
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ],
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#bars",
+          "uv": [
+            7,
+            0.0,
+            9,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#bars",
+          "uv": [
+            7,
+            0.0,
+            9,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        7
+      ],
+      "to": [
+        14,
+        16,
+        9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ],
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#bars",
+          "uv": [
+            2,
+            0,
+            4,
+            1
+          ],
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#bars",
+          "uv": [
+            12,
+            0.0,
+            14,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#bars",
+          "uv": [
+            12,
+            0.0,
+            14,
+            8.0
+          ]
+        }
+      }
+    }
+  ]
+}

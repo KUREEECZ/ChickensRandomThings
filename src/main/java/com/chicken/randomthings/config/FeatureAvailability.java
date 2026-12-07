@@ -8,6 +8,7 @@ import com.chicken.randomthings.sign.MetalSignBlock;
 import com.chicken.randomthings.sign.MetalWallSignBlock;
 import com.chicken.randomthings.sign.StyledSign;
 import com.chicken.randomthings.emitter.EmitterBlock;
+import com.chicken.randomthings.gate.ModularGateBlock;
 import java.util.HashMap;
 import java.util.List;
 import net.minecraft.core.Holder;
@@ -32,6 +33,8 @@ public final class FeatureAvailability {
     private FeatureAvailability() {}
 
     public static boolean isDisabledContent(ItemStack stack) {
+        if (stack.getItem() instanceof com.chicken.randomthings.gate.GateToolItem) return !Feature.MODULAR_GATES.isEnabled();
+        if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ModularGateBlock) return !Feature.MODULAR_GATES.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof StyledSign sign) return !sign.style().feature().isEnabled();
         if (stack.getItem() instanceof BlockItem item && (item.getBlock() instanceof MetalSignBlock
                 || item.getBlock() instanceof MetalWallSignBlock)) return !Feature.METAL_SIGNS.isEnabled();

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="430" viewBox="0 0 800 430">
+  <defs>
+    <pattern id="checks" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#d1d5db"/><path d="M0 0H10V10H0ZM10 10H20V20H10Z" fill="#9ca3af"/></pattern>
+  </defs>
+  <rect width="800" height="430" fill="#171d28"/>
+  <g font-family="sans-serif" fill="#e5e7eb" text-anchor="middle">
+    <text x="400" y="32" font-size="21">Gate texture: 16 x 24 pixels</text>
+    <text x="140" y="70" font-size="18">Closed filler</text><text x="400" y="70" font-size="18">Closed bottom</text><text x="660" y="70" font-size="18">Upward open-top</text>
+    <text x="140" y="374" font-size="16">Rows 0-15</text><text x="400" y="374" font-size="16">Rows 8-23</text><text x="660" y="374" font-size="16">Rows 16-23</text>
+    <text x="400" y="411" font-size="14">Highlighted rows are sampled at their original pixel scale; shared regions overlap.</text>
+  </g>
+  <g transform="translate(60 94)"><rect width="160" height="240" fill="url(#checks)"/><image href="IronGate.png" width="160" height="240" style="image-rendering:pixelated"/><rect y="160" width="160" height="80" fill="#171d28" opacity=".78"/><rect width="160" height="160" fill="none" stroke="#60a5fa" stroke-width="4"/></g>
+  <g transform="translate(320 94)"><rect width="160" height="240" fill="url(#checks)"/><image href="IronGate.png" width="160" height="240" style="image-rendering:pixelated"/><rect width="160" height="80" fill="#171d28" opacity=".78"/><rect y="80" width="160" height="160" fill="none" stroke="#34d399" stroke-width="4"/></g>
+  <g transform="translate(580 94)"><rect width="160" height="240" fill="url(#checks)"/><image href="IronGate.png" width="160" height="240" style="image-rendering:pixelated"/><rect width="160" height="160" fill="#171d28" opacity=".78"/><rect y="160" width="160" height="80" fill="none" stroke="#fbbf24" stroke-width="4"/></g>
+</svg>
