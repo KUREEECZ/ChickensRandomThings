@@ -11,7 +11,7 @@
       "item": "minecraft:iron_bars"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "item": "minecraft:redstone_torch"
     }
   },
   "result": {

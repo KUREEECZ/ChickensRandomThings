@@ -101,10 +101,10 @@ public final class StyledSignGameTests {
     public static void recipesYieldSixAndBothMountsDropTheirOwnItem(GameTestHelper helper) {
         var level = helper.getLevel();
         for (var style : SignStyle.values()) {
-            var iron = new ItemStack(Items.IRON_INGOT);
+            var plate = new ItemStack(style == SignStyle.FUTURISTIC ? Items.IRON_INGOT : Items.GLASS);
             var corner = new ItemStack(style == SignStyle.FUTURISTIC ? Items.LAPIS_LAZULI : Items.AMETHYST_SHARD);
-            var center = new ItemStack(style == SignStyle.FUTURISTIC ? Items.REDSTONE : Items.GLASS);
-            var input = CraftingInput.of(3, 3, List.of(iron, iron, iron, iron, iron, iron, corner, center, corner));
+            var center = new ItemStack(style == SignStyle.FUTURISTIC ? Items.REDSTONE : Items.IRON_INGOT);
+            var input = CraftingInput.of(3, 3, List.of(plate, plate, plate, plate, plate, plate, corner, center, corner));
             var result = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow().value().assemble(input, level.registryAccess());
             helper.assertTrue(result.is(item(style)) && result.getCount() == 6, "Wrong recipe output: " + style);
             for (var block : List.of(standing(style), wall(style))) {

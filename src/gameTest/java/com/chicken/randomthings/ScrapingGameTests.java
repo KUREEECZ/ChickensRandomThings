@@ -194,10 +194,15 @@ public final class ScrapingGameTests {
         var menu = new ScrapingMenu(1, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(pos)));
         helper.assertTrue(menu.stillValid(player), "Nearby table not usable"); helper.setBlock(pos, Blocks.AIR);
         helper.assertTrue(!menu.stillValid(player), "Removed table still usable");
-        var input = CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, new ItemStack(Items.IRON_INGOT), ItemStack.EMPTY,
-                ItemStack.EMPTY, new ItemStack(Items.CRAFTING_TABLE), ItemStack.EMPTY, new ItemStack(Items.STONE), new ItemStack(Items.STONE), new ItemStack(Items.STONE)));
-        var result = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel()).orElseThrow().value()
-                .assemble(input, helper.getLevel().registryAccess());
-        helper.assertTrue(result.is(block.asItem()) && result.getCount() == 1, "Table recipe is incorrect"); helper.succeed();
+        for(var log:List.of(Items.OAK_LOG,Items.STRIPPED_BIRCH_LOG,Items.WARPED_STEM,Items.DARK_OAK_WOOD)) {
+            var iron=new ItemStack(Items.IRON_INGOT);
+            var input = CraftingInput.of(3, 3, List.of(iron,iron,iron,
+                    new ItemStack(log),new ItemStack(Items.CRAFTING_TABLE),new ItemStack(Items.SPRUCE_LOG),
+                    new ItemStack(Items.ACACIA_LOG),ItemStack.EMPTY,new ItemStack(log)));
+            var result = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel()).orElseThrow().value()
+                    .assemble(input, helper.getLevel().registryAccess());
+            helper.assertTrue(result.is(block.asItem()) && result.getCount() == 1, "Table recipe must accept mixed log types: "+log);
+        }
+        helper.succeed();
     }
 }

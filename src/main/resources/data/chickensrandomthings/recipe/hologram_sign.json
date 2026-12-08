@@ -8,13 +8,13 @@
   ],
   "key": {
     "I": {
-      "item": "minecraft:iron_ingot"
+      "item": "minecraft:glass"
     },
     "C": {
       "item": "minecraft:amethyst_shard"
     },
     "R": {
-      "item": "minecraft:glass"
+      "item": "minecraft:iron_ingot"
     }
   },
   "result": {

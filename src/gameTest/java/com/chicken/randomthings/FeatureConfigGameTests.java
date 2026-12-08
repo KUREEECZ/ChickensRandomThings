@@ -38,6 +38,9 @@ public final class FeatureConfigGameTests {
         for (Feature feature : Feature.values()) helper.assertTrue(!feature.isEnabled(), "Config file was not loaded: " + feature);
         verifyAcquisition(helper);
         var player = EnchantmentGameTests.player(helper);
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ChickensRandomThings.TOYBOX.get()));
+        helper.assertTrue(FeatureAvailability.isDisabledContent(player.getMainHandItem())
+                && !com.chicken.randomthings.toybox.ToyboxNetwork.arrange(player,com.chicken.randomthings.toybox.ToyboxNetwork.begin(player)),"Disabled toybox is still available or interactive");
         helper.assertTrue(FeatureAvailability.isDisabledContent(new ItemStack(ChickensRandomThings.GATE_TOOL.get())),"Disabled gate tool remains available");
         var gatePos = new BlockPos(2,1,2); helper.setBlock(gatePos.below(),Blocks.STONE); helper.setBlock(gatePos,Blocks.AIR);
         player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ChickensRandomThings.IRON_GATE.get()));

@@ -11,7 +11,7 @@
       "tag": "minecraft:planks"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "item": "minecraft:redstone_torch"
     }
   },
   "result": {

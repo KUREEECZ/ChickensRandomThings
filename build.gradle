@@ -86,9 +86,12 @@ neoForge {
             } else if (project.hasProperty('windowSmoke') || project.hasProperty('cloudSmoke') || project.hasProperty('oceanSmoke')
                     || project.hasProperty('oceanNoiseBenchmark') || project.hasProperty('enchantmentSmoke') || project.hasProperty('emitterSmoke')
                     || project.hasProperty('colorSmoke') || project.hasProperty('colorCubeBenchmark') || project.hasProperty('lightSmoke')
-                    || project.hasProperty('scrapingSmoke') || project.hasProperty('metalSignSmoke') || project.hasProperty('styledSignSmoke') || project.hasProperty('gateSmoke') || project.hasProperty('gateToolSmoke')) {
+                    || project.hasProperty('scrapingSmoke') || project.hasProperty('metalSignSmoke') || project.hasProperty('styledSignSmoke') || project.hasProperty('gateSmoke') || project.hasProperty('gateToolSmoke') || project.hasProperty('toyboxSmoke')) {
                 gameDirectory = project.file('run/client-smoke')
-                if (project.hasProperty('gateToolSmoke')) {
+                if (project.hasProperty('toyboxSmoke')) {
+                    systemProperty 'chickensrandomthings.toyboxSmoke', 'true'
+                    systemProperty 'chickensrandomthings.toyboxArtOutput', layout.projectDirectory.dir('textures/Toybox').asFile.absolutePath
+                } else if (project.hasProperty('gateToolSmoke')) {
                     systemProperty 'chickensrandomthings.gateToolSmoke', 'true'
                 } else if (project.hasProperty('gateSmoke')) {
                     systemProperty 'chickensrandomthings.gateSmoke', 'true'

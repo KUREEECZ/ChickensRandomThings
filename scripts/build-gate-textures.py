@@ -124,7 +124,7 @@ def install():
             print(f"Installed {source.name}: solid cuboid wood or individual iron bars")
     # Iron styles swap freely; wooden sections have their own material recipe.
     write_json(DATA / "recipe/wooden_gate.json", {"type": "minecraft:crafting_shaped", "category": "redstone",
-               "pattern": ["PPP", "PRP", "PPP"], "key": {"P": {"tag": "minecraft:planks"}, "R": {"item": "minecraft:redstone"}},
+               "pattern": ["PPP", "PRP", "PPP"], "key": {"P": {"tag": "minecraft:planks"}, "R": {"item": "minecraft:redstone_torch"}},
                "result": {"id": "chickensrandomthings:wooden_gate", "count": 8}})
     write_json(DATA / "advancement/recipes/redstone/wooden_gate.json", {
         "parent": "minecraft:recipes/root", "criteria": {

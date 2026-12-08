@@ -26,7 +26,7 @@ python scripts/build-gate-textures.py
 
 The installer pads the runtime sheet to 16 x 32 with eight unused transparent rows, keeping Minecraft's normal mipmaps. Do not add padding to the artist file yourself. It regenerates block models and copies the tool icon without repainting any source artwork. Restart the dev client, or rebuild resources and reload them, to see changes.
 
-Iron and Wooden sections can mix in one gate. Configuring, opening and closing affect the whole connected gate; each section keeps its material and correct crop, including hinged panels and the half-column split in odd-width double doors. Legacy decorated sections remain functional and can be crafted alone into regular iron, one for one. Wooden sections use eight planks around redstone to produce eight, with no free conversion between wood and iron.
+Iron and Wooden sections can mix in one gate. Configuring, opening and closing affect the whole connected gate; each section keeps its material and correct crop, including hinged panels and the half-column split in odd-width double doors. Legacy decorated sections remain functional and can be crafted alone into regular iron, one for one. Wooden sections use eight planks around a redstone torch to produce eight, with no free conversion between wood and iron.
 
 # Placeholder generation
 

@@ -84,8 +84,8 @@ public final class EmitterGameTests {
     @GameTest(template = "empty")
     public static void emitterRecipeAndEditPermissions(GameTestHelper helper) {
         var grid = new ArrayList<ItemStack>();
-        for (var item : List.of(Items.GLASS, Items.GLASS, Items.GLASS, Items.REDSTONE, Items.OBSERVER, Items.REDSTONE,
-                Items.SMOOTH_STONE, Items.SMOOTH_STONE, Items.SMOOTH_STONE)) grid.add(new ItemStack(item));
+        for (var item : List.of(Items.OBSIDIAN, Items.GLASS, Items.OBSIDIAN, Items.REDSTONE, Items.OBSERVER, Items.REDSTONE,
+                Items.OBSIDIAN, Items.SMOOTH_STONE, Items.OBSIDIAN)) grid.add(new ItemStack(item));
         var input = CraftingInput.of(3, 3, grid);
         var recipe = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel()).orElseThrow();
         helper.assertTrue(recipe.value().assemble(input, helper.getLevel().registryAccess()).is(ChickensRandomThings.PARTICLE_EMITTER.asItem()), "Wrong emitter recipe output");

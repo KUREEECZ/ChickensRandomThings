@@ -1,4 +1,5 @@
 [features]
+toybox = false
 sky_blocks = false
 void_blocks = false
 ocean_blocks = false

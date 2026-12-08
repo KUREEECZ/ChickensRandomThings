@@ -33,6 +33,7 @@ public final class FeatureAvailability {
     private FeatureAvailability() {}
 
     public static boolean isDisabledContent(ItemStack stack) {
+        if (stack.getItem() instanceof com.chicken.randomthings.toybox.ToyboxItem) return !Feature.TOYBOX.isEnabled();
         if (stack.getItem() instanceof com.chicken.randomthings.gate.GateToolItem) return !Feature.MODULAR_GATES.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ModularGateBlock) return !Feature.MODULAR_GATES.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof StyledSign sign) return !sign.style().feature().isEnabled();

@@ -1,0 +1,42 @@
+package com.chicken.randomthings.toybox;
+
+import com.chicken.randomthings.ChickensRandomThings;
+import com.chicken.randomthings.config.Feature;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** Stable saved IDs group related features; page text lives in the language resource. */
+public enum ToyboxSection {
+    DIMENSIONS("dimensions",List.of("windows","sky","void","ocean","color"),Feature.SKY_BLOCKS,Feature.VOID_BLOCKS,Feature.OCEAN_BLOCKS,Feature.COLOR_BLOCKS),
+    GATES("gates",List.of("gate_building","wooden_gate","gate_tool","gate_redstone"),Feature.MODULAR_GATES),
+    SIGNS("signs",List.of("metal_signs","future_signs","hologram_signs"),Feature.METAL_SIGNS,Feature.FUTURISTIC_SIGNS,Feature.HOLOGRAM_SIGNS),
+    LIGHTS("lights",List.of("lights","recoloring"),Feature.SIMPLE_LIGHTS),
+    SCRAPING("scraping",List.of("scraping","scraping_cost"),Feature.SCRAPING_TABLE),
+    PARTICLES("particles",List.of("emitter","emitter_motion","emitter_look"),Feature.PARTICLE_EMITTER),
+    ENCHANTMENTS("enchantments",List.of("enchantments","soulbound","unusing"),Feature.SOULBOUND,Feature.UNUSING);
+
+    private final String id;
+    private final List<String> pages;
+    private final Feature[] features;
+    ToyboxSection(String id,List<String> pages,Feature... features) { this.id=id; this.pages=pages; this.features=features; }
+    public String id() { return id; }
+    public List<String> pages() { return pages; }
+    public Component title() { return Component.translatable("toybox.section."+id); }
+    public int bit() { return 1<<ordinal(); }
+    public boolean enabled() { return java.util.Arrays.stream(features).anyMatch(Feature::isEnabled); }
+    public ItemStack icon() {
+        return switch (this) {
+            case DIMENSIONS -> new ItemStack(ChickensRandomThings.SKY_BLOCK.get());
+            case GATES -> new ItemStack(ChickensRandomThings.IRON_GATE.get());
+            case SIGNS -> new ItemStack(ChickensRandomThings.METAL_SIGN_ITEM.get());
+            case LIGHTS -> new ItemStack(ChickensRandomThings.SIMPLE_LIGHTS.get(net.minecraft.world.item.DyeColor.YELLOW).get());
+            case SCRAPING -> new ItemStack(ChickensRandomThings.SCRAPING_TABLE.get());
+            case PARTICLES -> new ItemStack(ChickensRandomThings.PARTICLE_EMITTER.get());
+            case ENCHANTMENTS -> new ItemStack(Items.ENCHANTED_BOOK);
+        };
+    }
+    public static ToyboxSection byId(String id) { for (var section:values()) if (section.id.equals(id)) return section; return null; }
+    public static int allMask() { return (1<<values().length)-1; }
+}

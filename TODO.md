@@ -24,7 +24,7 @@ Repeated clicks use the same dye, hand and target, with at most ten ticks (half 
 
 Inputs are an enchanted item and an ordinary book. Enchanted books must contain at least two enchantments so scraping splits them rather than paying to copy a single enchantment. Completing the operation produces an enchanted book containing the item's first enchantment and returns the original item with that enchantment removed. Keep its other enchantments and item data. Scraping costs experience levels, similar to an anvil.
 
-The table uses the supplied `models/ScrapingTable.json` model and `models/ScrapingTable.png` texture for both its placed and item appearances, with a full-width hitbox at enchanting-table height (12/16 of a block). Its anvil-style screen uses `textures/UIChisel.png`, has plus signs on both sides of the arrow, and has no rename field. The first enchantment follows vanilla tooltip order, with registry-ID order for modded enchantments outside that tag. Cost is the vanilla anvil book multiplier times enchantment level, minimum one level, without a 40-level cap. Either output can be collected first; payment and input consumption happen once, and closing returns unused inputs and paid outputs. Craft it from one iron ingot above a crafting table, with three stone blocks below. The feature toggle is `features.scraping_table`.
+The table uses the supplied `models/ScrapingTable.json` model and `models/ScrapingTable.png` texture for both its placed and item appearances, with a full-width hitbox at enchanting-table height (12/16 of a block). Its anvil-style screen uses `textures/UIChisel.png`, has plus signs on both sides of the arrow, and has no rename field. The first enchantment follows vanilla tooltip order, with registry-ID order for modded enchantments outside that tag. Cost is the vanilla anvil book multiplier times enchantment level, minimum one level, without a 40-level cap. Either output can be collected first; payment and input consumption happen once, and closing returns unused inputs and paid outputs. Craft it with three iron ingots across the top, a crafting table in the centre, and four logs of any types down the remaining side-column slots; bottom centre is empty. The feature toggle is `features.scraping_table`.
 
 ## Metal Signs
 
@@ -50,7 +50,7 @@ The authored `textures/FuturisticSign.png` strip has fourteen 64 × 64 frames; t
 
 - [x] Add a translucent floating sign above a small projector box.
 
-The authored projector and rotated projection use the artist's static 128 × 128 atlas, with a separate animated line sweeping over the sign plate. The same JSON model and per-face UVs render in the world, editor, and item, with back-face culling disabled. The hologram starts with glowing light-blue text and supports native dyes, ink, waxing, and independent text on each side. Only camera-facing text is drawn, keeping opposite-side writing from overlapping through the panel. Six iron ingots across the first two rows, amethyst shards in the bottom corners, and glass at bottom center produce six signs. The toggle is `features.hologram_signs`.
+The authored projector and rotated projection use the artist's static 128 × 128 atlas, with a separate animated line sweeping over the sign plate. The same JSON model and per-face UVs render in the world, editor, and item, with back-face culling disabled. The hologram starts with glowing light-blue text and supports native dyes, ink, waxing, and independent text on each side. Only camera-facing text is drawn, keeping opposite-side writing from overlapping through the panel. Six glass across the first two rows, amethyst shards in the bottom corners, and an iron ingot at bottom center produce six signs. The toggle is `features.hologram_signs`.
 
 - [x] Replace the temporary model and art with the user's hologram model and texture.
 
@@ -62,11 +62,11 @@ The authored model is `src/main/resources/assets/chickensrandomthings/models/ite
 
 Sections connect through shared edges within one vertical plane and orientation, including mixed iron and wood. Clicking any section opens or closes the entire connected gate together. Iron uses individual cuboid bars and wood a solid panel, reusing the 16 x 24 front/back artwork with opaque edge UVs. Framed iron is retired; saved sections use the plain iron model. Closed filler fronts use rows 0-15, bottom fronts rows 8-23, and upward open-top fronts rows 16-23. Only the globally highest sections become open-top, including irregular shapes. Invisible sections remain targetable for closing. Editing an open gate repairs its top caps.
 
-Eight iron bars surrounding redstone produce eight iron sections. Eight planks around redstone produce eight wooden sections. The feature toggle is `features.modular_gates`; `gate_limits.max_blocks` defaults to 4096. Operations check the whole connected component before changing it and refuse oversized gates or unloaded boundaries without loading chunks. Gate sections use passive settings entities with no ticker; open hinged panels additionally save their geometry and restoration data.
+Eight iron bars surrounding a redstone torch produce eight iron sections. Eight planks around a redstone torch produce eight wooden sections. The feature toggle is `features.modular_gates`; `gate_limits.max_blocks` defaults to 4096. Operations check the whole connected component before changing it and refuse oversized gates or unloaded boundaries without loading chunks. Gate sections use passive settings entities with no ticker; open hinged panels additionally save their geometry and restoration data.
 
 - [x] Add 16 x 24 paint-over sheets for plain and framed iron gates, with bottom/filler/open-top UV regions and mixed-style operation.
 - [x] Replace the iron gate placeholder sheets with the user's painted versions.
-- [x] Add the supplied Modular Wooden Gate style, using the same UV layout and mixed-style operation. Craft eight with eight planks around redstone; mine with an axe. It shares the gate feature toggle and all three opening modes.
+- [x] Add the supplied Modular Wooden Gate style, using the same UV layout and mixed-style operation. Craft eight with eight planks around a redstone torch; mine with an axe. It shares the gate feature toggle and all three opening modes.
 - [x] Add a Gate Tool to configure upward, single-door, and double-door opening for a whole gate.
 - [x] Replace textured sheets with solid wood and individual iron cuboids, with proper opaque edge UVs in closed, hinged and retracted states.
 - [x] Retire decorated iron from new crafting/creative. Preserve saved sections as plain iron and keep a one-for-one recovery recipe for old items.
@@ -77,11 +77,16 @@ The single door selects West/East or North/South hinges based on orientation. Do
 
 - [ ] Add further gate materials, models, and opening styles using the shared gate controller.
 
-## Info Book
+## Toybox Guide
 
-- [ ] Add an in-game guide book explaining the mod's assorted items, blocks, and features.
+- [x] Add an interactive toybox guide explaining the mod's assorted items, blocks, and features.
 
-Use the book for detailed instructions and usage information, keeping individual feature screens uncluttered.
+The cardboard-box screen has seven groups: Dimensions, Gates, Signs, Simple Lights, Scraping Table, Particles and Enchantments. The six supplied Chibi sprites represent the categories, while Enchantments keeps the native book. Native game item/block renders remain on the recipe and guide pages. Toys fall into the box, can be dragged onto matching black silhouettes, snap into place and reveal their names. Clicking a sorted toy opens its paged guide, including crafting examples drawn from the world's recipes. An Arrange toys shortcut skips sorting. Progress is saved per player in the world, independent of the held item, and survives reopening, death and logout. `/toybox shuffle` resets only the caller for testing and replays the falling toys when held. Craft one from a chest and a book. Its toggle is `features.toybox`.
+
+- [x] Replace six category toys with the supplied Chibi sprites, keeping the native enchanted book.
+- [x] Add circular collisions, bouncing, spinning and mouse-flick throws for loose toys inside the box.
+- [x] Use the supplied box background, remapping the interior, controls and circle collisions to its walls.
+- [x] Replace the barrel item placeholder with the supplied ToyBox sprite. Keep the existing guide paper as the finished background.
 
 ## Bucket of Blood
 

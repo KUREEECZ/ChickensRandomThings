@@ -10,6 +10,7 @@ Start a world/server once to generate `config/chickensrandomthings-server.toml`.
 
 ```toml
 [features]
+toybox = true
 sky_blocks = true
 void_blocks = true
 ocean_blocks = true
@@ -30,6 +31,18 @@ Set a value to `false` and restart the world/server. Window settings cover both 
 Disabled features are hidden from creative menus/search and removed from normal crafting and enchantment acquisition, including librarian trades, fishing treasure and eligible loot. Disabled enchantments cannot be applied through an anvil; existing merchant offers for disabled content are removed when trading opens. The filtering also survives datapack reloads.
 
 Registered IDs and saved item data are preserved. Existing disabled window blocks render as their ordinary textured casings and cannot be newly placed; disabled enchantments keep their saved data but have no effect. Re-enabling a feature restores its behavior. Soulbound items already retained in a dead player's save still finish that respawn safely if the feature is disabled before they return.
+
+## Toybox guide
+
+Craft a **Toybox** from a chest and a book, in any arrangement. Right-click it to look into a cardboard box. Seven falling toys represent the feature groups: **Dimensions, Gates, Signs, Simple Lights, Scraping Table, Particles and Enchantments**. Six category toys use the supplied 16 x 16 Chibi textures; Enchantments keeps the native enchanted-book render. Their empty slots follow the same artwork silhouettes. The item uses the supplied `textures/Toybox/ToyBox.png` sprite in inventories, hands and as a dropped item.
+
+Drag each toy onto its matching black outline, or click a toy and then its outline. It snaps into place and gains a name; click it again to read the group's guide. Flick a loose toy away from its slot to throw it: circular colliders let toys bounce off each other and the box edges, spin and settle. Holding a toy still before releasing gently drops it. Right-click or Escape releases a held toy without throwing. Sorted toys stay fixed; `/toybox shuffle` frees them for another round. **Arrange toys** completes the sorting immediately. Each group contains several cards with instructions and live crafting recipes. Use the arrow buttons or arrow keys to change cards, scroll longer text, and press Escape to return to the box.
+
+Sorting progress is saved per player in the world, so it survives closing the screen, replacing the item, death and logging out. Another player has their own arrangement. The toybox has no inventory and sorting never consumes or produces items. Pack authors can disable it with `features.toybox`; disabled feature cards remain readable and identify their unavailable content. Recipe examples use the world's current recipes.
+
+Use `/toybox shuffle` to reset your own sorting progress for testing. If held, the toybox immediately reopens with falling toys; their loose positions and falling order are shuffled each time. This command works without operator permission and cannot target other players. Paint-over PNG references are in [textures/Toybox](textures/Toybox/README.md). The authored box background is installed with the category sprites; its centre floor stretches with the UI while the surrounding flaps frame the play area. Slots, dragging and collision share those inner bounds, and slot outlines preserve the artwork beneath them.
+
+For a connected-client check, run `.\gradlew.bat runClient -PtoyboxSmoke`. It verifies item opening, correct and incorrect drops, saved progress on reopening, the sorting shortcut, guide pages and recipes, scrolling, resource reloads and resizing. Screenshots are saved to `run/client-smoke/screenshots/toybox-*.png`. Server GameTests cover saved-data reloads, player isolation, stale sessions, held-item checks and the crafting recipe.
 
 ## Window blocks
 
@@ -111,7 +124,7 @@ The custom model layer changes only the mod's metal sign material; vanilla sign 
 
 **Futuristic Signs** use the authored downward-moving light strip in place of their legs; pixels outside the line are transparent, without an opaque support casing. **Hologram Signs** use the authored projector and rotated translucent projection model, with a separate animated line scanning down the plate. Hologram models render brightly and start with glowing light-blue text. Only the text facing the camera is drawn, so writing on the far side does not overlap through the transparent panel. Models and scan layers render without back-face culling in the world, editor, and inventory. Dyes, ink sacs, glow ink, waxing, independent front/back editing, rotation, waterlogging, wall mounting, and horizontal sign chains use native sign behavior. Wall mounting hides the support/projector. The toggles are `features.futuristic_signs` and `features.hologram_signs`.
 
-Both recipes produce six signs: fill the first two rows with iron ingots. Futuristic Signs use lapis in both bottom corners and redstone between them. Hologram Signs use amethyst shards in the bottom corners and glass between them.
+Both recipes produce six signs. Futuristic Signs use iron ingots in the first two rows, lapis in the bottom corners and redstone between them. Hologram Signs use glass in the first two rows, amethyst shards in the bottom corners and an iron ingot between them.
 
 The current artist sources are **`textures/FuturisticSign.png`**, a 64 × 896 strip with fourteen 64 × 64 frames, and **`textures/HologramSign.png`**, the new model's static 128 × 128 atlas. Both models are read directly from **`src/main/resources/assets/chickensrandomthings/models/item/futuristic_sign.json`** and **`hologram_sign.json`**. Keep the plate as the first element, followed by support/projector elements. The same geometry, rotations, and per-face UVs are baked for the placed sign and editor on resource reload, so edits to either JSON carry through without changing Java model dimensions. Text depth follows the plate thickness. Preserve partial alpha when painting. Install updated art with:
 
@@ -141,7 +154,7 @@ Saving settings closes the gate. Click either a turned panel or an invisible sec
 
 Paint **`textures/IronGate.png`** and **`textures/WoodenGate.png`**, each **16 x 24 pixels**, then run `python scripts/build-gate-textures.py`. Both use the supplied artist textures. The [texture guide](textures/GateTexture-Guide.md) and [UV diagram](textures/GateTexture-UV.svg) show the overlapping front/back crops. The installer pads runtime sheets to 16 x 32 for normal mipmaps and builds native cuboid models, using opaque texture regions for their top, bottom and side faces. It preserves the source artwork. Open hinged gates use the same cuboid layout, including half-width cuts in double doors; the collision/selection plane and opening controls remain unchanged.
 
-Surround redstone dust with eight iron bars to craft **eight iron gate sections**; use eight planks of any mixture of woods instead for **eight wooden gate sections**. Iron sections mine fastest with a pickaxe and require a correct tool to drop; wooden sections mine fastest with an axe and can also be harvested by hand. Wood does not convert into iron. The toggle is `features.modular_gates`, including both materials, legacy sections, redstone operation and the tool; `gate_limits.max_blocks` defaults to 4096. Gates exceeding that limit or touching an unloaded chunk refuse to operate as a whole. Closed and upward gates retain native block models and passive, non-ticking settings entities; open hinged gates also save their panel and restoration data. Neither mode simulates moving entities or runs continuous per-gate updates.
+Surround a redstone torch with eight iron bars to craft **eight iron gate sections**; use eight planks of any mixture of woods instead for **eight wooden gate sections**. Iron sections mine fastest with a pickaxe and require a correct tool to drop; wooden sections mine fastest with an axe and can also be harvested by hand. Wood does not convert into iron. The toggle is `features.modular_gates`, including both materials, legacy sections, redstone operation and the tool; `gate_limits.max_blocks` defaults to 4096. Gates exceeding that limit or touching an unloaded chunk refuse to operate as a whole. Closed and upward gates retain native block models and passive, non-ticking settings entities; open hinged gates also save their panel and restoration data. Neither mode simulates moving entities or runs continuous per-gate updates.
 
 Touching cuboids cull shared faces. Wood edges remain visible beside openings between iron bars. Open hinged models also remove internal clipping faces and solid terrain contacts, including coplanar floor contacts. Faces render outward with back-face culling; the cached cuboid mesh updates only when nearby geometry changes.
 
@@ -155,12 +168,12 @@ The level cost uses the vanilla anvil's book multiplier: `max(1, enchantment anv
 
 Taking either output commits the operation once: one input item and one book are consumed and the levels are charged. The second output is then yours to collect without another charge; the screen shows **Paid** while it waits. Shift-click and empty-hotbar number-key pickup work. A full inventory blocks shift-click before any charge. Closing returns unused inputs and any paid output still waiting, with normal inventory overflow drops. Unpurchased preview outputs are discarded.
 
-Craft one table with an iron ingot above a crafting table and three stone blocks along the bottom:
+Craft one table with three iron ingots across the top, a crafting table in the centre and four logs in the side columns beneath the iron. Any mix of logs, wood, stripped variants and Nether stems works through `minecraft:logs`. Leave the bottom centre empty:
 
 ```text
-  I
-  C
-S S S
+I I I
+L C L
+L   L
 ```
 
 The feature toggle is `features.scraping_table`. Disabling it hides the block and recipe and prevents placement or opening its menu, while keeping saved blocks registered. The original sprite is `textures/UIChisel.png`, copied unchanged to `assets/chickensrandomthings/textures/gui/scraping_chisel.png`.
@@ -190,7 +203,7 @@ distance = 64
 
 Client Decreased/Minimal particle settings reduce emission counts. Preview particles use a separate small budget. Resource reloads and world changes clear their caches and particle accounting.
 
-Craft one emitter with **three glass** across the top, **redstone–observer–redstone** across the middle, and **three smooth stone** across the bottom. Its model and texture come from `models/ParticleEmitter.bbmodel`; collision and selection use a simple full cube.
+Craft one emitter with **obsidian in all four corners**, glass at top centre, **redstone–observer–redstone** across the middle, and smooth stone at bottom centre. Its model and texture come from `models/ParticleEmitter.bbmodel`; collision and selection use a simple full cube.
 
 ## Enchantments
 

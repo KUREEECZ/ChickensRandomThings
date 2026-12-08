@@ -181,7 +181,7 @@ public final class ModularGateGameTests {
                 helper.assertTrue(drops.size()==1 && drops.getFirst().is(ChickensRandomThings.IRON_GATE.get().asItem()), "Gate state changed its drops");
             }
         }
-        var bars = new ItemStack(Items.IRON_BARS); var input = CraftingInput.of(3,3,List.of(bars,bars,bars,bars,new ItemStack(Items.REDSTONE),bars,bars,bars,bars));
+        var bars = new ItemStack(Items.IRON_BARS); var input = CraftingInput.of(3,3,List.of(bars,bars,bars,bars,new ItemStack(Items.REDSTONE_TORCH),bars,bars,bars,bars));
         var crafted = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,input,level).orElseThrow().value().assemble(input,level.registryAccess());
         helper.assertTrue(crafted.is(ChickensRandomThings.IRON_GATE.get().asItem()) && crafted.getCount()==8, "Gate recipe is incorrect"); helper.succeed();
     }

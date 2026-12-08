@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "GGG",
+    "BGB",
     "ROR",
-    "SSS"
+    "BSB"
   ],
   "key": {
+    "B": {
+      "item": "minecraft:obsidian"
+    },
     "G": {
       "item": "minecraft:glass"
     },

@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " I ",
-    " C ",
-    "SSS"
+    "III",
+    "LCL",
+    "L L"
   ],
   "key": {
     "I": {
@@ -13,8 +13,8 @@
     "C": {
       "item": "minecraft:crafting_table"
     },
-    "S": {
-      "item": "minecraft:stone"
+    "L": {
+      "tag": "minecraft:logs"
     }
   },
   "result": {

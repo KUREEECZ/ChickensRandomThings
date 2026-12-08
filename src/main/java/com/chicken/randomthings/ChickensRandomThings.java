@@ -66,6 +66,7 @@ public class ChickensRandomThings {
             () -> new MenuType<>(ScrapingMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static final DeferredBlock<WindowBlock> SKY_BLOCK = window("sky_block", WindowBlock.Effect.SKY, false);
+    public static final DeferredItem<com.chicken.randomthings.toybox.ToyboxItem> TOYBOX = ITEMS.register("toybox",() -> new com.chicken.randomthings.toybox.ToyboxItem(new Item.Properties().stacksTo(1)));
     public static final DeferredBlock<WindowBlock> INVERTED_SKY_BLOCK = window("inverted_sky_block", WindowBlock.Effect.SKY, true);
     public static final DeferredBlock<WindowBlock> VOID_BLOCK = window("void_block", WindowBlock.Effect.VOID, false);
     public static final DeferredBlock<WindowBlock> INVERTED_VOID_BLOCK = window("inverted_void_block", WindowBlock.Effect.VOID, true);
@@ -127,6 +128,7 @@ public class ChickensRandomThings {
                     .title(Component.translatable("itemGroup.chickensrandomthings"))
                     .icon(() -> SKY_BLOCK.get().asItem().getDefaultInstance())
                     .displayItems((parameters, output) -> {
+                        output.accept(TOYBOX.get());
                         output.accept(SKY_BLOCK.get());
                         output.accept(INVERTED_SKY_BLOCK.get());
                         output.accept(VOID_BLOCK.get());
@@ -156,6 +158,7 @@ public class ChickensRandomThings {
         modEventBus.addListener(EventPriority.LOWEST, FeatureCreativeTabs::filter);
         modEventBus.addListener(EmitterNetwork::register);
         modEventBus.addListener(GateNetwork::register);
+        modEventBus.addListener(com.chicken.randomthings.toybox.ToyboxNetwork::register);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);

@@ -111,9 +111,12 @@ public final class GateStyleGameTests {
     @GameTest(template="empty")
     public static void woodenRecipeAcceptsMixedPlanksAndWoodUsesAnAxe(GameTestHelper h) {
         var oak=new ItemStack(Items.OAK_PLANKS); var birch=new ItemStack(Items.BIRCH_PLANKS);
-        var input=CraftingInput.of(3,3,List.of(oak,birch,oak,birch,new ItemStack(Items.REDSTONE),oak,birch,oak,birch));
+        var input=CraftingInput.of(3,3,List.of(oak,birch,oak,birch,new ItemStack(Items.REDSTONE_TORCH),oak,birch,oak,birch));
         var output=h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING,input,h.getLevel()).orElseThrow().value().assemble(input,h.getLevel().registryAccess());
         h.assertTrue(output.is(ChickensRandomThings.WOODEN_GATE.get().asItem()) && output.getCount()==8,"Wooden recipe does not accept mixed planks or has wrong yield");
+        var noteInput=CraftingInput.of(3,3,List.of(oak,birch,oak,birch,new ItemStack(Items.REDSTONE),oak,birch,oak,birch));
+        var matches=h.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream().filter(r -> r.value().matches(noteInput,h.getLevel())).toList();
+        h.assertTrue(matches.size()==1 && matches.getFirst().value().assemble(noteInput,h.getLevel().registryAccess()).is(Items.NOTE_BLOCK),"Gate crafting still conflicts with the vanilla note block");
         var state=ChickensRandomThings.WOODEN_GATE.get().defaultBlockState();
         h.assertTrue(state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE) && !state.requiresCorrectToolForDrops(),"Wooden gate has incorrect harvesting rules");
         h.assertTrue(h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING,CraftingInput.of(1,1,List.of(new ItemStack(ChickensRandomThings.WOODEN_GATE.get()))),h.getLevel()).isEmpty(),
