@@ -1,8 +1,8 @@
-package com.chicken.randomthings.client;
+package com.chicken.randomthings.client.window;
 
-import com.chicken.randomthings.ChickensRandomThings;
 import com.chicken.randomthings.block.WindowBlock;
 import com.chicken.randomthings.block.WindowBlockEntity;
+import com.chicken.randomthings.registry.ModBlockEntities;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -16,33 +16,46 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Matrix4f;
 
-public class WindowBlockRenderer implements BlockEntityRenderer<WindowBlockEntity> {
-    public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ChickensRandomThings.WINDOW_BLOCK_ENTITY.get(), context -> new WindowBlockRenderer());
+public class WindowBlockRenderer implements BlockEntityRenderer<WindowBlockEntity>
+{
+
+    public static void register(EntityRenderersEvent.RegisterRenderers event)
+    {
+        event.registerBlockEntityRenderer(ModBlockEntities.WINDOW_BLOCK_ENTITY.get(),
+                context -> new WindowBlockRenderer());
     }
 
     @Override
-    public int getViewDistance() {
+    public int getViewDistance()
+    {
         return Minecraft.getInstance().options.getEffectiveRenderDistance() * 16 + 16;
     }
 
     @Override
     public void render(WindowBlockEntity entity, float partialTick, PoseStack poses, MultiBufferSource buffers,
-                       int packedLight, int packedOverlay) {
+            int packedLight, int packedOverlay)
+    {
         BlockState state = entity.getBlockState();
-        if (!(state.getBlock() instanceof WindowBlock block) || !block.isWindow(state) || entity.getLevel() == null) {
+        if (!(state.getBlock() instanceof WindowBlock block) || !block.isWindow(state) || entity.getLevel() == null)
+        {
             return;
         }
         RenderType type = RenderType.endPortal();
-        if (block.effect() == WindowBlock.Effect.SKY) {
+        if (block.effect() == WindowBlock.Effect.SKY)
+        {
             SkyCapture.request();
-            if (!SkyCapture.isReady()) {
+            if (!SkyCapture.isReady())
+            {
                 return;
             }
             type = WindowRenderTypes.SKY;
-        } else if (block.effect() == WindowBlock.Effect.OCEAN) {
+        }
+        else if (block.effect() == WindowBlock.Effect.OCEAN)
+        {
             type = WindowRenderTypes.OCEAN;
-        } else if (block.effect() == WindowBlock.Effect.COLOR) {
+        }
+        else if (block.effect() == WindowBlock.Effect.COLOR)
+        {
             ColorCubeCapture.request();
             type = WindowRenderTypes.COLOR;
         }
@@ -51,12 +64,15 @@ public class WindowBlockRenderer implements BlockEntityRenderer<WindowBlockEntit
         Matrix4f pose = poses.last().pose();
         // Full cube faces, wound outwards. Only color windows add a per-vertex tint;
         // different dyes can share one buffer without a per-block shader uniform.
-        for (Direction face : Direction.values()) {
+        for (Direction face : Direction.values())
+        {
             BlockPos neighbor = entity.getBlockPos().relative(face);
-            if (!Block.shouldRenderFace(state, entity.getLevel(), entity.getBlockPos(), face, neighbor)) {
+            if (!Block.shouldRenderFace(state, entity.getLevel(), entity.getBlockPos(), face, neighbor))
+            {
                 continue;
             }
-            switch (face) {
+            switch (face)
+            {
                 case SOUTH -> quad(vertices, pose, tint, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1);
                 case NORTH -> quad(vertices, pose, tint, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0);
                 case EAST -> quad(vertices, pose, tint, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1);
@@ -67,17 +83,21 @@ public class WindowBlockRenderer implements BlockEntityRenderer<WindowBlockEntit
         }
     }
 
-    private static void quad(VertexConsumer vertices, Matrix4f pose, int tint,
-                             float ax, float ay, float az, float bx, float by, float bz,
-                             float cx, float cy, float cz, float dx, float dy, float dz) {
+    private static void quad(VertexConsumer vertices, Matrix4f pose, int tint, float ax, float ay, float az, float bx,
+            float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz)
+    {
         vertex(vertices, pose, tint, ax, ay, az);
         vertex(vertices, pose, tint, bx, by, bz);
         vertex(vertices, pose, tint, cx, cy, cz);
         vertex(vertices, pose, tint, dx, dy, dz);
     }
 
-    private static void vertex(VertexConsumer vertices, Matrix4f pose, int tint, float x, float y, float z) {
+    private static void vertex(VertexConsumer vertices, Matrix4f pose, int tint, float x, float y, float z)
+    {
         vertices.addVertex(pose, x, y, z);
-        if (tint != 0) vertices.setColor(tint);
+        if (tint != 0)
+        {
+            vertices.setColor(tint);
+        }
     }
 }

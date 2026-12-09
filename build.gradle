@@ -36,34 +36,6 @@ sourceSets {
     }
 }
 
-def prepareWindowSmokeWorld = tasks.register('prepareWindowSmokeWorld', Copy) {
-    dependsOn 'runGameTestServer'
-    from layout.projectDirectory.dir('run/gametest/world')
-    into layout.projectDirectory.dir('run/client-smoke/saves/window-smoke')
-}
-
-def prepareFeatureConfig = tasks.register('prepareFeatureConfig', Copy) {
-    from('src/gameTest/resources/config-fixtures/features-disabled.toml') {
-        rename { 'chickensrandomthings-server.toml' }
-    }
-    into layout.projectDirectory.dir('run/feature-config/config')
-}
-
-def prepareFeatureConfigWorld = tasks.register('prepareFeatureConfigWorld', Copy) {
-    dependsOn 'runGameTestServer'
-    from layout.projectDirectory.dir('run/feature-config/world')
-    from('src/gameTest/resources/config-fixtures/features-disabled.toml') {
-        into 'serverconfig'
-        rename { 'chickensrandomthings-server.toml' }
-    }
-    into layout.projectDirectory.dir('run/feature-config-client/saves/feature-config')
-}
-
-def prepareFeatureClientConfig = tasks.register('prepareFeatureClientConfig', Copy) {
-    from 'config-examples/chickensrandomthings-server.toml'
-    into layout.projectDirectory.dir('run/feature-config-client/config')
-}
-
 neoForge {
     version = project.neo_version
     addModdingDependenciesTo sourceSets.gameTest
@@ -73,94 +45,6 @@ neoForge {
         minecraftVersion = project.parchment_minecraft_version
     }
 
-    runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            if (project.hasProperty('featureConfigSmoke')) {
-                gameDirectory = project.file('run/feature-config-client')
-                systemProperty 'chickensrandomthings.featureConfigSmoke', 'true'
-                programArguments.addAll '--quickPlaySingleplayer', 'feature-config', '--width', '1280', '--height', '720'
-                taskBefore prepareFeatureConfigWorld
-                taskBefore prepareFeatureClientConfig
-            } else if (project.hasProperty('windowSmoke') || project.hasProperty('cloudSmoke') || project.hasProperty('oceanSmoke')
-                    || project.hasProperty('oceanNoiseBenchmark') || project.hasProperty('enchantmentSmoke') || project.hasProperty('emitterSmoke')
-                    || project.hasProperty('colorSmoke') || project.hasProperty('colorCubeBenchmark') || project.hasProperty('lightSmoke')
-                    || project.hasProperty('scrapingSmoke') || project.hasProperty('metalSignSmoke') || project.hasProperty('styledSignSmoke') || project.hasProperty('gateSmoke') || project.hasProperty('gateToolSmoke') || project.hasProperty('toyboxSmoke') || project.hasProperty('bloodSmoke')) {
-                gameDirectory = project.file('run/client-smoke')
-                if (project.hasProperty('bloodSmoke')) {
-                    systemProperty 'chickensrandomthings.bloodSmoke', 'true'
-                } else if (project.hasProperty('toyboxSmoke')) {
-                    systemProperty 'chickensrandomthings.toyboxSmoke', 'true'
-                    systemProperty 'chickensrandomthings.toyboxArtOutput', layout.buildDirectory.dir('references/toybox').get().asFile.absolutePath
-                } else if (project.hasProperty('gateToolSmoke')) {
-                    systemProperty 'chickensrandomthings.gateToolSmoke', 'true'
-                } else if (project.hasProperty('gateSmoke')) {
-                    systemProperty 'chickensrandomthings.gateSmoke', 'true'
-                } else if (project.hasProperty('styledSignSmoke')) {
-                    systemProperty 'chickensrandomthings.styledSignSmoke', 'true'
-                } else if (project.hasProperty('metalSignSmoke')) {
-                    systemProperty 'chickensrandomthings.metalSignSmoke', 'true'
-                } else if (project.hasProperty('scrapingSmoke')) {
-                    systemProperty 'chickensrandomthings.scrapingSmoke', 'true'
-                } else if (project.hasProperty('lightSmoke')) {
-                    systemProperty 'chickensrandomthings.lightSmoke', 'true'
-                } else if (project.hasProperty('colorCubeBenchmark')) {
-                    systemProperty 'chickensrandomthings.colorCubeBenchmark', 'true'
-                    systemProperty 'chickensrandomthings.colorBenchmarkOutput', layout.buildDirectory.dir('reports/color-cubes').get().asFile.absolutePath
-                    if (project.hasProperty('colorSmoke')) systemProperty 'chickensrandomthings.colorSmoke', 'true'
-                } else if (project.hasProperty('colorSmoke')) {
-                    systemProperty 'chickensrandomthings.colorSmoke', 'true'
-                } else if (project.hasProperty('emitterSmoke')) {
-                    systemProperty 'chickensrandomthings.emitterSmoke', 'true'
-                } else if (project.hasProperty('enchantmentSmoke')) {
-                    systemProperty 'chickensrandomthings.enchantmentSmoke', 'true'
-                } else if (project.hasProperty('oceanNoiseBenchmark')) {
-                    systemProperty 'chickensrandomthings.oceanNoiseBenchmark', 'true'
-                    systemProperty 'chickensrandomthings.benchmarkOutput', layout.buildDirectory.dir('reports/ocean-noise').get().asFile.absolutePath
-                } else {
-                    systemProperty 'chickensrandomthings.windowSmoke', 'true'
-                }
-                if (project.hasProperty('cloudSmoke')) {
-                    systemProperty 'chickensrandomthings.cloudSmoke', 'true'
-                }
-                if (project.hasProperty('oceanSmoke')) {
-                    systemProperty 'chickensrandomthings.oceanSmoke', 'true'
-                }
-                programArguments.addAll '--quickPlaySingleplayer', 'window-smoke', '--width', '1280', '--height', '720'
-                taskBefore prepareWindowSmokeWorld
-            }
-        }
-
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        gameTestServer {
-            type = "gameTestServer"
-            gameDirectory = project.file('run/gametest')
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            if (project.hasProperty('featureConfigSmoke')) {
-                gameDirectory = project.file('run/feature-config')
-                systemProperty 'neoforge.enabledGameTestNamespaces', 'chickensrandomthings_config'
-                taskBefore prepareFeatureConfig
-            }
-        }
-
-        data {
-            data()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
-
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
@@ -168,6 +52,8 @@ neoForge {
         }
     }
 }
+
+apply from: 'gradle/development.gradle'
 
 tasks.named('check') {
     dependsOn tasks.named('gameTestClasses')
@@ -213,7 +99,7 @@ publishing {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' 
+    options.encoding = 'UTF-8'
 }
 
 idea {

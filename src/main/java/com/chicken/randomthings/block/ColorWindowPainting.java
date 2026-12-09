@@ -24,35 +24,60 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Server-authoritative dye gestures. Floods visit loaded, face-connected windows in bounded batches. */
-@EventBusSubscriber(modid = ChickensRandomThings.MODID)
-public final class ColorWindowPainting {
+/**
+ * Server-authoritative dye gestures. Floods visit loaded, face-connected
+ * windows in bounded batches.
+ */
+@EventBusSubscriber(modid = ChickensRandomThings.MOD_ID)
+public final class ColorWindowPainting
+{
+
     private static final int CLICK_WINDOW_TICKS = 10;
-    private record Click(ResourceKey<Level> dimension, BlockPos pos, DyeColor color, InteractionHand hand, long tick, int count) {}
+
+    private record Click(ResourceKey<Level> dimension, BlockPos pos, DyeColor color, InteractionHand hand, long tick,
+            int count)
+    {
+    }
+
     private static final Map<UUID, Click> CLICKS = new HashMap<>();
     private static final Map<UUID, Flood> ACTIVE = new HashMap<>();
     private static final ArrayDeque<Flood> QUEUED = new ArrayDeque<>();
 
-    private ColorWindowPainting() {}
+    private ColorWindowPainting()
+    {
+    }
 
-    public static void paint(Level world, BlockPos pos, Player player, DyeColor color, InteractionHand hand) {
+    public static void paint(Level world, BlockPos pos, Player player, DyeColor color, InteractionHand hand)
+    {
         if (!(world instanceof ServerLevel level) || !(player instanceof ServerPlayer serverPlayer)
-                || !Feature.COLOR_BLOCKS.isEnabled() || !editable(level, pos, player)) return;
+                || !Feature.COLOR_BLOCKS.isEnabled() || !editable(level, pos, player))
+        {
+            return;
+        }
         UUID id = player.getUUID();
         Click last = CLICKS.get(id);
         long tick = level.getGameTime();
         boolean repeat = last != null && last.dimension.equals(level.dimension()) && last.pos.equals(pos)
-                && last.color == color && last.hand == hand && tick >= last.tick && tick - last.tick <= CLICK_WINDOW_TICKS;
+                && last.color == color && last.hand == hand && tick >= last.tick
+                && tick - last.tick <= CLICK_WINDOW_TICKS;
         int count = repeat && last.count < 3 ? last.count + 1 : 1;
         CLICKS.put(id, new Click(level.dimension(), pos.immutable(), color, hand, tick, count));
-        ACTIVE.remove(id); // A newer dye gesture supersedes this player's unfinished fill.
+        // A newer dye gesture supersedes this player's unfinished fill.
+        ACTIVE.remove(id);
         recolor(level, pos, color);
-        if (count == 2) {
-            for (Direction side : Direction.values()) {
+        if (count == 2)
+        {
+            for (Direction side : Direction.values())
+            {
                 BlockPos neighbor = pos.relative(side);
-                if (editable(level, neighbor, player)) recolor(level, neighbor, color);
+                if (editable(level, neighbor, player))
+                {
+                    recolor(level, neighbor, color);
+                }
             }
-        } else if (count == 3) {
+        }
+        else if (count == 3)
+        {
             Flood flood = new Flood(level, serverPlayer, color, pos);
             ACTIVE.put(id, flood);
             QUEUED.addLast(flood);
@@ -61,37 +86,58 @@ public final class ColorWindowPainting {
                 Component.translatable("color.minecraft." + color.getName())), true);
     }
 
-    private static boolean editable(ServerLevel level, BlockPos pos, Player player) {
+    private static boolean editable(ServerLevel level, BlockPos pos, Player player)
+    {
         return player.mayBuild() && !player.isSpectator() && level.hasChunkAt(pos) && level.mayInteract(player, pos)
-                && level.getBlockState(pos).getBlock() instanceof WindowBlock block && block.effect() == WindowBlock.Effect.COLOR;
+                && level.getBlockState(pos).getBlock() instanceof WindowBlock block
+                && block.effect() == WindowBlock.Effect.COLOR;
     }
 
-    private static void recolor(ServerLevel level, BlockPos pos, DyeColor color) {
-        if (level.getBlockEntity(pos) instanceof WindowBlockEntity window) window.setColor(color);
+    private static void recolor(ServerLevel level, BlockPos pos, DyeColor color)
+    {
+        if (level.getBlockEntity(pos) instanceof WindowBlockEntity window)
+        {
+            window.setColor(color);
+        }
     }
 
-    private static final class Flood {
+    private static final class Flood
+    {
+
         private final ServerLevel level;
         private final ServerPlayer player;
         private final DyeColor color;
         private final Set<BlockPos> visited = new HashSet<>();
         private final ArrayDeque<BlockPos> remaining = new ArrayDeque<>();
 
-        private Flood(ServerLevel level, ServerPlayer player, DyeColor color, BlockPos start) {
-            this.level = level; this.player = player; this.color = color;
-            visited.add(start.immutable()); remaining.add(start.immutable());
+        private Flood(ServerLevel level, ServerPlayer player, DyeColor color, BlockPos start)
+        {
+            this.level = level;
+            this.player = player;
+            this.color = color;
+            visited.add(start.immutable());
+            remaining.add(start.immutable());
         }
 
-        private int step(int budget) {
+        private int step(int budget)
+        {
             int processed = 0;
-            while (processed < budget && !remaining.isEmpty()) {
-                BlockPos pos = remaining.removeFirst(); processed++;
-                if (!editable(level, pos, player)) continue;
+            while (processed < budget && !remaining.isEmpty())
+            {
+                BlockPos pos = remaining.removeFirst();
+                processed++;
+                if (!editable(level, pos, player))
+                {
+                    continue;
+                }
                 recolor(level, pos, color);
-                for (Direction side : Direction.values()) {
+                for (Direction side : Direction.values())
+                {
                     BlockPos next = pos.relative(side);
-                    if (!visited.contains(next) && editable(level, next, player)) {
-                        visited.add(next); remaining.addLast(next);
+                    if (!visited.contains(next) && editable(level, next, player))
+                    {
+                        visited.add(next);
+                        remaining.addLast(next);
                     }
                 }
             }
@@ -99,25 +145,50 @@ public final class ColorWindowPainting {
         }
     }
 
-    @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
-        int budget = 512, turns = QUEUED.size();
-        while (budget > 0 && turns-- > 0 && !QUEUED.isEmpty()) {
+    @SubscribeEvent
+    public static void tick(ServerTickEvent.Post event)
+    {
+        int budget = 512;
+        int turns = QUEUED.size();
+        while (budget > 0 && turns-- > 0 && !QUEUED.isEmpty())
+        {
             Flood flood = QUEUED.removeFirst();
             UUID id = flood.player.getUUID();
-            if (ACTIVE.get(id) != flood) continue;
+            if (ACTIVE.get(id) != flood)
+            {
+                continue;
+            }
             if (!Feature.COLOR_BLOCKS.isEnabled() || flood.player.isRemoved() || flood.player.level() != flood.level
-                    || flood.level.getServer() != event.getServer()) { ACTIVE.remove(id); continue; }
+                    || flood.level.getServer() != event.getServer())
+            {
+                ACTIVE.remove(id);
+                continue;
+            }
             budget -= flood.step(Math.min(64, budget));
-            if (flood.remaining.isEmpty()) ACTIVE.remove(id);
-            else QUEUED.addLast(flood);
+            if (flood.remaining.isEmpty())
+            {
+                ACTIVE.remove(id);
+            }
+            else
+            {
+                QUEUED.addLast(flood);
+            }
         }
     }
 
-    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
-        UUID id = event.getEntity().getUUID(); CLICKS.remove(id); ACTIVE.remove(id);
+    @SubscribeEvent
+    public static void logout(PlayerEvent.PlayerLoggedOutEvent event)
+    {
+        UUID id = event.getEntity().getUUID();
+        CLICKS.remove(id);
+        ACTIVE.remove(id);
     }
 
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
-        CLICKS.clear(); ACTIVE.clear(); QUEUED.clear();
+    @SubscribeEvent
+    public static void stopped(ServerStoppedEvent event)
+    {
+        CLICKS.clear();
+        ACTIVE.clear();
+        QUEUED.clear();
     }
 }

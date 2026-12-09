@@ -27,6 +27,8 @@ bin/
 
 .DS_Store
 
+/.agents/
+
 # Local texture maintenance helpers
 /scripts/
 

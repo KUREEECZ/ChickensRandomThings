@@ -1,4 +1,4 @@
-package com.chicken.randomthings.client;
+package com.chicken.randomthings.client.window;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
@@ -16,58 +16,80 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
 
-/** Captures the current dimension's sky and enabled clouds without terrain, preserving their screen projection. */
-public final class SkyCapture {
+/**
+ * Captures the current dimension's sky and enabled clouds without terrain,
+ * preserving their screen projection.
+ */
+public final class SkyCapture
+{
+
     private static RenderTarget sky;
     private static boolean requested;
     private static boolean ready;
     private static boolean capturingClouds;
 
-    private SkyCapture() {}
+    private SkyCapture()
+    {
+    }
 
-    public static void request() {
+    public static void request()
+    {
         requested = true;
     }
 
-    public static boolean isReady() {
+    public static boolean isReady()
+    {
         return ready;
     }
 
-    public static int textureId() {
+    public static int textureId()
+    {
         return sky == null ? 0 : sky.getColorTextureId();
     }
 
-    public static void afterSky(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
+    public static void afterSky(RenderLevelStageEvent event)
+    {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY)
+        {
             return;
         }
         ready = false;
-        // A visible sky block requests the next frame. Worlds with no visible windows do no copies.
-        if (!requested) {
+        // A visible sky block requests the next frame. Worlds with no visible windows
+        // do no copies.
+        if (!requested)
+        {
             return;
         }
         requested = false;
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
-        try {
-            if (sky == null) {
+        try
+        {
+            if (sky == null)
+            {
                 sky = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
-            } else if (sky.width != main.width || sky.height != main.height) {
+            }
+            else if (sky.width != main.width || sky.height != main.height)
+            {
                 sky.resize(main.width, main.height, Minecraft.ON_OSX);
             }
             GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.frameBufferId);
             GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, sky.frameBufferId);
-            GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height,
-                    0, 0, sky.width, sky.height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
+            GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height, 0, 0, sky.width, sky.height,
+                    GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
             renderClouds(event);
             ready = true;
-        } finally {
+        }
+        finally
+        {
             main.bindWrite(false);
         }
     }
 
-    private static void renderClouds(RenderLevelStageEvent event) {
+    private static void renderClouds(RenderLevelStageEvent event)
+    {
         Minecraft client = Minecraft.getInstance();
-        if (client.level == null || client.options.getCloudsType() == CloudStatus.OFF) {
+        if (client.level == null || client.options.getCloudsType() == CloudStatus.OFF)
+        {
             return;
         }
         float fogStart = RenderSystem.getShaderFogStart();
@@ -75,9 +97,11 @@ public final class SkyCapture {
         float[] fogColor = RenderSystem.getShaderFogColor().clone();
         FogShape fogShape = RenderSystem.getShaderFogShape();
         ShaderInstance shader = RenderSystem.getShader();
-        try {
+        try
+        {
             sky.bindWrite(false);
-            // Fancy clouds use a depth prepass. Never inherit terrain or last frame's cloud depth.
+            // Fancy clouds use a depth prepass. Never inherit terrain or last frame's cloud
+            // depth.
             RenderSystem.depthMask(true);
             GlStateManager._clearDepth(1.0);
             RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
@@ -91,7 +115,9 @@ public final class SkyCapture {
             capturingClouds = true;
             event.getLevelRenderer().renderClouds(new PoseStack(), event.getModelViewMatrix(),
                     event.getProjectionMatrix(), partialTick, position.x, position.y, position.z);
-        } finally {
+        }
+        finally
+        {
             capturingClouds = false;
             RenderSystem.setShaderFogStart(fogStart);
             RenderSystem.setShaderFogEnd(fogEnd);
@@ -101,15 +127,22 @@ public final class SkyCapture {
         }
     }
 
-    /** Called after vanilla's cloud render state binds its output, including the Fabulous cloud target. */
-    public static void bindCloudCaptureTarget() {
-        if (capturingClouds && sky != null) {
+    /**
+     * Called after vanilla's cloud render state binds its output, including the
+     * Fabulous cloud target.
+     */
+    public static void bindCloudCaptureTarget()
+    {
+        if (capturingClouds && sky != null)
+        {
             sky.bindWrite(false);
         }
     }
 
-    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        if (sky != null) {
+    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event)
+    {
+        if (sky != null)
+        {
             sky.destroyBuffers();
             sky = null;
         }

@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(ParticleEngine.class)
-public interface EmitterEngineAccessor {
-    @Invoker("makeParticle") Particle emitter$make(ParticleOptions options, double x, double y, double z, double vx, double vy, double vz);
+public interface EmitterEngineAccessor
+{
+
+    @Invoker("makeParticle")
+    Particle emitter$make(ParticleOptions options, double x, double y, double z, double vx, double vy, double vz);
 }

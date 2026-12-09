@@ -2,11 +2,16 @@ package com.chicken.randomthings.config;
 
 import com.chicken.randomthings.block.WindowBlock;
 
-/** One entry per pack-facing feature; block families include both redstone variants. */
-public enum Feature {
+/**
+ * One entry per pack-facing feature; block families include both redstone
+ * variants.
+ */
+public enum Feature
+{
+
     TOYBOX("toybox", "Interactive toybox guide with per-player saved sorting progress."),
     BLOOD("blood", "Harmless thick blood fluid and its bucket, with normal drowning."),
-    GOLDEN_BLOOD("golden_blood", "Golden blood, Holy Regeneration and Holy Addiction."),
+    GOLDEN_BLOOD("golden_blood", "Golden blood, Holy Regen and Holy Addiction."),
     SKY_BLOCKS("sky_blocks", "Sky Block and Inverted Sky Block."),
     VOID_BLOCKS("void_blocks", "Void Block and Inverted Void Block."),
     OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),
@@ -24,17 +29,31 @@ public enum Feature {
     private final String id;
     private final String description;
 
-    Feature(String id, String description) {
+    Feature(String id, String description)
+    {
         this.id = id;
         this.description = description;
     }
 
-    public String id() { return id; }
-    public String description() { return description; }
-    public boolean isEnabled() { return FeatureConfig.isEnabled(this); }
+    public String id()
+    {
+        return id;
+    }
 
-    public static Feature forEffect(WindowBlock.Effect effect) {
-        return switch (effect) {
+    public String description()
+    {
+        return description;
+    }
+
+    public boolean isEnabled()
+    {
+        return FeatureConfig.isEnabled(this);
+    }
+
+    public static Feature forEffect(WindowBlock.Effect effect)
+    {
+        return switch (effect)
+        {
             case SKY -> SKY_BLOCKS;
             case VOID -> VOID_BLOCKS;
             case OCEAN -> OCEAN_BLOCKS;

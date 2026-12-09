@@ -4,6 +4,18 @@ A collection of small Minecraft additions as ideas come up. Built for **Minecraf
 
 Upcoming feature ideas and their requirements are tracked in [TODO.md](TODO.md).
 
+## Code organization and style
+
+The common entry point is `ChickensRandomThings`; it connects configuration, registries and network handlers to the mod event bus. Registration follows NeoForge's [DeferredRegister guidance for 1.21.1](https://docs.neoforged.net/docs/1.21.1/concepts/registries/). The `registry/` package owns blocks, items, block entities, menus, creative tabs, fluids and effects in separate `Mod*` classes. Feature behavior stays in `block/`, `blood/`, `effect/`, `emitter/`, `enchantment/`, `gate/`, `scraping/` and `sign/`; the Toybox has its own `toybox/` package.
+
+`client/ChickensRandomThingsClient` wires client-only handlers. Models, screens, renderers and shaders are grouped under `client/blood/`, `client/emitter/`, `client/gate/`, `client/light/`, `client/scraping/`, `client/sign/`, `client/toybox/` and `client/window/`. Keep client imports out of common feature classes, following NeoForge's [physical-side guidance](https://docs.neoforged.net/docs/1.21.1/concepts/sides/). Mixins remain under `mixin/` and `mixin/client/`.
+
+Gameplay resources stay under `src/main/resources/assets/chickensrandomthings/` and `data/chickensrandomthings/`. The release jar excludes `src/gameTest/`; that source set contains the existing server tests, client checks and benchmarks. `gradle/development.gradle` owns their run configurations and fixtures; `gradle/vscode.gradle` maintains local editor launches. `build.gradle` keeps the shared build, metadata and publishing configuration.
+
+Java uses four spaces, explicit imports, one statement per line, and opening braces on their own lines. Always brace control-flow bodies, including early returns; `else if` chains remain a single chain. Put registry declarations before constructors and helper methods. The Eclipse formatter profile is [config/java-formatter.xml](config/java-formatter.xml), named **Chickens Random Things**; `.editorconfig` records whitespace settings. In VS Code, select that profile with `java.format.settings.url` pointing to `${workspaceFolder}/config/java-formatter.xml` and `java.format.settings.profile` set to `Chickens Random Things`.
+
+Refactors must retain registry IDs, translation keys, resource paths, saved NBT keys, item components and packet field order. Run `.\gradlew.bat build` and `.\gradlew.bat runGameTestServer` between structural changes; use the relevant client checks below after changing client wiring or registration.
+
 ## Feature configuration
 
 Start a world/server once to generate `config/chickensrandomthings-server.toml`. Pack authors can also copy the [example config](config-examples/chickensrandomthings-server.toml) into their pack's `config/` directory. Every feature defaults to enabled:
@@ -54,7 +66,7 @@ Both fluids take 30 ticks between flow updates, spread up to five horizontal blo
 
 Contact with lava on any of the six sides solidifies the touching blood into **Coagulated Blood** or **Coagulated Golden Blood**, for both sources and flowing streams. The lava remains. These are ordinary full building blocks, mined with a pickaxe and dropping themselves; the golden block has no healing effects. Water causes no solidification, and vanilla water/lava reactions remain unchanged. Coagulation and creative availability of the matching block follow each blood feature's toggle.
 
-Golden Blood grants **Holy Regeneration I → II → III**, with five seconds per stage. The levels track exposure; **every stage heals one health point (half a heart) per 50 ticks**, including any remaining stage time after leaving. Re-entering does not refresh an active stage. Only a stage expiring while immersed advances to the next. After the third stage, **Holy Addiction** replaces it.
+Golden Blood grants **Holy Regen I → II → III**, with five seconds per stage. The levels track exposure; **every stage heals one health point (half a heart) per 50 ticks**, including any remaining stage time after leaving. Re-entering does not refresh an active stage. Only a stage expiring while immersed advances to the next. After the third stage, **Holy Addiction** replaces it.
 
 Addiction refreshes while in Golden Blood, keeps healing at the same rate and has no penalties there. Leaving begins thirty seconds of withdrawal: movement is reduced by 15%, melee attack damage by four, and an amber screen-edge overlay appears. Re-entering suppresses those penalties and softens the overlay. Milk removes addiction and its owned modifiers immediately. Expiration, death and feature disabling also clean up the modifiers; unrelated potion effects are never removed to suppress withdrawal. Active effects/timers use vanilla saving and client synchronization.
 

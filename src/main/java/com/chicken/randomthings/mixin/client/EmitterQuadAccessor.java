@@ -5,7 +5,12 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(SingleQuadParticle.class)
-public interface EmitterQuadAccessor {
-    @Accessor("quadSize") float emitter$getQuadSize();
-    @Accessor("quadSize") void emitter$setQuadSize(float value);
+public interface EmitterQuadAccessor
+{
+
+    @Accessor("quadSize")
+    float emitter$getQuadSize();
+
+    @Accessor("quadSize")
+    void emitter$setQuadSize(float value);
 }

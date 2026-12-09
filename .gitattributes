@@ -1,2 +1,11 @@
 src/generated/**/.cache/* text eol=lf
 src/generated/**/*.json text eol=lf
+
+# Match the shared editor and Java formatter settings on every platform.
+*.java text eol=lf
+*.gradle text eol=lf
+*.md text eol=lf
+*.xml text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

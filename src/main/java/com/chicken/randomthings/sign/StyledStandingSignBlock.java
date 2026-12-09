@@ -18,26 +18,74 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class StyledStandingSignBlock extends StandingSignBlock implements StyledSign {
-    public static final MapCodec<StandingSignBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            SignStyle.CODEC.fieldOf("style").forGetter((StandingSignBlock block) -> ((StyledSign) block).style()), propertiesCodec()
-    ).apply(instance, StyledStandingSignBlock::new));
+public final class StyledStandingSignBlock extends StandingSignBlock implements StyledSign
+{
+
+    public static final MapCodec<StandingSignBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
+            .group(SignStyle.CODEC.fieldOf("style")
+                    .forGetter((StandingSignBlock block) -> ((StyledSign) block).style()), propertiesCodec())
+            .apply(instance, StyledStandingSignBlock::new));
     private final SignStyle style;
-    public StyledStandingSignBlock(SignStyle style, Properties properties) { super(style.material(), properties); this.style = style; }
-    @Override public SignStyle style() { return style; }
-    @Override public MapCodec<StandingSignBlock> codec() { return CODEC; }
-    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new StyledSignBlockEntity(pos, state); }
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return style.feature().isEnabled() ? super.getStateForPlacement(context) : null; }
-    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return style.feature().isEnabled() ? super.useItemOn(stack, state, level, pos, player, hand, hit) : ItemInteractionResult.FAIL;
+
+    public StyledStandingSignBlock(SignStyle style, Properties properties)
+    {
+        super(style.material(), properties);
+        this.style = style;
     }
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return style.feature().isEnabled() ? super.useWithoutItem(state, level, pos, player, hit) : InteractionResult.PASS;
+
+    @Override
+    public SignStyle style()
+    {
+        return style;
     }
-    @Override public void openTextEdit(Player player, SignBlockEntity sign, boolean front) {
-        if (style.feature().isEnabled()) super.openTextEdit(player, sign, front);
+
+    @Override
+    public MapCodec<StandingSignBlock> codec()
+    {
+        return CODEC;
     }
-    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
+    {
+        return new StyledSignBlockEntity(pos, state);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context)
+    {
+        return style.feature().isEnabled() ? super.getStateForPlacement(context) : null;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hit)
+    {
+        return style.feature().isEnabled() ? super.useItemOn(stack, state, level, pos, player, hand, hit)
+                : ItemInteractionResult.FAIL;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+            BlockHitResult hit)
+    {
+        return style.feature().isEnabled() ? super.useWithoutItem(state, level, pos, player, hit)
+                : InteractionResult.PASS;
+    }
+
+    @Override
+    public void openTextEdit(Player player, SignBlockEntity sign, boolean front)
+    {
+        if (style.feature().isEnabled())
+        {
+            super.openTextEdit(player, sign, front);
+        }
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+            BlockEntityType<T> type)
+    {
         return style.feature().isEnabled() ? createTickerHelper(type, style.entityType(), SignBlockEntity::tick) : null;
     }
 }
