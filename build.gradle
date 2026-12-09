@@ -92,7 +92,7 @@ neoForge {
                     systemProperty 'chickensrandomthings.bloodSmoke', 'true'
                 } else if (project.hasProperty('toyboxSmoke')) {
                     systemProperty 'chickensrandomthings.toyboxSmoke', 'true'
-                    systemProperty 'chickensrandomthings.toyboxArtOutput', layout.projectDirectory.dir('textures/Toybox').asFile.absolutePath
+                    systemProperty 'chickensrandomthings.toyboxArtOutput', layout.buildDirectory.dir('references/toybox').get().asFile.absolutePath
                 } else if (project.hasProperty('gateToolSmoke')) {
                     systemProperty 'chickensrandomthings.gateToolSmoke', 'true'
                 } else if (project.hasProperty('gateSmoke')) {

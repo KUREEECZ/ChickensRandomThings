@@ -34,7 +34,7 @@ Metal Signs use the vanilla editor and independent text on both sides, with nati
 
 - [x] Replace the temporary texture with the user's painted version.
 
-The board is three model pixels thick, with text positioned just outside both faces. Its original UV layout is preserved. Paint `textures/MetalSign.png` (64 × 32), using `textures/MetalSign-UV.svg` as the layout guide. The same texture is used for the placed model, vanilla editor preview, and inventory item. Other material variants are still to be decided.
+The board is three model pixels thick, with text positioned just outside both faces. Its original UV layout is preserved. Paint `textures/MetalSign.png` (64 × 32), preserving its UV layout. The same texture is used for the placed model, vanilla editor preview, and inventory item. Other material variants are still to be decided.
 
 ## Futuristic Signs
 
@@ -100,6 +100,6 @@ Craft shapelessly with a bucket and three raw meats; mixed meats are accepted th
 
 Craft a blood bucket surrounded by eight gold ingots, without returning an extra bucket. Same flow/swimming settings; drowning is prevented. Five seconds each of Holy Regeneration I, II and III track exposure while healing at the same fixed Regeneration I rate. Leaving preserves only the current stage's remaining timer. Expiration inside advances a stage; the third becomes thirty seconds of Holy Addiction. While immersed, addiction refreshes, continues slow healing and suppresses penalties. Outside, it gives Slowness I/Weakness I equivalents until cured with milk or expired. Penalties use owned modifiers and preserve independent potions. Effects save/sync normally. Toggle: `features.golden_blood`.
 
-Both fluids are described in the Blood toybox group. `textures/Blood/` contains editable still/flowing sheets, previews, bucket/effect sprites and the overlay; `scripts/build-blood-textures.py` installs them without replacing painted source files.
+Both fluids are described in the Blood toybox group. `textures/Blood/` contains editable still/flowing sheets, coagulated blocks, bucket/effect sprites and the overlay; `scripts/build-blood-textures.py` installs them without replacing painted source files.
 
 - [x] Match vanilla fluid pixel density (16-pixel tiles), and coagulate either blood into its matching solid block when touching lava on any side. Lava remains; water causes no reaction. Temporary 16 × 16 coagulated-block textures are included in `textures/Blood/`.

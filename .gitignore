@@ -23,11 +23,12 @@ out/
 bin/
 !**/src/**/bin/
 
-.vscode/*
-!.vscode/launch.json
-!.vscode/tasks.json
+/.vscode/
 
 .DS_Store
+
+# Local texture maintenance helpers
+/scripts/
 
 run/
 !**/src/**/run/
