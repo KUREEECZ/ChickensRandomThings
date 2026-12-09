@@ -38,6 +38,21 @@ public final class FeatureConfigGameTests {
         for (Feature feature : Feature.values()) helper.assertTrue(!feature.isEnabled(), "Config file was not loaded: " + feature);
         verifyAcquisition(helper);
         var player = EnchantmentGameTests.player(helper);
+        for(var bucket:List.of(com.chicken.randomthings.blood.BloodContent.BLOOD_BUCKET.get(),com.chicken.randomthings.blood.BloodContent.GOLDEN_BUCKET.get())) {
+            helper.assertTrue(FeatureAvailability.isDisabledContent(new ItemStack(bucket)) && !bucket.emptyContents(player,helper.getLevel(),helper.absolutePos(new BlockPos(2,1,2)),null,new ItemStack(bucket)),"Disabled blood bucket places fluid");
+        }
+        var reactionPos=new BlockPos(4,3,4);
+        for(boolean gold:new boolean[]{false,true}) {
+            var blood=(gold?com.chicken.randomthings.blood.BloodContent.GOLDEN_BLOCK:com.chicken.randomthings.blood.BloodContent.BLOOD_BLOCK).get();
+            var solid=(gold?com.chicken.randomthings.blood.BloodContent.COAGULATED_GOLDEN_BLOOD:com.chicken.randomthings.blood.BloodContent.COAGULATED_BLOOD).get();
+            helper.assertTrue(FeatureAvailability.isDisabledContent(new ItemStack(solid)),"Disabled coagulated block remains available");
+            helper.setBlock(reactionPos,Blocks.AIR); helper.setBlock(reactionPos.east(),Blocks.LAVA); helper.setBlock(reactionPos,blood);
+            helper.assertBlockPresent(blood,reactionPos);
+            helper.setBlock(reactionPos,Blocks.AIR); helper.setBlock(reactionPos.east(),Blocks.AIR);
+        }
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.chicken.randomthings.blood.HolyEffects.ADDICTION,600));
+        com.chicken.randomthings.blood.BloodLogic.update(player);
+        helper.assertTrue(!player.hasEffect(com.chicken.randomthings.blood.HolyEffects.ADDICTION),"Disabled golden blood keeps addiction active");
         player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ChickensRandomThings.TOYBOX.get()));
         helper.assertTrue(FeatureAvailability.isDisabledContent(player.getMainHandItem())
                 && !com.chicken.randomthings.toybox.ToyboxNetwork.arrange(player,com.chicken.randomthings.toybox.ToyboxNetwork.begin(player)),"Disabled toybox is still available or interactive");

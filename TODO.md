@@ -81,7 +81,7 @@ The single door selects West/East or North/South hinges based on orientation. Do
 
 - [x] Add an interactive toybox guide explaining the mod's assorted items, blocks, and features.
 
-The cardboard-box screen has seven groups: Dimensions, Gates, Signs, Simple Lights, Scraping Table, Particles and Enchantments. The six supplied Chibi sprites represent the categories, while Enchantments keeps the native book. Native game item/block renders remain on the recipe and guide pages. Toys fall into the box, can be dragged onto matching black silhouettes, snap into place and reveal their names. Clicking a sorted toy opens its paged guide, including crafting examples drawn from the world's recipes. An Arrange toys shortcut skips sorting. Progress is saved per player in the world, independent of the held item, and survives reopening, death and logout. `/toybox shuffle` resets only the caller for testing and replays the falling toys when held. Craft one from a chest and a book. Its toggle is `features.toybox`.
+The cardboard-box screen has eight groups: Dimensions, Gates, Signs, Simple Lights, Scraping Table, Particles, Enchantments and Blood. The six supplied Chibi sprites represent the categories, while Enchantments keeps the native book. Native game item/block renders remain on the recipe and guide pages. Toys fall into the box, can be dragged onto matching black silhouettes, snap into place and reveal their names. Clicking a sorted toy opens its paged guide, including crafting examples drawn from the world's recipes. An Arrange toys shortcut skips sorting. Progress is saved per player in the world, independent of the held item, and survives reopening, death and logout. `/toybox shuffle` resets only the caller for testing and replays the falling toys when held. Craft one from a chest and a book. Its toggle is `features.toybox`.
 
 - [x] Replace six category toys with the supplied Chibi sprites, keeping the native enchanted book.
 - [x] Add circular collisions, bouncing, spinning and mouse-flick throws for loose toys inside the box.
@@ -90,16 +90,16 @@ The cardboard-box screen has seven groups: Dimensions, Gates, Signs, Simple Ligh
 
 ## Bucket of Blood
 
-- [ ] Add a harmless, thick fluid and its bucket.
+- [x] Add a harmless thick fluid and bucket, with temporary looping noise textures.
 
-Craft a bucket of blood from one bucket and three pieces of any raw meat in a crafting table. It flows slowly like lava, but spreads farther than lava and less far than water. Swimming in it is slow, like swimming in lava, without damage or burning.
-
-Before implementation, settle the eligible raw meats, recipe layout, and exact flow distance and timing.
+Craft shapelessly with a bucket and three raw meats; mixed meats are accepted through `chickensrandomthings:raw_meat`, based on `c:foods/raw_meat`. Flows every 30 ticks, spreads five horizontal blocks on flat ground, slows swimming like lava, extinguishes fire and causes no contact damage. Normal drowning applies. No infinite-source conversion or Nether evaporation. Sources support buckets and dispensers. Toggle: `features.blood`.
 
 ## Bucket of Golden Blood
 
-- [ ] Add golden blood with regeneration while immersed.
+- [x] Add golden blood with Holy Regeneration, Holy Addiction and an amber edge overlay.
 
-Craft it by surrounding a **bucket of blood** with eight gold ingots.
+Craft a blood bucket surrounded by eight gold ingots, without returning an extra bucket. Same flow/swimming settings; drowning is prevented. Five seconds each of Holy Regeneration I, II and III track exposure while healing at the same fixed Regeneration I rate. Leaving preserves only the current stage's remaining timer. Expiration inside advances a stage; the third becomes thirty seconds of Holy Addiction. While immersed, addiction refreshes, continues slow healing and suppresses penalties. Outside, it gives Slowness I/Weakness I equivalents until cured with milk or expired. Penalties use owned modifiers and preserve independent potions. Effects save/sync normally. Toggle: `features.golden_blood`.
 
-Use the same flow speed, spread distance, and swimming slowdown as ordinary blood. It does not damage or burn entities and grants regeneration while swimming in it. Regeneration strength and refresh duration are still to be decided.
+Both fluids are described in the Blood toybox group. `textures/Blood/` contains editable still/flowing sheets, previews, bucket/effect sprites and the overlay; `scripts/build-blood-textures.py` installs them without replacing painted source files.
+
+- [x] Match vanilla fluid pixel density (16-pixel tiles), and coagulate either blood into its matching solid block when touching lava on any side. Lava remains; water causes no reaction. Temporary 16 × 16 coagulated-block textures are included in `textures/Blood/`.

@@ -15,7 +15,8 @@ public enum ToyboxSection {
     LIGHTS("lights",List.of("lights","recoloring"),Feature.SIMPLE_LIGHTS),
     SCRAPING("scraping",List.of("scraping","scraping_cost"),Feature.SCRAPING_TABLE),
     PARTICLES("particles",List.of("emitter","emitter_motion","emitter_look"),Feature.PARTICLE_EMITTER),
-    ENCHANTMENTS("enchantments",List.of("enchantments","soulbound","unusing"),Feature.SOULBOUND,Feature.UNUSING);
+    ENCHANTMENTS("enchantments",List.of("enchantments","soulbound","unusing"),Feature.SOULBOUND,Feature.UNUSING),
+    BLOOD("blood",List.of("blood","golden_blood","holy_addiction"),Feature.BLOOD,Feature.GOLDEN_BLOOD);
 
     private final String id;
     private final List<String> pages;
@@ -35,6 +36,7 @@ public enum ToyboxSection {
             case SCRAPING -> new ItemStack(ChickensRandomThings.SCRAPING_TABLE.get());
             case PARTICLES -> new ItemStack(ChickensRandomThings.PARTICLE_EMITTER.get());
             case ENCHANTMENTS -> new ItemStack(Items.ENCHANTED_BOOK);
+            case BLOOD -> new ItemStack(com.chicken.randomthings.blood.BloodContent.GOLDEN_BUCKET.get());
         };
     }
     public static ToyboxSection byId(String id) { for (var section:values()) if (section.id.equals(id)) return section; return null; }

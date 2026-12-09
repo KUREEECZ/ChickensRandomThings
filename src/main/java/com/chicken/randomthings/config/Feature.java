@@ -5,6 +5,8 @@ import com.chicken.randomthings.block.WindowBlock;
 /** One entry per pack-facing feature; block families include both redstone variants. */
 public enum Feature {
     TOYBOX("toybox", "Interactive toybox guide with per-player saved sorting progress."),
+    BLOOD("blood", "Harmless thick blood fluid and its bucket, with normal drowning."),
+    GOLDEN_BLOOD("golden_blood", "Golden blood, Holy Regeneration and Holy Addiction."),
     SKY_BLOCKS("sky_blocks", "Sky Block and Inverted Sky Block."),
     VOID_BLOCKS("void_blocks", "Void Block and Inverted Void Block."),
     OCEAN_BLOCKS("ocean_blocks", "Ocean Block and Inverted Ocean Block."),

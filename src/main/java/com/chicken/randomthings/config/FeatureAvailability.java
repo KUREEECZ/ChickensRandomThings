@@ -33,6 +33,9 @@ public final class FeatureAvailability {
     private FeatureAvailability() {}
 
     public static boolean isDisabledContent(ItemStack stack) {
+        if(stack.getItem() instanceof com.chicken.randomthings.blood.BloodBucketItem bucket) return !com.chicken.randomthings.blood.BloodContent.enabled(bucket.golden);
+        if(stack.is(com.chicken.randomthings.blood.BloodContent.COAGULATED_BLOOD.get().asItem())) return !Feature.BLOOD.isEnabled();
+        if(stack.is(com.chicken.randomthings.blood.BloodContent.COAGULATED_GOLDEN_BLOOD.get().asItem())) return !Feature.GOLDEN_BLOOD.isEnabled();
         if (stack.getItem() instanceof com.chicken.randomthings.toybox.ToyboxItem) return !Feature.TOYBOX.isEnabled();
         if (stack.getItem() instanceof com.chicken.randomthings.gate.GateToolItem) return !Feature.MODULAR_GATES.isEnabled();
         if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ModularGateBlock) return !Feature.MODULAR_GATES.isEnabled();

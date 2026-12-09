@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "tag": "chickensrandomthings:raw_meat"
+    },
+    {
+      "tag": "chickensrandomthings:raw_meat"
+    },
+    {
+      "tag": "chickensrandomthings:raw_meat"
+    }
+  ],
+  "result": {
+    "id": "chickensrandomthings:blood_bucket",
+    "count": 1
+  }
+}

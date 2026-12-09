@@ -11,6 +11,8 @@ Start a world/server once to generate `config/chickensrandomthings-server.toml`.
 ```toml
 [features]
 toybox = true
+blood = true
+golden_blood = true
 sky_blocks = true
 void_blocks = true
 ocean_blocks = true
@@ -34,7 +36,7 @@ Registered IDs and saved item data are preserved. Existing disabled window block
 
 ## Toybox guide
 
-Craft a **Toybox** from a chest and a book, in any arrangement. Right-click it to look into a cardboard box. Seven falling toys represent the feature groups: **Dimensions, Gates, Signs, Simple Lights, Scraping Table, Particles and Enchantments**. Six category toys use the supplied 16 x 16 Chibi textures; Enchantments keeps the native enchanted-book render. Their empty slots follow the same artwork silhouettes. The item uses the supplied `textures/Toybox/ToyBox.png` sprite in inventories, hands and as a dropped item.
+Craft a **Toybox** from a chest and a book, in any arrangement. Right-click it to look into a cardboard box. Eight falling toys represent the feature groups: **Dimensions, Gates, Signs, Simple Lights, Scraping Table, Particles, Enchantments and Blood**. Six category toys use the supplied 16 x 16 Chibi textures; Enchantments keeps the native enchanted-book render. Their empty slots follow the same artwork silhouettes. The item uses the supplied `textures/Toybox/ToyBox.png` sprite in inventories, hands and as a dropped item.
 
 Drag each toy onto its matching black outline, or click a toy and then its outline. It snaps into place and gains a name; click it again to read the group's guide. Flick a loose toy away from its slot to throw it: circular colliders let toys bounce off each other and the box edges, spin and settle. Holding a toy still before releasing gently drops it. Right-click or Escape releases a held toy without throwing. Sorted toys stay fixed; `/toybox shuffle` frees them for another round. **Arrange toys** completes the sorting immediately. Each group contains several cards with instructions and live crafting recipes. Use the arrow buttons or arrow keys to change cards, scroll longer text, and press Escape to return to the box.
 
@@ -43,6 +45,24 @@ Sorting progress is saved per player in the world, so it survives closing the sc
 Use `/toybox shuffle` to reset your own sorting progress for testing. If held, the toybox immediately reopens with falling toys; their loose positions and falling order are shuffled each time. This command works without operator permission and cannot target other players. Paint-over PNG references are in [textures/Toybox](textures/Toybox/README.md). The authored box background is installed with the category sprites; its centre floor stretches with the UI while the surrounding flaps frame the play area. Slots, dragging and collision share those inner bounds, and slot outlines preserve the artwork beneath them.
 
 For a connected-client check, run `.\gradlew.bat runClient -PtoyboxSmoke`. It verifies item opening, correct and incorrect drops, saved progress on reopening, the sorting shortcut, guide pages and recipes, scrolling, resource reloads and resizing. Screenshots are saved to `run/client-smoke/screenshots/toybox-*.png`. Server GameTests cover saved-data reloads, player isolation, stale sessions, held-item checks and the crafting recipe.
+
+## Blood and Golden Blood
+
+Craft a Bucket of Blood from an empty bucket and three raw meats, shapeless. The ingredients can be a mixture of beef, pork, chicken, rabbit and mutton, plus modded meats in `c:foods/raw_meat` or the mod's `raw_meat` tag. Surround that bucket with eight gold ingots for a Bucket of Golden Blood. The golden craft carries the original bucket into its result and does not return an extra empty bucket.
+
+Both fluids take 30 ticks between flow updates, spread up to five horizontal blocks from a source/falling column on flat ground, and use lava-like swimming drag. Neither burns, damages by contact, hydrates farmland, evaporates in the Nether or forms infinite sources. Buckets and dispensers place/collect sources normally. Ordinary blood allows drowning; Golden Blood prevents it and replenishes air while submerged.
+
+Contact with lava on any of the six sides solidifies the touching blood into **Coagulated Blood** or **Coagulated Golden Blood**, for both sources and flowing streams. The lava remains. These are ordinary full building blocks, mined with a pickaxe and dropping themselves; the golden block has no healing effects. Water causes no solidification, and vanilla water/lava reactions remain unchanged. Coagulation and creative availability of the matching block follow each blood feature's toggle.
+
+Golden Blood grants **Holy Regeneration I → II → III**, with five seconds per stage. The levels track exposure; **every stage heals one health point (half a heart) per 50 ticks**, including any remaining stage time after leaving. Re-entering does not refresh an active stage. Only a stage expiring while immersed advances to the next. After the third stage, **Holy Addiction** replaces it.
+
+Addiction refreshes while in Golden Blood, keeps healing at the same rate and has no penalties there. Leaving begins thirty seconds of withdrawal: movement is reduced by 15%, melee attack damage by four, and an amber screen-edge overlay appears. Re-entering suppresses those penalties and softens the overlay. Milk removes addiction and its owned modifiers immediately. Expiration, death and feature disabling also clean up the modifiers; unrelated potion effects are never removed to suppress withdrawal. Active effects/timers use vanilla saving and client synchronization.
+
+The feature switches are `features.blood` and `features.golden_blood`. Disabled buckets/recipes disappear from ordinary acquisition and cannot place fluid; saved fluids remain registered and stop spreading. Disabled Golden Blood stops granting effects and removes its active effects/withdrawal. Both variants are documented in the **Blood** toybox group, currently represented by the temporary golden bucket.
+
+Temporary noise animation sheets, coagulated-block textures, bucket sprites, effect icons and the addiction overlay are in [textures/Blood](textures/Blood/README.md). Fluids have 16-pixel detail per block: still frames are 16 × 16, flow frames 32 × 32 for Minecraft's directional UVs. Run `python scripts/build-blood-textures.py` after painting to install them. It generates only missing placeholders and preserves existing source PNGs/metadata; `--regenerate-fluids` explicitly replaces just the four fluid animations and previews. Animation uses Minecraft's shared atlas ticker; there are no per-fluid-block entities, custom fluid shaders or physical water simulation.
+
+Run `.\gradlew.bat runClient -PbloodSmoke` for the connected-client check: real bucket placement/pickup, all three stages, withdrawal inside/outside, milk drinking, drowning, fluid sprites and screen overlays. Screenshots go to `run/client-smoke/screenshots/blood-*.png` and `golden-blood-*.png`. Server GameTests additionally cover mixed-meat recipes, bucket conservation, healing parity, stage persistence, re-entry, independent effects, modifier cleanup and flat-ground spread.
 
 ## Window blocks
 

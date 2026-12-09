@@ -14,6 +14,9 @@ public final class ToyboxPages {
     }
     private static Page p(Feature feature,String recipe,String... items) { return new Page(feature,recipe,List.of(items)); }
     public static final Map<String,Page> ALL=Map.ofEntries(
+        Map.entry("blood",p(Feature.BLOOD,"blood_bucket","blood_bucket","coagulated_blood")),
+        Map.entry("golden_blood",p(Feature.GOLDEN_BLOOD,"golden_blood_bucket","golden_blood_bucket","coagulated_golden_blood")),
+        Map.entry("holy_addiction",p(Feature.GOLDEN_BLOOD,null,"golden_blood_bucket","minecraft:milk_bucket")),
         Map.entry("windows",p(null,null,"sky_block","void_block","ocean_block","color_block")),
         Map.entry("sky",p(Feature.SKY_BLOCKS,"sky_block","sky_block","inverted_sky_block")),
         Map.entry("void",p(Feature.VOID_BLOCKS,"void_block","void_block","inverted_void_block")),

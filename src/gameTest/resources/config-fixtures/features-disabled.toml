@@ -1,4 +1,6 @@
 [features]
+blood = false
+golden_blood = false
 toybox = false
 sky_blocks = false
 void_blocks = false

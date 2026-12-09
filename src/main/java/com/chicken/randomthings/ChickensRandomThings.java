@@ -126,9 +126,13 @@ public class ChickensRandomThings {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.chickensrandomthings"))
-                    .icon(() -> SKY_BLOCK.get().asItem().getDefaultInstance())
+                    .icon(() -> TOYBOX.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(TOYBOX.get());
+                        output.accept(com.chicken.randomthings.blood.BloodContent.BLOOD_BUCKET.get());
+                        output.accept(com.chicken.randomthings.blood.BloodContent.GOLDEN_BUCKET.get());
+                        output.accept(com.chicken.randomthings.blood.BloodContent.COAGULATED_BLOOD.get());
+                        output.accept(com.chicken.randomthings.blood.BloodContent.COAGULATED_GOLDEN_BLOOD.get());
                         output.accept(SKY_BLOCK.get());
                         output.accept(INVERTED_SKY_BLOCK.get());
                         output.accept(VOID_BLOCK.get());
@@ -154,6 +158,7 @@ public class ChickensRandomThings {
                     }).build());
 
     public ChickensRandomThings(IEventBus modEventBus, ModContainer container) {
+        com.chicken.randomthings.blood.BloodContent.register(modEventBus);
         container.registerConfig(ModConfig.Type.SERVER, FeatureConfig.SPEC, FeatureConfig.FILE_NAME);
         modEventBus.addListener(EventPriority.LOWEST, FeatureCreativeTabs::filter);
         modEventBus.addListener(EmitterNetwork::register);

@@ -22,6 +22,9 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = ChickensRandomThings.MODID, dist = Dist.CLIENT)
 public class ChickensRandomThingsClient {
     public ChickensRandomThingsClient(IEventBus modEventBus) {
+        modEventBus.addListener(com.chicken.randomthings.client.BloodClient::extensions);
+        modEventBus.addListener(com.chicken.randomthings.client.BloodClient::setup);
+        NeoForge.EVENT_BUS.addListener(com.chicken.randomthings.client.BloodClient::overlay);
         modEventBus.addListener(com.chicken.randomthings.client.toybox.ToyboxArt::registerShaders);
         com.chicken.randomthings.toybox.ToyboxNetwork.clientOpen = com.chicken.randomthings.client.toybox.ToyboxScreen::open;
         com.chicken.randomthings.toybox.ToyboxNetwork.clientProgress = com.chicken.randomthings.client.toybox.ToyboxScreen::progress;

@@ -21,7 +21,7 @@ public abstract class ToyboxIcons extends RenderType {
             CompositeState.builder().setShaderState(new ShaderStateShard(ToyboxArt::outlineShader)).setTextureState(new TextureStateShard(TextureAtlas.LOCATION_BLOCKS,false,false))
                     .setCullState(NO_CULL).setDepthTestState(NO_DEPTH_TEST).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
     public static ResourceLocation texture(ToyboxSection section) {
-        return section==ToyboxSection.ENCHANTMENTS?null:ResourceLocation.fromNamespaceAndPath("chickensrandomthings","textures/gui/toybox/"+section.id()+".png");
+        return section==ToyboxSection.ENCHANTMENTS || section==ToyboxSection.BLOOD?null:ResourceLocation.fromNamespaceAndPath("chickensrandomthings","textures/gui/toybox/"+section.id()+".png");
     }
     private static final java.util.function.Function<ResourceLocation,RenderType> SPRITE_STENCIL=net.minecraft.Util.memoize(texture ->
             create("chickensrandomthings_toy_sprite_outline",DefaultVertexFormat.POSITION_TEX_COLOR,VertexFormat.Mode.QUADS,1536,false,false,
@@ -30,7 +30,8 @@ public abstract class ToyboxIcons extends RenderType {
     public static void outline(GuiGraphics g,ToyboxSection section,ItemStack icon,float x,float y,float size) {
         var texture=texture(section);
         if(texture==null) { outline(g,icon,x,y,size); return; }
-        g.flush(); var type=SPRITE_STENCIL.apply(texture); var out=g.bufferSource().getBuffer(type);
+        g.flush(); RenderSystem.setShaderTexture(1,ToyboxArt.BOX);
+        var type=SPRITE_STENCIL.apply(texture); var out=g.bufferSource().getBuffer(type);
         spriteSilhouette(g,out,x-1.3F,y,size,0xFF21170F); spriteSilhouette(g,out,x+1.3F,y,size,0xFF21170F);
         spriteSilhouette(g,out,x,y-1.3F,size,0xFF21170F); spriteSilhouette(g,out,x,y+1.3F,size,0xFF21170F);
         spriteSilhouette(g,out,x,y,size,0x80FFFFFF); g.bufferSource().endBatch(type);
@@ -53,6 +54,7 @@ public abstract class ToyboxIcons extends RenderType {
     }
     public static void outline(GuiGraphics g,ItemStack icon,float x,float y,float size) {
         g.flush();
+        RenderSystem.setShaderTexture(1,ToyboxArt.BOX);
         silhouette(g,icon,x-1.3F,y,size,0xFF21170F); silhouette(g,icon,x+1.3F,y,size,0xFF21170F);
         silhouette(g,icon,x,y-1.3F,size,0xFF21170F); silhouette(g,icon,x,y+1.3F,size,0xFF21170F);
         silhouette(g,icon,x,y,size,0x80FFFFFF); g.bufferSource().endBatch(STENCIL);

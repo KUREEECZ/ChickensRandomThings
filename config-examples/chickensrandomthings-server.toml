@@ -4,6 +4,8 @@
 # Disabled content stays registered for save compatibility, with its behavior inactive.
 
 [features]
+blood = true
+golden_blood = true
 # Interactive guide with per-player toy sorting progress.
 toybox = true
 # Includes Sky Block and Inverted Sky Block.

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GBG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "chickensrandomthings:blood_bucket"
+    }
+  },
+  "result": {
+    "id": "chickensrandomthings:golden_blood_bucket",
+    "count": 1
+  }
+}

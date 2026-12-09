@@ -103,6 +103,10 @@ public final class ToyboxClientSmoke {
         } else if (ticks==249) {
             require(field(screen(client),"reading")==ToyboxSection.GATES && (int)field(screen(client),"card")==3,"Gate section lacks a card");
             client.screen.keyPressed(263,0,0); client.screen.keyPressed(263,0,0);
+        } else if(ticks==300) {
+            client.screen.keyPressed(256,0,0); clickSection(client,ToyboxSection.BLOOD);
+        } else if(ticks==304) {
+            capture(client,"toybox-blood-guide.png");
         } else if (ticks==305) {
             require(saved==ToyboxSection.allMask(),"Arrange did not persist on the server");
             client.screen.onClose(); client.getConnection().sendCommand("toybox shuffle");
@@ -154,6 +158,14 @@ public final class ToyboxClientSmoke {
             var b=(ToyboxPhysics.Body)((Map<?,?>)field(screen(client),"bodies")).get(ToyboxSection.LIGHTS);
             require(b.x>struckStart+3 && mask(client)==0,"Thrown toy did not push its neighbour, or changed saved progress");
             capture(client,"toybox-collision.png"); client.screen.onClose();
+            server.execute(() -> server.getPlayerList().getPlayers().forEach(p -> {
+                var data=ToyboxProgress.get(server); data.reset(p.getUUID());
+                for(var group:ToyboxSection.values()) if(group!=ToyboxSection.BLOOD) data.place(p.getUUID(),group.id());
+                ToyboxNetwork.open(p);
+            }));
+        } else if(ticks==470) {
+            require(mask(client)==(ToyboxSection.allMask()&~ToyboxSection.BLOOD.bit()),"New category lost old completed groups");
+            verifyBoxArtwork(client,true); capture(client,"toybox-new-blood-category.png"); client.screen.onClose();
             System.out.println("Toybox connected-client smoke passed"); client.stop();
         }
     }
@@ -198,9 +210,10 @@ public final class ToyboxClientSmoke {
             int sourceY=(int)(((sy+.5)/scale-top)/ToyboxArt.FRAME*ToyboxArt.FLOOR_Y);
             require((shot.getPixelRGBA(sx,sy)&0xFFFFFF)==(art.getPixelRGBA(350,sourceY)&0xFFFFFF),"Authored box flap did not render");
             if(emptySlots) for(var section:ToyboxSection.values()) {
+                if((mask(c)&section.bit())!=0) continue;
                 var spot=((Map<?,?>)field(s,"spots")).get(section); float x=coordinate(spot,"x"),y=coordinate(spot,"y");
                 // The centre-slot tooltip can cover the book's upper half after shuffle.
-                if(section==ToyboxSection.ENCHANTMENTS) y+=(float)field(s,"toySize")*.3F;
+                if(ToyboxIcons.texture(section)==null) y+=(float)field(s,"toySize")*.3F;
                 sx=(int)(x*scale); sy=(int)(y*scale);
                 int u=ToyboxArt.FLOOR_X+(int)(((sx+.5)/scale-floorLeft)/floorW*ToyboxArt.FLOOR_W);
                 int v=ToyboxArt.FLOOR_Y+(int)(((sy+.5)/scale-floorTop)/(bottom-floorTop)*ToyboxArt.FLOOR_H);
