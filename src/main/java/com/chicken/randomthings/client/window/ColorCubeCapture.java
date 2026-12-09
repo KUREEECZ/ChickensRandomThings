@@ -2,6 +2,7 @@ package com.chicken.randomthings.client.window;
 
 import com.chicken.randomthings.ChickensRandomThings;
 import com.chicken.randomthings.config.Feature;
+import com.chicken.randomthings.client.compat.ShaderPackCompatibility;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -73,7 +74,9 @@ public final class ColorCubeCapture
 
     public static void afterSky(RenderLevelStageEvent event)
     {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY)
+        var stage = ShaderPackCompatibility.isShaderPackActive() ? RenderLevelStageEvent.Stage.AFTER_LEVEL
+                : RenderLevelStageEvent.Stage.AFTER_SKY;
+        if (event.getStage() != stage)
         {
             return;
         }

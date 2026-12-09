@@ -66,8 +66,13 @@ public final class EnchantmentGameTests
 
     static ServerPlayer player(GameTestHelper helper)
     {
-        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
-                new GameProfile(UUID.randomUUID(), "enchantment-test"), ClientInformation.createDefault());
+        return player(helper, new GameProfile(UUID.randomUUID(), "enchantment-test"));
+    }
+
+    static ServerPlayer player(GameTestHelper helper, GameProfile profile)
+    {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile,
+                ClientInformation.createDefault());
         player.connection = new ServerGamePacketListenerImpl(helper.getLevel().getServer(),
                 new Connection(PacketFlow.SERVERBOUND), player,
                 CommonListenerCookie.createInitial(player.getGameProfile(), false))

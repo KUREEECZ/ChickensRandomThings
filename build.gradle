@@ -20,6 +20,13 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        name = 'Curios'
+        url = 'https://maven.theillusivec4.top/'
+        content {
+            includeGroup 'top.theillusivec4.curios'
+        }
+    }
 }
 
 base {
@@ -64,6 +71,12 @@ configurations {
 }
 
 dependencies {
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    gameTestCompileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    if (project.hasProperty('curiosSmoke'))
+    {
+        localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

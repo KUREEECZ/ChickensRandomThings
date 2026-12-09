@@ -9,6 +9,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -155,8 +156,24 @@ public final class EnchantmentClientSmoke
             player.teleportTo(level, 0.5, 100, 0.5, 0, 0);
             player.setGameMode(GameType.SURVIVAL);
             player.setHealth(player.getMaxHealth());
+            player.getFoodData().setFoodLevel(20);
+            player.getFoodData().setSaturation(5);
+            player.experienceLevel = 0;
+            player.totalExperience = 0;
+            player.experienceProgress = 0;
+            // Previous smoke scenes can leave drops and XP at the respawn location.
+            // Keep them from repairing the depleted armor before its assertion.
+            for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, player.getBoundingBox().inflate(16)))
+            {
+                orb.discard();
+            }
+            for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(16)))
+            {
+                drop.discard();
+            }
             player.getInventory().clearContent();
             player.getInventory().selected = 0;
+            player.connection.send(new ClientboundSetCarriedItemPacket(0));
             var lookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
             var soulbound = lookup.getOrThrow(ModEnchantments.SOULBOUND);
             var unusing = lookup.getOrThrow(ModEnchantments.UNUSING);

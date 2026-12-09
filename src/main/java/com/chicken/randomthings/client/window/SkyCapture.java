@@ -1,5 +1,6 @@
 package com.chicken.randomthings.client.window;
 
+import com.chicken.randomthings.client.compat.ShaderPackCompatibility;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -62,6 +63,10 @@ public final class SkyCapture
         }
         requested = false;
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
+        int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
+        int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
+        int[] viewport = new int[4];
+        GL11.glGetIntegerv(GL11.GL_VIEWPORT, viewport);
         try
         {
             if (sky == null)
@@ -72,16 +77,39 @@ public final class SkyCapture
             {
                 sky.resize(main.width, main.height, Minecraft.ON_OSX);
             }
-            GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.frameBufferId);
+            // Iris renders its sky into its own G-buffer rather than vanilla's main FBO.
+            GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, draw);
             GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, sky.frameBufferId);
-            GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height, 0, 0, sky.width, sky.height,
-                    GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
-            renderClouds(event);
+            GlStateManager._glBlitFrameBuffer(viewport[0], viewport[1], viewport[0] + viewport[2],
+                    viewport[1] + viewport[3], 0, 0, sky.width, sky.height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
+            if (!ShaderPackCompatibility.isShaderPackActive())
+            {
+                renderClouds(event);
+            }
             ready = true;
         }
         finally
         {
-            main.bindWrite(false);
+            GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, read);
+            GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, draw);
+            RenderSystem.viewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+        }
+    }
+
+    public static void afterLevel(RenderLevelStageEvent event)
+    {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL && ready
+                && ShaderPackCompatibility.isShaderPackActive())
+        {
+            var main = Minecraft.getInstance().getMainRenderTarget();
+            try
+            {
+                renderClouds(event);
+            }
+            finally
+            {
+                main.bindWrite(false);
+            }
         }
     }
 
@@ -97,6 +125,7 @@ public final class SkyCapture
         float[] fogColor = RenderSystem.getShaderFogColor().clone();
         FogShape fogShape = RenderSystem.getShaderFogShape();
         ShaderInstance shader = RenderSystem.getShader();
+        boolean depthWrite = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
         try
         {
             sky.bindWrite(false);
@@ -124,6 +153,7 @@ public final class SkyCapture
             RenderSystem.setShaderFogColor(fogColor[0], fogColor[1], fogColor[2], fogColor[3]);
             RenderSystem.setShaderFogShape(fogShape);
             RenderSystem.setShader(() -> shader);
+            RenderSystem.depthMask(depthWrite);
         }
     }
 

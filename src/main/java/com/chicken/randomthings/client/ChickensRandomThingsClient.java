@@ -16,6 +16,7 @@ import com.chicken.randomthings.client.toybox.ToyboxArt;
 import com.chicken.randomthings.client.toybox.ToyboxScreen;
 import com.chicken.randomthings.client.window.ColorCubeCapture;
 import com.chicken.randomthings.client.window.SkyCapture;
+import com.chicken.randomthings.client.window.ShaderPackWindowRenderer;
 import com.chicken.randomthings.client.window.WindowBlockRenderer;
 import com.chicken.randomthings.client.window.WindowRenderTypes;
 import com.chicken.randomthings.emitter.EmitterBlockEntity;
@@ -61,8 +62,11 @@ public class ChickensRandomThingsClient
         NeoForge.EVENT_BUS.addListener(SkyCapture::afterSky);
         NeoForge.EVENT_BUS.addListener(WindowRenderTypes::updateWindowView);
         NeoForge.EVENT_BUS.addListener(ColorCubeCapture::afterSky);
+        NeoForge.EVENT_BUS.addListener(SkyCapture::afterLevel);
+        NeoForge.EVENT_BUS.addListener(ShaderPackWindowRenderer::afterLevel);
         NeoForge.EVENT_BUS.addListener(SkyCapture::onLogout);
         NeoForge.EVENT_BUS.addListener(WindowRenderTypes::onLogout);
         NeoForge.EVENT_BUS.addListener(ColorCubeCapture::onLogout);
+        NeoForge.EVENT_BUS.addListener(ShaderPackWindowRenderer::onLogout);
     }
 }

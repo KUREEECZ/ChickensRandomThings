@@ -4,10 +4,11 @@
   "package": "com.chicken.randomthings.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "InventorySoulboundMixin",
+    "ServerPlayerSoulboundMixin",
     "ItemStackUnusingMixin",
     "LivingEntityUnusingMixin",
-    "EnchantmentHelperUnusingMixin"
+    "EnchantmentHelperUnusingMixin",
+    "compat.OccultismMineshaftMixin"
   ],
   "client": [
     "client.MetalSignLayerMixin",

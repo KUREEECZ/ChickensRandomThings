@@ -35,6 +35,14 @@ public class WindowBlockRenderer implements BlockEntityRenderer<WindowBlockEntit
     public void render(WindowBlockEntity entity, float partialTick, PoseStack poses, MultiBufferSource buffers,
             int packedLight, int packedOverlay)
     {
+        if (!ShaderPackWindowRenderer.defer(entity))
+        {
+            renderWindow(entity, poses, buffers);
+        }
+    }
+
+    static void renderWindow(WindowBlockEntity entity, PoseStack poses, MultiBufferSource buffers)
+    {
         BlockState state = entity.getBlockState();
         if (!(state.getBlock() instanceof WindowBlock block) || !block.isWindow(state) || entity.getLevel() == null)
         {

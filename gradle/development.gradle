@@ -4,7 +4,7 @@ def clientSmokeProperties = [
     'windowSmoke', 'cloudSmoke', 'oceanSmoke', 'oceanNoiseBenchmark',
     'enchantmentSmoke', 'emitterSmoke', 'colorSmoke', 'colorCubeBenchmark',
     'lightSmoke', 'scrapingSmoke', 'metalSignSmoke', 'styledSignSmoke',
-    'gateSmoke', 'gateToolSmoke', 'toyboxSmoke', 'bloodSmoke'
+    'gateSmoke', 'gateToolSmoke', 'toyboxSmoke', 'bloodSmoke', 'shaderPackSmoke'
 ]
 
 def prepareWindowSmokeWorld = tasks.register('prepareWindowSmokeWorld', Copy) {
@@ -51,7 +51,11 @@ neoForge {
             else if (clientSmokeProperties.any { project.hasProperty(it) })
             {
                 gameDirectory = project.file('run/client-smoke')
-                if (project.hasProperty('bloodSmoke'))
+                if (project.hasProperty('shaderPackSmoke'))
+                {
+                    systemProperty 'chickensrandomthings.shaderPackSmoke', 'true'
+                }
+                else if (project.hasProperty('bloodSmoke'))
                 {
                     systemProperty 'chickensrandomthings.bloodSmoke', 'true'
                 }
@@ -139,6 +143,16 @@ neoForge {
                 gameDirectory = project.file('run/feature-config')
                 systemProperty 'neoforge.enabledGameTestNamespaces', 'chickensrandomthings_config'
                 taskBefore prepareFeatureConfig
+            }
+            else if (project.hasProperty('curiosSmoke'))
+            {
+                gameDirectory = project.file('run/curios-smoke')
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'chickensrandomthings_curios'
+            }
+            else if (project.hasProperty('graveSmoke'))
+            {
+                gameDirectory = project.file('run/grave-smoke')
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'chickensrandomthings_graves'
             }
         }
 
