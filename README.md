@@ -4,6 +4,8 @@ A collection of small Minecraft additions as ideas come up. Built for **Minecraf
 
 Upcoming feature ideas and their requirements are tracked in [TODO.md](TODO.md).
 
+Licensed under the [GNU General Public License v2.0 only](LICENSE) (`GPL-2.0-only`). Third-party components retain their respective licenses; their notices are included under `META-INF/licenses/` in the mod jar.
+
 ## Code organization and style
 
 The common entry point is `ChickensRandomThings`; it connects configuration, registries and network handlers to the mod event bus. Registration follows NeoForge's [DeferredRegister guidance for 1.21.1](https://docs.neoforged.net/docs/1.21.1/concepts/registries/). The `registry/` package owns blocks, items, block entities, menus, creative tabs, fluids and effects in separate `Mod*` classes. Feature behavior stays in `block/`, `blood/`, `effect/`, `emitter/`, `enchantment/`, `gate/`, `scraping/` and `sign/`; the Toybox has its own `toybox/` package.
